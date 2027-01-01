@@ -345,6 +345,14 @@
   },
   {
     "chamber": "HOUSE",
+    "district": "HD 56",
+    "id": 47,
+    "name": "Fiona Nave",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
     "district": "HD 5",
     "id": 49,
     "name": "Braxton Mitchell",
@@ -1268,6 +1276,14 @@
     "district": "HD 21",
     "id": 1866,
     "name": "Trevor Funseth",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 19",
+    "id": 1868,
+    "name": "Chris Rindal",
     "party": "R",
     "type": "LEGISLATOR"
   },

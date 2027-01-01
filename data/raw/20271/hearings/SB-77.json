@@ -8,5 +8,15 @@
     "location": "Room 335",
     "session_ordinal": 20271,
     "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 77",
+    "committee_id": 103,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2027-01-11T12:00:00",
+    "id": 4052,
+    "location": "Room 335",
+    "session_ordinal": 20271,
+    "status": "SCHEDULED"
   }
 ]

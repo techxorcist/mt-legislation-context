@@ -597,7 +597,7 @@
       "description": "(S) 3rd Reading",
       "id": 75769,
       "progress_category": null,
-      "result": "BILL_CONCURRED",
+      "result": "BILL_NOT_CONCURRED",
       "stage": "Second Chamber 3rd Reading Process",
       "vote_no": null,
       "vote_yes": null

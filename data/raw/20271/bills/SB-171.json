@@ -167,6 +167,20 @@
       "stage": "First Chamber Committee Process",
       "vote_no": null,
       "vote_yes": null
+    },
+    {
+      "action_weight": "HARD",
+      "chamber": "SENATE",
+      "code": "112",
+      "committee_id": 109,
+      "date": "2027-01-01T13:40:13.861926",
+      "description": "(S) Hearing",
+      "id": 109279,
+      "progress_category": null,
+      "result": null,
+      "stage": "First Chamber Committee Process",
+      "vote_no": null,
+      "vote_yes": null
     }
   ],
   "api_bill_id": 7537,

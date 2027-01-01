@@ -90,7 +90,7 @@ change with every run and are not shown here: read them from
 <!-- coverage-table:start (generated; see pipeline/monitor/coverage_table.py) -->
 | Ordinal | Session | Source API | Coverage |
 | --- | --- | --- | --- |
-| 20271 | 2027 Regular Session (70th Legislature) | live | bills, actions, votes, ballots, hearings, committees, legislators, staff |
+| 20271 | 2027 Regular Session (70th Legislature) | live | bills, actions, votes, ballots, hearings, committees, legislators, staff, documents, text |
 | 20251 | 2025 Regular Session (69th Legislature) | live | bills, actions, votes, ballots, hearings, committees, legislators, staff, documents, text |
 | 20231 | 68th Regular Session | archive | bills, actions, documents, text |
 | 20211 | 67th Regular Session | archive | bills, actions, documents, text |

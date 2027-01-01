@@ -155,20 +155,6 @@
       "vote_yes": null
     },
     {
-      "action_weight": "HARD",
-      "chamber": "SENATE",
-      "code": "112",
-      "committee_id": 97,
-      "date": "2026-12-31T08:49:58.769444",
-      "description": "(S) Hearing",
-      "id": 109047,
-      "progress_category": null,
-      "result": null,
-      "stage": "First Chamber Committee Process",
-      "vote_no": null,
-      "vote_yes": null
-    },
-    {
       "action_weight": "SOFT",
       "chamber": "SENATE",
       "code": "114",
@@ -176,6 +162,20 @@
       "date": "2026-12-31T08:50:08.171049",
       "description": "(S) Hearing Canceled",
       "id": 109048,
+      "progress_category": null,
+      "result": null,
+      "stage": "First Chamber Committee Process",
+      "vote_no": null,
+      "vote_yes": null
+    },
+    {
+      "action_weight": "HARD",
+      "chamber": "SENATE",
+      "code": "112",
+      "committee_id": 97,
+      "date": "2026-12-31T09:00:00",
+      "description": "(S) Hearing",
+      "id": 109047,
       "progress_category": null,
       "result": null,
       "stage": "First Chamber Committee Process",

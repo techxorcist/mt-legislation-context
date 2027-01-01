@@ -204,7 +204,7 @@
       "text"
     ],
     "draft_count": 2736,
-    "last_scraped": "2026-12-12T12:19:16.578872+00:00",
+    "last_scraped": "2027-01-01T23:42:54.461485+00:00",
     "name": "2025 Regular Session (69th Legislature)",
     "plane": "live"
   },
@@ -218,11 +218,13 @@
       "hearings",
       "committees",
       "legislators",
-      "staff"
+      "staff",
+      "documents",
+      "text"
     ],
-    "draft_count": 4287,
+    "draft_count": 4317,
     "draft_history_seeded": true,
-    "last_scraped": "2027-01-01T12:19:08.556168+00:00",
+    "last_scraped": "2027-01-01T23:43:33.849480+00:00",
     "name": "2027 Regular Session (70th Legislature)",
     "plane": "live"
   }
