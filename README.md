@@ -70,8 +70,8 @@ says which one it comes from. It does not say whether the session is sitting.
   with each member's ballot, hearings, committees, legislators, staff,
   documents and extracted text. A session stays here after it adjourns, until
   the Legislature moves it to the archive; the 2025 session is still here. It
-  keeps its full detail and is still scraped daily, because the record goes on
-  receiving corrections.
+  keeps its full detail and is still scraped on the same schedule as the
+  current session, because the record goes on receiving corrections.
 - **Archive API** (`plane: archive`): bills and their full action history
   only. It exposes no roll-call ballots, hearings, committees or legislators.
   For these sessions, `documents` and `text` in the table did not come from

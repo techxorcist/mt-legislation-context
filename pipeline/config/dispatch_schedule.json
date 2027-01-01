@@ -25,13 +25,13 @@
     {
       "workflow": "scrape.yml",
       "cron": "17 12 * * *",
-      "note": "daily canary scrape; switch to the in-session entry when the session opens"
+      "enabled": false,
+      "note": "daily canary scrape for the interim; enable once the session is archived"
     },
     {
       "workflow": "scrape.yml",
       "cron": "*/30 12-23,0-5 * * 1-6",
-      "enabled": false,
-      "note": "in-session cadence (Jan-Apr of odd years): every 30 min, 05:00-23:59 Mountain, Mon-Sat; enable when the session opens and disable the daily canary"
+      "note": "in-session cadence (Jan-Apr of odd years): every 30 min, 05:00-22:30 Mountain standard time. The day field is UTC, so the week runs from Sunday 17:00 to Saturday 16:30 Mountain. Enabled for the 2027 session; at sine die switch to the post-session entry"
     },
     {
       "workflow": "scrape.yml",
@@ -42,7 +42,7 @@
     {
       "workflow": "parity.yml",
       "cron": "5 13 * * *",
-      "note": "MCP vs Legislature API parity for the active session's drafts; after the 12:17 scrape has been built and installed"
+      "note": "MCP vs Legislature API parity for the active session's drafts; after the day's first scrape (12:00 in session, 12:17 in the interim) has been built and installed"
     },
     {
       "workflow": "uptime.yml",
