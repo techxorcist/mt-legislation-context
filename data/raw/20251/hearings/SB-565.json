@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SB 565",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-04-02T15:00:00",
+    "id": 3212,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 565",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-05T07:00:00",
+    "id": 3386,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 565",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-04-14T15:00:00",
+    "id": 3444,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

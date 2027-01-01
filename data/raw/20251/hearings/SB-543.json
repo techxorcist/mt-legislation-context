@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 543",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-04T08:00:00",
+    "id": 3032,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 543",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-03T08:00:00",
+    "id": 3093,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

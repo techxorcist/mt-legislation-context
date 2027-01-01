@@ -1,0 +1,209 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 96,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 4,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 550",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-02-28T17:51:19",
+    "id": 2573,
+    "motion": "do_pass_as_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 4,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 550",
+    "bill_status_id": 49089,
+    "chamber": "HOUSE",
+    "date": "2025-02-28T17:54:47",
+    "id": 2574,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 4,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 550",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-02-28T17:50:14",
+    "id": 3886,
+    "motion": "be_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

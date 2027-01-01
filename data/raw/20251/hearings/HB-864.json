@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 864",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-03-28T15:00:00",
+    "id": 2938,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 864",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-28T09:00:00",
+    "id": 2972,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 864",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-15T08:00:00",
+    "id": 3620,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

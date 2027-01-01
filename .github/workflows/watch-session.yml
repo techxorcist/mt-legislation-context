@@ -1,0 +1,73 @@
+name: Watch for 2027 session
+
+on:
+  # Fired daily at 13:47 UTC by the Fly dispatcher
+  # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
+  # only clock for this repository since 2026-10-17. There is no GitHub
+  # `schedule:` block on purpose: it fires five to nine hours late here.
+  # Detects the 2027 session being provisioned (live active sessionId flips,
+  # or a newer archive session appears). Provisioning itself stays a
+  # human/agent-reviewed commit — this only raises a flag.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Watch session
+        id: watch
+        run: |
+          set +e
+          uv run python -m pipeline.jobs.watch_session --format json > watch.json
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat watch.json
+          # Only 0 (no change) and 10 (change -> issue step) are expected.
+          # Anything else is a watcher crash and MUST fail the job.
+          if [ "$rc" != "0" ] && [ "$rc" != "10" ]; then
+            echo "watch_session crashed with unexpected exit code $rc" >&2
+            exit "$rc"
+          fi
+
+      - name: Open/append issue on session change
+        if: steps.watch.outputs.exit_code == '10'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="2027 session provisioning detected?"
+          BODY_FILE=watch-body.md
+          {
+            echo "\`watch_session\` detected a change against the tracked session"
+            echo "config. This is the 2027-provisioning signal — review and, if real,"
+            echo "make a reviewed commit updating \`pipeline/config/session.json\` and"
+            echo "backfilling/scraping the new session."
+            echo ""
+            echo '```json'
+            cat watch.json
+            echo '```'
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > "$BODY_FILE"
+
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi

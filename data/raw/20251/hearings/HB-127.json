@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 127",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-01-15T15:00:00",
+    "id": 255,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 127",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-01-13T15:00:00",
+    "id": 518,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 127",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-02-05T15:00:00",
+    "id": 768,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

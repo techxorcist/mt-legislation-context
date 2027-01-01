@@ -1,0 +1,95 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 103,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 144,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 139,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 69,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 146,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 56,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 112,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 163,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 157,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 232,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 121,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 727",
+    "bill_status_id": 49534,
+    "chamber": "HOUSE",
+    "date": "2025-03-01T13:07:25",
+    "id": 2878,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

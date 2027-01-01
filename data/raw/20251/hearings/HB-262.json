@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 262",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-01-31T15:00:00",
+    "id": 570,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 262",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-02-03T15:00:00",
+    "id": 727,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 262",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-03-18T15:00:00",
+    "id": 2254,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

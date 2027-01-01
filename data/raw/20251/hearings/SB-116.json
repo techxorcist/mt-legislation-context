@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 116",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-01-23T15:00:00",
+    "id": 418,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 116",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-03-18T10:00:00",
+    "id": 2100,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

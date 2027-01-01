@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 256",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-01-31T15:00:00",
+    "id": 735,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 256",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-10T14:00:00",
+    "id": 939,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

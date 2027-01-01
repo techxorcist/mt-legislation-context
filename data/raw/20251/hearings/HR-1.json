@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HR 1",
+    "committee_id": 10,
+    "committee_name": "(H) Rules",
+    "date": "2025-01-09T12:00:00",
+    "id": 144,
+    "location": "ROOM 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HR 1",
+    "committee_id": 10,
+    "committee_name": "(H) Rules",
+    "date": "2025-01-10T12:00:00",
+    "id": 183,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

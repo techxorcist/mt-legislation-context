@@ -1,0 +1,140 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 94,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 87,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 29,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 124,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 239,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 28,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 92,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 118,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 162,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 32,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 451",
+    "bill_status_id": null,
+    "chamber": "SENATE",
+    "date": "2025-02-27T19:18:26",
+    "id": 2364,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 94,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 87,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 29,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 124,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 239,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 28,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 92,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 118,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 162,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 32,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "SB 451",
+    "bill_status_id": 48439,
+    "chamber": "SENATE",
+    "date": "2025-02-27T19:21:36",
+    "id": 2365,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

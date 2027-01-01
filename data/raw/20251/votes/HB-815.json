@@ -1,0 +1,91 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 230,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 177,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 199,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 4,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 233,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 272,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 815",
+    "bill_status_id": 49503,
+    "chamber": "HOUSE",
+    "date": "2025-03-01T12:24:59",
+    "id": 2843,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

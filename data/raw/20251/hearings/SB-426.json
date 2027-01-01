@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SB 426",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-03-03T08:00:00",
+    "id": 1978,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 426",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-03-19T08:00:00",
+    "id": 2335,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 426",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-03-24T09:00:00",
+    "id": 2344,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 690",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-27T07:00:00",
+    "id": 1627,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 690",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-28T07:00:00",
+    "id": 2533,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 690",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-02T08:00:00",
+    "id": 2685,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 162",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-01-21T15:00:00",
+    "id": 320,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 162",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-03-19T15:00:00",
+    "id": 2120,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

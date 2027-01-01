@@ -1,0 +1,584 @@
+"""Structural lint of the GitHub Actions workflow YAML files.
+
+Parses each workflow with PyYAML and asserts the keys the task contract requires
+(triggers, permissions, concurrency on scrape). Note the YAML 1.1 gotcha: an
+unquoted ``on:`` key parses to the Python boolean ``True``.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+
+TRIGGER_KEY_TRUE = True  # `on:` unquoted parses to boolean True under YAML 1.1
+
+
+def _load(name: str) -> dict:
+    return yaml.safe_load((WORKFLOWS / name).read_text())
+
+
+def _triggers(doc: dict) -> dict:
+    # Accept either the boolean-True key (unquoted `on:`) or a literal "on".
+    return doc.get(TRIGGER_KEY_TRUE, doc.get("on"))
+
+
+ALL_WORKFLOWS = sorted(p.name for p in WORKFLOWS.glob("*.yml"))
+
+
+def test_there_are_workflows_to_check():
+    assert ALL_WORKFLOWS, "no workflow files found; the glob or the directory moved"
+
+
+@pytest.mark.parametrize("name", ALL_WORKFLOWS)
+def test_every_workflow_file_parses(name: str):
+    """GitHub validates the whole workflows directory before starting any run,
+    so one unparseable file fails every workflow in the repository at startup
+    (tests, scrape, tag placement) with no job log to read. That happened on
+    2026-10-13: a multi-line commit message in a ``run: |`` block of
+    spec-watch.yml had an unindented line, and the daily scrape and the
+    junction-tag run for #50 failed with it. The per-file tests below name
+    specific workflows; this one covers whatever is in the directory."""
+    try:
+        doc = _load(name)
+    except yaml.YAMLError as exc:
+        pytest.fail(f"{name} is not valid YAML; GitHub will fail every workflow:\n{exc}")
+    assert isinstance(doc, dict) and doc.get("jobs"), f"{name} parsed but defines no jobs"
+    assert _triggers(doc) is not None, f"{name} has no `on:` trigger block"
+
+
+@pytest.mark.parametrize("name", ALL_WORKFLOWS)
+def test_shell_blocks_keep_their_indentation(name: str):
+    """The exact shape that broke spec-watch.yml: a line that belongs to a
+    shell string but sits at or left of the ``run: |`` indent, which ends the
+    block. PyYAML rejects most such files, but a YAML parser's message does
+    not say which shell line fell out; this does."""
+    in_block, block_indent = False, 0
+    for lineno, line in enumerate((WORKFLOWS / name).read_text().splitlines(), 1):
+        stripped = line.lstrip()
+        indent = len(line) - len(stripped)
+        if stripped.startswith("run: |"):
+            in_block, block_indent = True, indent
+            continue
+        if in_block and stripped and indent <= block_indent:
+            in_block = False
+            assert stripped.startswith(("-", "#")) or ":" in stripped, (
+                f"{name}:{lineno}: a shell line fell out of its `run: |` block"
+            )
+
+
+# gh subcommands that pick their repository from the local git clone. `gh api`
+# is not one: callers name the repo in the URL path.
+_REPO_INFERRING_GH = re.compile(r"\bgh (issue|pr|release|label|run)\b")
+
+
+@pytest.mark.parametrize("name", ALL_WORKFLOWS)
+def test_gh_has_a_repository_without_a_checkout(name: str):
+    """uptime.yml and dispatcher-heartbeat.yml never check out the repo, so
+    every `gh issue` call failed with "not a git repository" and their alert
+    issues were never opened (found 2026-10-23). A job that runs such a gh
+    command must either check out the repo or set GH_REPO at workflow, job or
+    step level."""
+    doc = _load(name)
+    for job_id, job in doc["jobs"].items():
+        steps = job.get("steps") or []
+        if any(str(s.get("uses", "")).startswith("actions/checkout@") for s in steps):
+            continue
+        for step in steps:
+            if not _REPO_INFERRING_GH.search(step.get("run") or ""):
+                continue
+            envs = (doc.get("env") or {}, job.get("env") or {}, step.get("env") or {})
+            assert any("GH_REPO" in e for e in envs), (
+                f"{name}: job {job_id!r} step {step.get('name')!r} runs gh without a "
+                "checkout or GH_REPO; it will fail with 'not a git repository'"
+            )
+
+
+@pytest.mark.parametrize(
+    "name", ["scrape.yml", "watch-session.yml", "backfill.yml"]
+)
+def test_workflow_parses_and_has_core_keys(name: str):
+    doc = _load(name)
+    assert "jobs" in doc
+    assert _triggers(doc) is not None
+    for job in doc["jobs"].values():
+        assert job["runs-on"] == "ubuntu-latest"
+
+
+def test_scrape_triggers_and_concurrency():
+    doc = _load("scrape.yml")
+    triggers = _triggers(doc)
+    assert "workflow_dispatch" in triggers
+    # The Fly dispatcher is the only clock (RUNBOOK section 12); GitHub's
+    # schedule: trigger fires hours late here and must not come back.
+    assert "schedule" not in triggers
+    assert "inject_test_action" in triggers["workflow_dispatch"]["inputs"]
+    assert doc["concurrency"]["group"] == "scrape"
+    assert doc["concurrency"]["cancel-in-progress"] is False
+    assert doc["permissions"]["contents"] == "write"
+    assert doc["permissions"]["issues"] == "write"
+
+
+def test_watch_session_triggers_and_permissions():
+    doc = _load("watch-session.yml")
+    triggers = _triggers(doc)
+    assert "workflow_dispatch" in triggers
+    # The Fly dispatcher is the only clock (RUNBOOK section 12); GitHub's
+    # schedule: trigger fires hours late here and must not come back.
+    assert "schedule" not in triggers
+    assert doc["permissions"]["issues"] == "write"
+
+
+def _step_run(doc: dict, job: str, step_name: str) -> str:
+    steps = doc["jobs"][job]["steps"]
+    matches = [s for s in steps if s.get("name") == step_name]
+    assert matches, f"step {step_name!r} not found in job {job!r}"
+    return matches[0]["run"]
+
+
+def test_scrape_monitor_step_fails_on_unexpected_exit_code():
+    # `set +e` + captured rc must not swallow a monitor crash: only 0 and 20
+    # are expected; anything else must fail the step (dark-alert guard).
+    run = _step_run(_load("scrape.yml"), "scrape", "Unmatched-action monitor")
+    assert 'if [ "$rc" != "0" ] && [ "$rc" != "20" ]' in run
+    assert 'exit "$rc"' in run
+
+
+@pytest.mark.parametrize(
+    "step", ["Scrape live session (incremental)", "Sync documents (incremental)"]
+)
+@pytest.mark.parametrize("job_rc, step_rc", [(0, 0), (40, 0), (1, 1), (3, 3)])
+def test_scrape_steps_let_only_a_partial_run_through(tmp_path, step, job_rc, step_rc):
+    """Runs the step's real shell (as Actions does, with -e) on a stub uv."""
+    uv = tmp_path / "uv"
+    uv.write_text(f"#!/bin/sh\nexit {job_rc}\n")
+    uv.chmod(0o755)
+    out = tmp_path / "out"
+    done = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", _step_run(_load("scrape.yml"), "scrape", step)],
+        env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out)},
+    )
+    assert done.returncode == step_rc
+    assert out.read_text() == f"exit_code={job_rc}\n"
+
+
+def test_partial_scrape_is_committed_then_fails_the_run():
+    from pipeline.jobs.scrape_live import EXIT_PARTIAL
+
+    assert EXIT_PARTIAL == 40  # hard-coded in scrape.yml
+    steps = _load("scrape.yml")["jobs"]["scrape"]["steps"]
+    by_id = {s["id"]: s for s in steps if "id" in s}
+    last = steps[-1]
+    # always(): the README step's failure, reported just before, must not
+    # hide a partial scrape.
+    assert last["if"] == (
+        "always() && (steps.scrape.outputs.exit_code == '40' "
+        "|| steps.documents.outputs.exit_code == '40')"
+    )
+    assert {"scrape", "documents", "commit"} <= set(by_id)
+    assert "exit 1" in last["run"]
+    assert "if" not in by_id["commit"]
+    # A partial scrape must not vouch that upstream matches the data.
+    report = next(s for s in steps if s.get("name", "").startswith("Report the upstream"))
+    assert report["if"] == "steps.scrape.outputs.exit_code == '0'"
+    # build-db.yml must not skip a run that ended red.
+    build = _load("build-db.yml")
+    assert _triggers(build)["workflow_run"]["types"] == ["completed"]
+    assert "if" not in build["jobs"]["build"]
+
+
+def test_watch_session_step_fails_on_unexpected_exit_code():
+    run = _step_run(_load("watch-session.yml"), "watch", "Watch session")
+    assert 'if [ "$rc" != "0" ] && [ "$rc" != "10" ]' in run
+    assert 'exit "$rc"' in run
+
+
+def test_dispatcher_heartbeat_runs_on_githubs_clock_and_watches_dispatched_runs():
+    """The dispatcher's liveness alert. It is the one workflow allowed a
+    GitHub ``schedule:`` block (a day late is fine for it), it counts only
+    ``workflow_dispatch`` runs of its witness (a manual run must not vouch
+    for a dead dispatcher), and it goes red while the dispatcher is silent."""
+    doc = _load("dispatcher-heartbeat.yml")
+    triggers = _triggers(doc)
+    assert "schedule" in triggers and "workflow_dispatch" in triggers
+    assert "pull_request" not in triggers and "pull_request_target" not in triggers
+    assert doc["permissions"] == {"actions": "read", "issues": "write"}
+    assert doc["env"]["WITNESS_WORKFLOW"] == "uptime.yml"
+    look = _step_run(doc, "heartbeat", "Look for a recent dispatched run of the witness workflow")
+    assert "-f event=workflow_dispatch" in look
+    assert "created=" in look and "LOOKBACK_HOURS" in look
+    fail = _step_run(doc, "heartbeat", "Fail the run while the dispatcher is silent")
+    assert "exit 1" in fail
+
+
+def test_backfill_requires_session_ordinal_input():
+    doc = _load("backfill.yml")
+    triggers = _triggers(doc)
+    inputs = triggers["workflow_dispatch"]["inputs"]
+    assert "session_ordinal" in inputs
+    assert inputs["session_ordinal"]["required"] is True
+    assert doc["permissions"]["contents"] == "write"
+
+
+def _step(doc: dict, job: str, step_name: str) -> dict:
+    matches = [s for s in doc["jobs"][job]["steps"] if s.get("name") == step_name]
+    assert matches, f"step {step_name!r} not found in job {job!r}"
+    return matches[0]
+
+
+def test_build_db_triggers_cover_token_pushes():
+    """Merges arrive as `push`; the scrape's and backfill's data commits do
+    NOT (they push with the workflow token, which starts no workflows), so
+    the build must also run when those workflows complete. The names are
+    read from the workflow files: renaming one would otherwise silently
+    stop every data commit from being built."""
+    doc = _load("build-db.yml")
+    triggers = _triggers(doc)
+    assert triggers["push"]["branches"] == ["main"]
+    producers = {_load(name)["name"] for name in ("scrape.yml", "backfill.yml")}
+    assert set(triggers["workflow_run"]["workflows"]) == producers
+    assert triggers["workflow_run"]["types"] == ["completed"]
+    assert triggers["workflow_run"]["branches"] == ["main"]
+    assert "workflow_dispatch" in triggers
+    assert "schedule" not in triggers  # event-driven; not the dispatcher's business
+    assert doc["concurrency"] == {"group": "build-db", "cancel-in-progress": True}
+    assert doc["permissions"] == {"contents": "write"}
+    checkout = doc["jobs"]["build"]["steps"][0]
+    assert checkout["uses"].startswith("actions/checkout@")
+    assert checkout["with"]["ref"] == "main"
+
+
+def test_build_db_publishes_db_before_descriptor_and_pings_after():
+    doc = _load("build-db.yml")
+    publish = _step_run(doc, "build", "Publish the artifact")
+    assert publish.index("outputs.asset") < publish.index("outputs.descriptor") < publish.index(
+        "latest.json"
+    )
+    # A partial-corpus DB must never be published as fresh: the text-pack
+    # fetch fails the job, unlike the deploy entrypoint's best-effort fetch.
+    packs = _step(doc, "build", "Fetch text packs")
+    assert "||" not in packs["run"] and "GITHUB_TOKEN" in packs["env"]
+    ping = _step(doc, "build", "Ping MCP server to refresh")
+    assert ping["if"] == "steps.publish.outcome == 'success'"
+    assert "MCP_REFRESH_URL" in ping["env"]["URL"]
+    skip = _step_run(doc, "build", "Skip if this commit is already published")
+    assert "published=true" in skip and "published=false" in skip
+    prune = _step_run(doc, "build", "Prune old artifacts")
+    assert 'select(.name != "latest.json")' in prune
+
+
+def test_scrape_no_longer_pings_the_server_itself():
+    """The ping moved to build-db.yml so the server is only told to refresh
+    once the artifact for the new commit exists (issue #4). The scrape still
+    reports its upstream check, to /checked, never to /refresh itself."""
+    doc = _load("scrape.yml")
+    steps = doc["jobs"]["scrape"]["steps"]
+    names = [s.get("name") for s in steps]
+    assert "Ping MCP server to refresh" not in names
+    for step in steps:
+        if "MCP_REFRESH_URL" in str(step):
+            assert step["name"] == "Report the upstream check to the MCP server"
+            assert '"${URL%/refresh}/checked"' in step["run"]
+            assert '"$URL"' not in step["run"].replace('case "$URL"', "")
+    assert "Ping MCP server to refresh" in [
+        s.get("name") for s in _load("build-db.yml")["jobs"]["build"]["steps"]
+    ]
+
+
+def test_scrape_reports_the_upstream_check_last():
+    """The /checked report names the data tree left on main, so it must run
+    after the commit-and-push step, and the time it reports is captured
+    before the scrape reads upstream."""
+    names = [s.get("name") for s in _load("scrape.yml")["jobs"]["scrape"]["steps"]]
+    report = names.index("Report the upstream check to the MCP server")
+    assert report > names.index("Commit and push data changes")
+    assert names.index("Note when upstream was read") < names.index(
+        "Scrape live session (incremental)"
+    )
+
+
+def test_parity_carries_its_divergence_report_to_the_next_run():
+    """The undated-field lag rule (tests/parity/confirm.py) needs the previous
+    run's report: restored before the comparison, saved after it even when the
+    comparison fails, from the path the test reads and writes."""
+    steps = _load("parity.yml")["jobs"]["parity"]["steps"]
+    names = [s.get("name") for s in steps]
+    restore = steps[names.index("Restore the previous run's divergence report")]
+    compare = steps[names.index("Compare upstream with the MCP server")]
+    save = steps[names.index("Keep this run's divergence report for the next run")]
+    assert steps.index(restore) < steps.index(compare) < steps.index(save)
+
+    assert restore["uses"].startswith("actions/cache/restore@")
+    assert save["uses"].startswith("actions/cache/save@")
+    assert restore["with"]["path"] == save["with"]["path"]
+    # A cache key is write-once: unique per run to save, prefix-matched to
+    # restore the newest one.
+    assert "github.run_id" in save["with"]["key"]
+    assert save["with"]["key"].startswith(restore["with"]["restore-keys"])
+    assert "always()" in save["if"]
+
+    state_dir = restore["with"]["path"]
+    env = compare["env"]
+    assert env["MT_LEG_PARITY_PREVIOUS"] == env["MT_LEG_PARITY_REPORT"]
+    assert env["MT_LEG_PARITY_REPORT"].startswith(f"{state_dir}/")
+    assert "UNCONFIRMED" in compare["run"]
+
+
+def test_uptime_alerts_on_the_artifact_fallback():
+    """How an operator learns the artifact path degraded: a second issue from
+    the same off-box probe, keyed on the provenance /healthz reports."""
+    doc = _load("uptime.yml")
+    assert doc["env"]["FALLBACK_ISSUE_TITLE"] == "DB artifact path fell back to a local rebuild"
+    assert doc["env"]["ARTIFACT_GRACE_SECONDS"] == "7200"  # == refresh.DEFAULT_ARTIFACT_GRACE
+    probe = _step_run(doc, "probe", "Probe /healthz")
+    for key in ("last_refresh.status", "last_local_build.at", "last_local_build.reason", "db_source"):
+        assert key in probe
+    decide = _step_run(doc, "probe", "Decide on the artifact path")
+    assert "FALLBACK_WINDOW_SECONDS" in decide
+    assert "artifact_pending|artifact_failed" in decide
+    assert "artifact_schema_mismatch" in decide
+    opener = _step(doc, "probe", "Open or append the fallback issue")
+    assert opener["if"] == "steps.artifact.outputs.fallback == 'true'"
+    assert "build-db.yml" in opener["run"]
+    closer = _step(doc, "probe", "Close the fallback issue on recovery")
+    assert closer["if"] == "steps.artifact.outputs.fallback == 'false'"
+    fail = _step(doc, "probe", "Fail the run when unhealthy")
+    assert "steps.artifact.outputs.fallback == 'true'" in fail["if"]
+
+
+# --- uptime.yml: stuck clients -------------------------------------------
+# The shell is executed against stub `curl` and `gh`: a failing gh call once
+# left these runs green, which no string check on the YAML would show.
+
+needs_jq = pytest.mark.skipif(shutil.which("jq") is None, reason="jq not installed")
+
+
+@pytest.fixture
+def run_uptime_step(tmp_path):
+    doc = _load("uptime.yml")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+
+    def stub(name, body):
+        path = bin_dir / name
+        path.write_text(f"#!/usr/bin/env bash\n{body}\n")
+        path.chmod(0o755)
+
+    def run(step, *, code="200", stats=None, open_issue="", token="t", **env):
+        (tmp_path / "canned.json").write_text(
+            stats if isinstance(stats, str) else json.dumps(stats)
+        )
+        stub("curl", f"cp canned.json auth-stats.json; printf '%s' {code}")
+        stub("gh", f'echo "$*" >> gh.log; [ "$2" = list ] && echo "{open_issue}"; exit 0')
+        output = tmp_path / "output"
+        output.write_text("")
+        gh_log = tmp_path / "gh.log"
+        gh_log.write_text("")
+        script = re.sub(r"\$\{\{.*?\}\}", "X", _step_run(doc, "probe", step))
+        done = subprocess.run(
+            ["bash", "-e", "-c", script],
+            cwd=tmp_path,
+            env={
+                **{k: str(v) for k, v in doc["env"].items()},
+                "PATH": f"{bin_dir}:{os.environ['PATH']}",
+                "GITHUB_OUTPUT": str(output),
+                "TOKEN": token,
+                **env,
+            },
+            capture_output=True,
+            text=True,
+        )
+        assert done.returncode == 0, done.stderr
+        outputs = dict(line.split("=", 1) for line in output.read_text().splitlines())
+        return outputs, done.stdout, gh_log.read_text()
+
+    return run
+
+
+def _stats(*throttled):
+    return {
+        "since": "2027-01-01T00:00:00Z",
+        "rejected": 99,
+        "throttled": [
+            {"client": "203.0.113.7", "for_seconds": s, "rejected": r} for s, r in throttled
+        ],
+    }
+
+
+@needs_jq
+@pytest.mark.parametrize(
+    "throttled, stuck, longest, rejected",
+    [
+        ([], "0", "0", "0"),
+        ([(3600, 5)], "0", "0", "0"),
+        ([(9000, 40), (3601, 2), (10, 7)], "2", "9000", "42"),
+    ],
+)
+def test_uptime_counts_stuck_clients_without_naming_them(
+    run_uptime_step, throttled, stuck, longest, rejected
+):
+    out, log, _ = run_uptime_step("Check for stuck clients", stats=_stats(*throttled))
+    assert (out["stuck"], out["longest"], out["stuck_rejected"]) == (stuck, longest, rejected)
+    assert "203.0.113.7" not in log
+
+
+@needs_jq
+@pytest.mark.parametrize(
+    "kwargs, misconfigured",
+    [
+        ({"code": "403"}, True),
+        ({"code": "401"}, True),
+        ({"code": "404"}, False),  # image from before the endpoint
+        ({"code": "503"}, False),
+        ({"code": "200", "stats": "not json"}, False),
+        ({"code": "200", "stats": {}}, False),
+        ({"token": ""}, False),
+    ],
+)
+def test_uptime_stuck_client_check_never_concludes_from_a_bad_answer(
+    run_uptime_step, kwargs, misconfigured
+):
+    out, log, _ = run_uptime_step("Check for stuck clients", **kwargs)
+    assert "stuck" not in out  # so neither the open nor the close step runs
+    assert (out.get("misconfigured") == "true") is misconfigured
+    assert ("::error::" if misconfigured else "::warning::") in log
+
+
+def test_uptime_opens_the_stuck_client_issue_once(run_uptime_step, tmp_path):
+    env = {"STUCK": "1", "LONGEST": "9000", "STUCK_REJECTED": "40"}
+    _, _, gh = run_uptime_step("Open the stuck-client issue", **env)
+    assert "issue create" in gh
+    body = (tmp_path / "throttle-body.md").read_text()
+    assert "1 client(s)" in body and "9000s" in body and "`/auth-stats`" in body
+    _, _, gh = run_uptime_step("Open the stuck-client issue", open_issue="12", **env)
+    assert "issue list" in gh
+    assert "issue create" not in gh and "issue comment" not in gh
+
+
+def test_uptime_closes_the_stuck_client_issue(run_uptime_step):
+    _, _, gh = run_uptime_step("Close the stuck-client issue", open_issue="12")
+    assert "issue close 12" in gh
+    _, _, gh = run_uptime_step("Close the stuck-client issue")
+    assert "issue list" in gh and "issue close" not in gh
+
+
+def test_uptime_stuck_client_wiring():
+    doc = _load("uptime.yml")
+    assert _step(doc, "probe", "Open the stuck-client issue")["if"] == (
+        "steps.throttle.outputs.stuck != '' && steps.throttle.outputs.stuck != '0'"
+    )
+    assert _step(doc, "probe", "Close the stuck-client issue")["if"] == (
+        "steps.throttle.outputs.stuck == '0'"
+    )
+    verdict = _step(doc, "probe", "Fail the run when unhealthy")["if"]
+    assert "steps.throttle.outputs.misconfigured == 'true'" in verdict
+    assert "stuck" not in verdict  # a stranger must not be able to fail the run
+    # The probe's token must be allowed to read the endpoint it calls.
+    fly = (WORKFLOWS.parents[1] / "fly.toml").read_text()
+    assert re.search(r'MT_LEG_AUTH_STATS_CLIENTS = ".*\bgithub-actions\b.*"', fly)
+
+
+# --- public-repository hardening ------------------------------------------
+# Once the repository is public, anyone can open an issue or a pull request.
+
+
+def _all_steps(doc: dict):
+    for job in doc["jobs"].values():
+        yield from job.get("steps") or []
+
+
+@pytest.mark.parametrize("name", ALL_WORKFLOWS)
+def test_actions_are_pinned_to_a_commit(name: str):
+    # A tag can be moved to different code after review; a commit id cannot.
+    for step in _all_steps(_load(name)):
+        uses = step.get("uses")
+        if uses and not uses.startswith("./"):
+            assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", uses), f"{name}: {uses}"
+
+
+@pytest.mark.parametrize("name", ALL_WORKFLOWS)
+def test_alert_issues_are_found_by_author_as_well_as_title(name: str):
+    # Title alone would let a stranger's same-titled issue soak up the alert's
+    # comments, be closed by the recovery step, or stop the real one opening.
+    for step in _all_steps(_load(name)):
+        run = step.get("run") or ""
+        for lookup in re.findall(r"gh issue list.*\n.*", run):
+            assert "--json number,title,author" in lookup, f"{name}: {step.get('name')}"
+            assert '.author.login == \\"app/github-actions\\"' in lookup, (
+                f"{name}: {step.get('name')}"
+            )
+
+
+@pytest.mark.parametrize("name", ["uptime.yml", "dispatcher-heartbeat.yml"])
+def test_values_read_from_outside_reach_the_shell_through_env(name: str):
+    # ${{ steps.x.outputs.y }} is pasted into the script before bash parses
+    # it. These two workflows carry text from a server response or an API, so
+    # it must arrive as an environment variable, which bash never re-parses.
+    for step in _all_steps(_load(name)):
+        assert "steps." not in "".join(
+            re.findall(r"\$\{\{.*?\}\}", step.get("run") or "")
+        ), f"{name}: {step.get('name')}"
+
+
+def test_issue_lookup_ignores_an_issue_opened_by_someone_else(tmp_path):
+    if shutil.which("jq") is None:
+        pytest.skip("jq not installed")
+    run = _step_run(_load("scrape.yml"), "scrape", "Open/append pinned issue on new unmatched strings")
+    (program,) = re.findall(r'--jq "(.*?)" \| head', run)
+    program = program.replace('\\"', '"').replace("$TITLE", "T")
+    issues = [
+        {"number": 7, "title": "T", "author": {"login": "stranger"}},
+        {"number": 9, "title": "T", "author": {"login": "app/github-actions"}},
+        {"number": 11, "title": "Other", "author": {"login": "app/github-actions"}},
+    ]
+    done = subprocess.run(
+        ["jq", "-r", program], input=json.dumps(issues), capture_output=True, text=True, check=True
+    )
+    assert done.stdout.split() == ["9"]
+
+
+def test_dependabot_proposes_updates_for_the_pinned_actions():
+    # Pinning to commit ids is only safe with something watching for releases.
+    doc = yaml.safe_load((WORKFLOWS.parent / "dependabot.yml").read_text())
+    assert doc["version"] == 2
+    (entry,) = [u for u in doc["updates"] if u["package-ecosystem"] == "github-actions"]
+    assert entry["directory"] == "/"
+    assert entry["schedule"]["interval"] in {"daily", "weekly", "monthly"}
+
+
+def test_the_tag_pushing_workflow_does_not_restore_a_dependency_cache():
+    # pull_request_target plus a write token is the case where a poisoned
+    # cache matters; setup-uv itself turns caching off there from v10.
+    doc = _load("junction-tags.yml")
+    assert "pull_request_target" in _triggers(doc)
+    (setup,) = [s for s in _all_steps(doc) if "setup-uv" in (s.get("uses") or "")]
+    assert setup["with"]["enable-cache"] is False
+
+
+@pytest.mark.parametrize("name,job", [("scrape.yml", "scrape"), ("backfill.yml", "backfill")])
+def test_data_workflows_refresh_the_readme_table_in_the_data_commit(name: str, job: str):
+    """The commit that changes a session's coverage also updates the README.
+
+    A refresh that fails must not cost the data: its exit code is recorded,
+    the commit goes ahead, and a later step turns the run red.
+    """
+    steps = _load(name)["jobs"][job]["steps"]
+    names = [s.get("name", "") for s in steps]
+    refresh = names.index("Refresh the README coverage table")
+    commit = names.index("Commit and push data changes")
+    fail = names.index("Fail the run if the README table could not be refreshed")
+    assert refresh < commit < fail
+    assert "coverage_table --write-readme || rc=$?" in steps[refresh]["run"]
+    assert 'echo "exit_code=$rc"' in steps[refresh]["run"]
+    assert "git add data/ README.md" in steps[commit]["run"]
+    assert "if" not in steps[commit]
+    assert steps[fail]["if"] == "steps.readme.outputs.exit_code != '0'"
+    assert "exit 1" in steps[fail]["run"]

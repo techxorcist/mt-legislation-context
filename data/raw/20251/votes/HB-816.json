@@ -1,0 +1,1071 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 4,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 47,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 49,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 51,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 56,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 59,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 63,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 68,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 69,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 73,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 75,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 79,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 83,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 98,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 99,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 105,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 106,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 112,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 115,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 117,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 119,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 121,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 136,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 139,
+        "vote": "ABSENT"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 143,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 144,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 146,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 147,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 148,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 157,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 163,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 176,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 177,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 181,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 182,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 185,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 186,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 199,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 200,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 230,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 232,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 233,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 234,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 236,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 240,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 272,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 293,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 816",
+    "bill_status_id": 52807,
+    "chamber": "HOUSE",
+    "date": "2025-03-06T10:01:23",
+    "id": 1877,
+    "motion": "Do Pass",
+    "sequence": 1140,
+    "session_ordinal": 20251,
+    "source": "floor"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 4,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 47,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 49,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 51,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 56,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 59,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 63,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 68,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 69,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 73,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 75,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 79,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 83,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 98,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 99,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 105,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 106,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 112,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 115,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 117,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 119,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 121,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 136,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 139,
+        "vote": "ABSENT"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 143,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 144,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 146,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 147,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 148,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 157,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 163,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 176,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 177,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 181,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 182,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 185,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 186,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 199,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 200,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 230,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 232,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 233,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 234,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 236,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 240,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 272,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 293,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 816",
+    "bill_status_id": 53683,
+    "chamber": "HOUSE",
+    "date": "2025-03-07T09:20:12",
+    "id": 2199,
+    "motion": "Do Pass",
+    "sequence": 1351,
+    "session_ordinal": 20251,
+    "source": "floor"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 49,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 234,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 240,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 147,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 79,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 182,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 143,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 117,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 59,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 816",
+    "bill_status_id": 51178,
+    "chamber": "HOUSE",
+    "date": "2025-03-04T11:56:40",
+    "id": 3161,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 99,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 98,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 186,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 83,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 185,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 75,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 148,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 136,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 105,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 106,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 51,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 73,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 176,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 200,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 47,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 236,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 293,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 63,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 115,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 181,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 68,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 119,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 816",
+    "bill_status_id": 52969,
+    "chamber": "HOUSE",
+    "date": "2025-03-06T13:18:37",
+    "id": 3285,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 145,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 124,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 229,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 128,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 160,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 816",
+    "bill_status_id": 77106,
+    "chamber": "SENATE",
+    "date": "2025-04-07T10:55:50",
+    "id": 5834,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

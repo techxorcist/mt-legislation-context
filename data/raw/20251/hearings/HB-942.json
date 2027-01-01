@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 942",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-04-01T07:00:00",
+    "id": 3148,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 942",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-03T07:30:00",
+    "id": 3229,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 942",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-02T14:00:00",
+    "id": 3273,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

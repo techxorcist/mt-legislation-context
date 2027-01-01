@@ -1,0 +1,132 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 128,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 39,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 161,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 88,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 34,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 26,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 24,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 33,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 48,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 152,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 31,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 445",
+    "bill_status_id": null,
+    "chamber": "SENATE",
+    "date": "2025-03-01T16:10:33",
+    "id": 2951,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 128,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 39,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 161,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 88,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 34,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 26,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 24,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 33,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 48,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 152,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 31,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 445",
+    "bill_status_id": 49814,
+    "chamber": "SENATE",
+    "date": "2025-03-01T16:15:36",
+    "id": 2952,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

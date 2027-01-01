@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 881",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-04-03T15:00:00",
+    "id": 2981,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 881",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-04-01T15:00:00",
+    "id": 3111,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 881",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-03T14:00:00",
+    "id": 3301,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 881",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-04-16T15:00:00",
+    "id": 3603,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 881",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-04-18T15:00:00",
+    "id": 3632,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  }
+]

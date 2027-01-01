@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 3",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-01-14T09:00:00",
+    "id": 171,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 3",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-11T09:00:00",
+    "id": 897,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 303",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-02-21T15:00:00",
+    "id": 1244,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 303",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-03-21T10:00:00",
+    "id": 2403,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "bill_key": "HB 5",
+    "committee_id": 38,
+    "committee_name": "Joint Appropriations Subcommittee on Long Range Planning (F)",
+    "date": "2025-01-28T08:30:00",
+    "id": 492,
+    "location": "Room 317 B",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 5",
+    "committee_id": 48,
+    "committee_name": "Joint Appropriations Subcommittee - Sections F & B",
+    "date": "2025-02-04T08:30:00",
+    "id": 553,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 5",
+    "committee_id": 49,
+    "committee_name": "Joint Appropriations Subcommittee - Sections F & E",
+    "date": "2025-01-29T08:30:00",
+    "id": 554,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 5",
+    "committee_id": 50,
+    "committee_name": "Joint Appropriations Subcommittee - Sections F & A",
+    "date": "2025-01-30T08:30:00",
+    "id": 588,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 5",
+    "committee_id": 51,
+    "committee_name": "Joint Appropriations Subcommittee - Sections F & C",
+    "date": "2025-02-03T08:30:00",
+    "id": 592,
+    "location": "Room 317C",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 5",
+    "committee_id": 52,
+    "committee_name": "Joint Appropriations Subcommittee - Sections F & D",
+    "date": "2025-02-05T08:30:00",
+    "id": 593,
+    "location": "Room 317A",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 5",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-17T10:00:00",
+    "id": 2216,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 5",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-07T10:00:00",
+    "id": 3307,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "_comment": [
+    "The accepted disagreements between our derivation and the Legislature's",
+    "record over the 2025 session, kept as data so every change to them shows",
+    "in a PR diff. tests/test_vocabulary_concordance.py asserts the observed",
+    "sets EQUAL what is listed here: a disagreement that disappears (staff fix",
+    "the table upstream) fails the test as surely as a new one."
+  ],
+  "action_level": {
+    "_comment": [
+      "Rows where the upstream `result` is a negative outcome but the MTFP key",
+      "we resolved to carries no `failed` flag, or the reverse. Keyed by",
+      "'resolved key|result'. The two correction rows are the #44 inversions;",
+      "the rest are MTFP semantics: not concurring in the other chamber's",
+      "amendments sends a bill to conference, it does not kill it, so MTFP",
+      "never flagged those keys as failed."
+    ],
+    "corrections": {
+      "committee-report-inverted": {"applied": 273, "not_applied": 0, "review": 0},
+      "third-reading-inverted": {"applied": 14, "not_applied": 888, "review": 0}
+    },
+    "accepted": {
+      "Committee Report--Bill Concurred as Amended|BILL_NOT_CONCURRED_AS_AMENDED": {
+        "count": 273,
+        "reason": "#44 correction applied: the upstream row is inverted; every instance follows an affirmative executive action"
+      },
+      "3rd Reading Failed|BILL_CONCURRED": {
+        "count": 14,
+        "reason": "#44 correction applied: the attached floor vote failed"
+      },
+      "2nd Reading Senate Amendments Not Concurred|BILL_NOT_CONCURRED_AS_AMENDED": {
+        "count": 10,
+        "reason": "not concurring in amendments sends the bill to conference; MTFP carries no failed flag"
+      },
+      "2nd Reading House Amendments Not Concurred|BILL_NOT_CONCURRED_AS_AMENDED": {
+        "count": 10,
+        "reason": "not concurring in amendments sends the bill to conference; MTFP carries no failed flag"
+      },
+      "2nd Reading Governor's Proposed Amendments Not Adopted|BILL_NOT_CONCURRED_AS_AMENDED": {
+        "count": 1,
+        "reason": "rejecting the Governor's amendments returns the bill to the Governor; MTFP carries no failed flag"
+      },
+      "Committee Report--Resolution Not Adopted|RESOLUTION_FAILED": {
+        "count": 2,
+        "reason": "MTFP's key carries no failed flag; the resolutions died by the deadline rule instead"
+      },
+      "3rd Reading Conference Committee Report Rejected|REPORT_REJECTED": {
+        "count": 1,
+        "reason": "a rejected conference report sends the bill back to conference; MTFP carries no failed flag"
+      }
+    }
+  },
+  "bill_level": {
+    "_comment": [
+      "Bills whose derived status and the stage of their last staged action do",
+      "not agree through pipeline/config/status_stage_concordance.json.",
+      "HJ 4 was listed until the Legislature corrected its record (scrape of",
+      "2026-11-10): its Secretary of State filing moved from (S) code 257 with no",
+      "stage to (H) code 657 staged 'Became Law', so it now agrees."
+    ],
+    "accepted": {}
+  },
+  "progress_since_july": {
+    "_comment": [
+      "Bills whose step-by-step progress differs from the July 2025 snapshot.",
+      "All 91 passed their first chamber and left it, then died later. The",
+      "ported rule let the session-end 'Died in Process' row, which the",
+      "originating chamber records wherever a bill died, mark the first-chamber",
+      "step blocked ('Failed in House' on a bill the House had passed). The",
+      "step now reads passed and the block sits where the bill stopped: the",
+      "second chamber (87) or reconciliation (4). Derived status is unchanged",
+      "for every one of them. See _last_floor_action in",
+      "pipeline/derive/progress.py."
+    ],
+    "bills": [
+      "HB 30", "HB 35", "HB 36", "HB 57", "HB 93", "HB 94", "HB 116", "HB 155",
+      "HB 169", "HB 174", "HB 176", "HB 223", "HB 247", "HB 258", "HB 313", "HB 316",
+      "HB 334", "HB 364", "HB 377", "HB 395", "HB 408", "HB 451", "HB 488", "HB 528",
+      "HB 546", "HB 557", "HB 569", "HB 594", "HB 662", "HB 803", "HB 821", "HB 822",
+      "HB 827", "HB 848", "HB 856", "HJ 43", "HJ 51", "HJ 54", "HJ 58", "HJ 59",
+      "HJ 60", "HJ 63", "HJ 65", "HJ 69", "HJ 70", "HJ 71", "HJ 72", "HJ 73",
+      "HJ 75", "SB 13", "SB 14", "SB 15", "SB 21", "SB 42", "SB 49", "SB 90",
+      "SB 92", "SB 120", "SB 129", "SB 136", "SB 138", "SB 150", "SB 151", "SB 156",
+      "SB 164", "SB 185", "SB 222", "SB 231", "SB 266", "SB 287", "SB 312", "SB 314",
+      "SB 318", "SB 321", "SB 322", "SB 324", "SB 329", "SB 345", "SB 359", "SB 379",
+      "SB 395", "SB 411", "SB 461", "SB 473", "SB 474", "SB 540", "SJ 22", "SJ 34",
+      "SJ 43", "SJ 44", "SJ 46"
+    ]
+  }
+}

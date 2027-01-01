@@ -1,0 +1,75 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 144,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 272,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 445",
+    "bill_status_id": 40521,
+    "chamber": "HOUSE",
+    "date": "2025-02-19T15:21:41",
+    "id": 1605,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

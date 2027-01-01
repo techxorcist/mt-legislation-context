@@ -1,0 +1,140 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 94,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 87,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 29,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 124,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 239,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 28,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 92,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 118,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 162,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 32,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 210",
+    "bill_status_id": 41324,
+    "chamber": "SENATE",
+    "date": "2025-02-04T16:03:06",
+    "id": 756,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 94,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 87,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 29,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 124,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 239,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 28,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 92,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 118,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 162,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 32,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 210",
+    "bill_status_id": null,
+    "chamber": "SENATE",
+    "date": "2025-02-04T15:53:54",
+    "id": 3532,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

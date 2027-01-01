@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HJ 49",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-04-14T15:00:00",
+    "id": 3488,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HJ 49",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-04-28T15:00:00",
+    "id": 3798,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

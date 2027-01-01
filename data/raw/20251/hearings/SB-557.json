@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 557",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-04T15:00:00",
+    "id": 3206,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 557",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-02T15:00:00",
+    "id": 3258,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

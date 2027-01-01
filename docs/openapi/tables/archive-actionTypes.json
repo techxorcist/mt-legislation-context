@@ -1,0 +1,3669 @@
+[
+ {
+  "code": 509,
+  "description": "(H) Sponsor Rebuttal to Fiscal Note Received",
+  "progressCategory": null
+ },
+ {
+  "code": 510,
+  "description": "(H) Sponsor Rebuttal to Fiscal Note Printed",
+  "progressCategory": null
+ },
+ {
+  "code": 512,
+  "description": "(H) Hearing",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 513,
+  "description": "(H) Hearing",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 514,
+  "description": "(H) Hearing Canceled",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 515,
+  "description": "(H) Hearing Canceled",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 516,
+  "description": "(H) Committee Executive Action--Bill Passed",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 517,
+  "description": "(H) Committee Executive Action--Bill Concurred",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 530,
+  "description": "(H) Committee Report--Bill Passed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 531,
+  "description": "(H) Committee Report--Bill Concurred",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 553,
+  "description": "(H) Scheduled for 2nd Reading",
+  "progressCategory": null
+ },
+ {
+  "code": 556,
+  "description": "(H) 2nd Reading Passed",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 557,
+  "description": "(H) 2nd Reading Concurred",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 594,
+  "description": "(H) Scheduled for 3rd Reading",
+  "progressCategory": null
+ },
+ {
+  "code": 596,
+  "description": "(H) 3rd Reading Passed",
+  "progressCategory": {
+   "code": "060",
+   "description": "In First House--Through 3rd Reading"
+  }
+ },
+ {
+  "code": 597,
+  "description": "(H) 3rd Reading Concurred",
+  "progressCategory": {
+   "code": "110",
+   "description": "In Second House--Through 3rd Reading"
+  }
+ },
+ {
+  "code": 605,
+  "description": "(H) Transmitted to Senate",
+  "progressCategory": {
+   "code": "070",
+   "description": "Transmitted to Second House"
+  }
+ },
+ {
+  "code": 606,
+  "description": "(H) Returned to Senate",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 652,
+  "description": "(H) Sent to Enrolling",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 653,
+  "description": "(H) Returned from Enrolling",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 654,
+  "description": "(H) Signed by Speaker",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 655,
+  "description": "(H) Transmitted to Governor",
+  "progressCategory": {
+   "code": "180",
+   "description": "Transmitted to Governor"
+  }
+ },
+ {
+  "code": 656,
+  "description": "(H) Signed by Governor",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 658,
+  "description": "Chapter Number Assigned",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 501,
+  "description": "(H) First Reading",
+  "progressCategory": {
+   "code": "020",
+   "description": "In First House--Introduced"
+  }
+ },
+ {
+  "code": 134,
+  "description": "(S) Committee Report--Bill Not Passed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 153,
+  "description": "(S) Scheduled for 2nd Reading",
+  "progressCategory": null
+ },
+ {
+  "code": 237,
+  "description": "(S) Returned with Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "145",
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 238,
+  "description": "(S) Returned with Governor's Line-item Veto",
+  "progressCategory": {
+   "code": "145",
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 637,
+  "description": "(H) Returned with Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "145",
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 638,
+  "description": "(H) Returned with Governor's Line-item Veto",
+  "progressCategory": {
+   "code": "145",
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 534,
+  "description": "(H) Committee Report--Bill Not Passed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 158,
+  "description": "(S) 2nd Reading Passed as Amended",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 558,
+  "description": "(H) 2nd Reading Passed as Amended",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 541,
+  "description": "(H) Adverse Committee Report Rejected",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 141,
+  "description": "(S) Adverse Committee Report Rejected",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 217,
+  "description": "(S) Conference Committee Appointed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 227,
+  "description": "(S) Free Conference Committee Appointed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 617,
+  "description": "(H) Conference Committee Appointed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 627,
+  "description": "(H) Free Conference Committee Appointed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 267,
+  "description": "(S) Missed Deadline for General Bill Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 124,
+  "description": "(S) Tabled in Committee",
+  "progressCategory": {
+   "code": "025",
+   "description": "In First House Committee--Tabled"
+  }
+ },
+ {
+  "code": 125,
+  "description": "(S) Tabled in Committee",
+  "progressCategory": {
+   "code": "075",
+   "description": "In Second House Committee--Tabled"
+  }
+ },
+ {
+  "code": 524,
+  "description": "(H) Tabled in Committee",
+  "progressCategory": {
+   "code": "025",
+   "description": "In First House Committee--Tabled"
+  }
+ },
+ {
+  "code": 2,
+  "description": "(C) Draft to Requester for Review",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 3,
+  "description": "(C) Draft Back for Requester Changes",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 5,
+  "description": "(C) Draft Back for Technical Correction",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 6,
+  "description": "(C) Draft Back for Redo",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 8,
+  "description": "(C) Draft On Hold",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 13,
+  "description": "(C) Draft in Edit",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 15,
+  "description": "(C) Draft to Drafter - Edit Review [SAB]",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 16,
+  "description": "(C) Draft to Drafter - Edit Review",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 18,
+  "description": "(C) Draft in Final Drafter Review",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 19,
+  "description": "(C) Draft in Assembly/Executive Director Review",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 20,
+  "description": "(C) Pre-Introduction Letter Sent",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 22,
+  "description": "(C) Draft Ready for Delivery",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 23,
+  "description": "(C) Draft Delivered to Requester",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 100,
+  "description": "(S) Introduced",
+  "progressCategory": {
+   "code": "020",
+   "description": "In First House--Introduced"
+  }
+ },
+ {
+  "code": 101,
+  "description": "(S) First Reading",
+  "progressCategory": {
+   "code": "020",
+   "description": "In First House--Introduced"
+  }
+ },
+ {
+  "code": 102,
+  "description": "(S) Referred to Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 103,
+  "description": "(S) Referred to Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 104,
+  "description": "(S) Sponsor List Modified",
+  "progressCategory": null
+ },
+ {
+  "code": 1,
+  "description": "(C) Draft Request Received",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 106,
+  "description": "(S) Fiscal Note Received",
+  "progressCategory": null
+ },
+ {
+  "code": 108,
+  "description": "(S) Sponsor Rebuttal to Fiscal Note Requested",
+  "progressCategory": null
+ },
+ {
+  "code": 109,
+  "description": "(S) Sponsor Rebuttal to Fiscal Note Received",
+  "progressCategory": null
+ },
+ {
+  "code": 110,
+  "description": "(S) Sponsor Rebuttal to Fiscal Note Printed",
+  "progressCategory": null
+ },
+ {
+  "code": 112,
+  "description": "(S) Hearing",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 113,
+  "description": "(S) Hearing",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 114,
+  "description": "(S) Hearing Canceled",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 115,
+  "description": "(S) Hearing Canceled",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 116,
+  "description": "(S) Committee Executive Action--Bill Passed",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 117,
+  "description": "(S) Committee Executive Action--Bill Concurred",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 130,
+  "description": "(S) Committee Report--Bill Passed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 131,
+  "description": "(S) Committee Report--Bill Concurred",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 156,
+  "description": "(S) 2nd Reading Passed",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 157,
+  "description": "(S) 2nd Reading Concurred",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 194,
+  "description": "(S) Scheduled for 3rd Reading",
+  "progressCategory": null
+ },
+ {
+  "code": 196,
+  "description": "(S) 3rd Reading Passed",
+  "progressCategory": {
+   "code": "060",
+   "description": "In First House--Through 3rd Reading"
+  }
+ },
+ {
+  "code": 205,
+  "description": "(S) Transmitted to House",
+  "progressCategory": {
+   "code": "070",
+   "description": "Transmitted to Second House"
+  }
+ },
+ {
+  "code": 206,
+  "description": "(S) Returned to House",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 252,
+  "description": "(S) Sent to Enrolling",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 253,
+  "description": "(S) Returned from Enrolling",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 255,
+  "description": "(S) Transmitted to Governor",
+  "progressCategory": {
+   "code": "180",
+   "description": "Transmitted to Governor"
+  }
+ },
+ {
+  "code": 256,
+  "description": "(S) Signed by Governor",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 258,
+  "description": "Chapter Number Assigned",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 500,
+  "description": "(H) Introduced",
+  "progressCategory": {
+   "code": "020",
+   "description": "In First House--Introduced"
+  }
+ },
+ {
+  "code": 502,
+  "description": "(H) Referred to Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 503,
+  "description": "(H) Referred to Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 504,
+  "description": "(H) Sponsor List Modified",
+  "progressCategory": null
+ },
+ {
+  "code": 506,
+  "description": "(H) Fiscal Note Received",
+  "progressCategory": null
+ },
+ {
+  "code": 507,
+  "description": "(H) Fiscal Note Printed",
+  "progressCategory": null
+ },
+ {
+  "code": 525,
+  "description": "(H) Tabled in Committee",
+  "progressCategory": {
+   "code": "075",
+   "description": "In Second House Committee--Tabled"
+  }
+ },
+ {
+  "code": 118,
+  "description": "(S) Committee Executive Action--Bill Passed as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 120,
+  "description": "(S) Committee Executive Action--Bill Not Passed",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 121,
+  "description": "(S) Committee Executive Action--Bill Not Concurred",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 122,
+  "description": "(S) Committee Executive Action--Bill Not Passed as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 123,
+  "description": "(S) Committee Executive Action--Bill Not Concurred as Amended",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 126,
+  "description": "(S) Taken from Table in Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 127,
+  "description": "(S) Taken from Table in Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 208,
+  "description": "(S) Returned to House with Amendments",
+  "progressCategory": {
+   "code": "120",
+   "description": "Returned to First House with Second House Amendments"
+  }
+ },
+ {
+  "code": 257,
+  "description": "(S) Filed with Secretary of State",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 132,
+  "description": "(S) Committee Report--Bill Passed as Amended",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 133,
+  "description": "(S) Committee Report--Bill Concurred as Amended",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 135,
+  "description": "(S) Committee Report--Bill Not Concurred",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 136,
+  "description": "(S) Committee Report--Bill Not Passed as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 137,
+  "description": "(S) Committee Report--Bill Not Concurred as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 139,
+  "description": "(S) Adverse Committee Report Adopted",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 142,
+  "description": "(S) Adverse Committee Report Rejected",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 145,
+  "description": "(S) Placed on Consent Calendar",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 146,
+  "description": "(S) Placed on Consent Calendar",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 147,
+  "description": "(S) Objection Submitted to Consent Calendar Placement",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 148,
+  "description": "(S) Objection Submitted to Consent Calendar Placement",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 218,
+  "description": "(S) Conference Committee Report Received",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 228,
+  "description": "(S) Free Conference Committee Report Received",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 172,
+  "description": "(S) Resolution Adopted",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 572,
+  "description": "(H) Resolution Adopted",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 154,
+  "description": "(S) Scheduled for Consideration under Special Orders",
+  "progressCategory": null
+ },
+ {
+  "code": 128,
+  "description": "(S) Rereferred to Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 129,
+  "description": "(S) Rereferred to Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 187,
+  "description": "(S) Taken from 2nd Reading; Rereferred to Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 538,
+  "description": "(H) Scheduled for Adverse Committee Report Vote",
+  "progressCategory": null
+ },
+ {
+  "code": 545,
+  "description": "(H) Placed on Consent Calendar",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 546,
+  "description": "(H) Placed on Consent Calendar",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 4,
+  "description": "(C) Draft Taken Off Hold",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 7,
+  "description": "(C) Draft Taken by Drafter",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 14,
+  "description": "(C) Draft to Drafter - Edit Review [JLN]",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 17,
+  "description": "(C) Draft in Input/Proofing",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 30,
+  "description": "(C) Draft Canceled",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 105,
+  "description": "(S) Fiscal Note Requested",
+  "progressCategory": null
+ },
+ {
+  "code": 107,
+  "description": "(S) Fiscal Note Printed",
+  "progressCategory": null
+ },
+ {
+  "code": 254,
+  "description": "(S) Signed by President",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 505,
+  "description": "(H) Fiscal Note Requested",
+  "progressCategory": null
+ },
+ {
+  "code": 508,
+  "description": "(H) Sponsor Rebuttal to Fiscal Note Requested",
+  "progressCategory": null
+ },
+ {
+  "code": 138,
+  "description": "(S) Scheduled for Adverse Committee Report Vote",
+  "progressCategory": null
+ },
+ {
+  "code": 9,
+  "description": "(C) Fiscal Note Probable",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 528,
+  "description": "(H) Rereferred to Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 529,
+  "description": "(H) Rereferred to Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 119,
+  "description": "(S) Committee Executive Action--Bill Concurred as Amended",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 186,
+  "description": "(S) Taken from 2nd Reading; Rereferred to Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 197,
+  "description": "(S) 3rd Reading Concurred",
+  "progressCategory": {
+   "code": "110",
+   "description": "In Second House--Through 3rd Reading"
+  }
+ },
+ {
+  "code": 12,
+  "description": "(C) Draft in Legal Review",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 28,
+  "description": "(C) Bill Draft Text Available Electronically",
+  "progressCategory": null
+ },
+ {
+  "code": 29,
+  "description": "(C) Introduced Bill Text Available Electronically",
+  "progressCategory": null
+ },
+ {
+  "code": 143,
+  "description": "(S) Reconsidered Adoption of Adverse Committee Report",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 144,
+  "description": "(S) Reconsidered Adoption of Adverse Committee Report",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 149,
+  "description": "(S) Taken from Committee; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 150,
+  "description": "(S) Taken from Committee; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 151,
+  "description": "(S) Reconsidered Previous Action; Remains in Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 152,
+  "description": "(S) Reconsidered Previous Action; Remains in Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 155,
+  "description": "(S) 2nd Reading Pass Consideration",
+  "progressCategory": null
+ },
+ {
+  "code": 159,
+  "description": "(S) 2nd Reading Concurred as Amended",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 160,
+  "description": "(S) 2nd Reading Pass Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 161,
+  "description": "(S) 2nd Reading Concur Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 162,
+  "description": "(S) 2nd Reading Pass as Amended Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 163,
+  "description": "(S) 2nd Reading Concur as Amended Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 164,
+  "description": "(S) 2nd Reading Not Passed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 165,
+  "description": "(S) 2nd Reading Not Concurred",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 166,
+  "description": "(S) 2nd Reading Not Passed as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 167,
+  "description": "(S) 2nd Reading Not Concurred as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 168,
+  "description": "(S) 2nd Reading Not Pass Motion Failed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 169,
+  "description": "(S) 2nd Reading Not Concur Motion Failed",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 170,
+  "description": "(S) 2nd Reading Not Pass as Amended Motion Failed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 171,
+  "description": "(S) 2nd Reading Not Concur as Amended Motion Failed",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 173,
+  "description": "(S) Resolution Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 174,
+  "description": "(S) 2nd Reading Indefinitely Postponed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 176,
+  "description": "(S) 2nd Reading Indefinitely Postpone Motion Failed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 177,
+  "description": "(S) 2nd Reading Indefinitely Postpone Motion Failed",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 178,
+  "description": "(S) 2nd Reading Pass Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 180,
+  "description": "(S) 2nd Reading Pass as Amended Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 181,
+  "description": "(S) 2nd Reading Concur as Amended Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 182,
+  "description": "(S) 2nd Reading Not Passed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 183,
+  "description": "(S) 2nd Reading Not Concurred; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 184,
+  "description": "(S) 2nd Reading Not Passed as Amended; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 185,
+  "description": "(S) 2nd Reading Not Concurred as Amended; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 188,
+  "description": "(S) Segregated from Committee of the Whole Report",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 189,
+  "description": "(S) Segregated from Committee of the Whole Report",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 190,
+  "description": "(S) Reconsidered Previous Action; Remains in 2nd Reading Process",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 191,
+  "description": "(S) Reconsidered Previous Action; Remains in 2nd Reading Process",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 192,
+  "description": "(S) Reconsidered Previous Action; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 193,
+  "description": "(S) Reconsidered Previous Action; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 195,
+  "description": "(S) 3rd Reading Pass Consideration",
+  "progressCategory": null
+ },
+ {
+  "code": 198,
+  "description": "(S) 3rd Reading Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 200,
+  "description": "(S) Taken from 3rd Reading; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 201,
+  "description": "(S) Taken from 3rd Reading; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 202,
+  "description": "(S) Reconsidered Previous Action; Remains in 3rd Reading Process",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 204,
+  "description": "(S) Rules Suspended to Accept Late Transmittal of Bill",
+  "progressCategory": {
+   "code": "070",
+   "description": "Transmitted to Second House"
+  }
+ },
+ {
+  "code": 207,
+  "description": "(S) Rules Suspended to Accept Late Return of Amended Bill",
+  "progressCategory": {
+   "code": "120",
+   "description": "Returned to First House with Second House Amendments"
+  }
+ },
+ {
+  "code": 209,
+  "description": "(S) Referred to Committee to Consider House Amendments",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 210,
+  "description": "(S) 2nd Reading House Amendments Concurred",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 211,
+  "description": "(S) 2nd Reading House Amendments Concur Motion Failed",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 212,
+  "description": "(S) 2nd Reading House Amendments Not Concurred",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 213,
+  "description": "(S) 2nd Reading House Amendments Not Concur Motion Failed",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 214,
+  "description": "(S) 3rd Reading Passed as Amended by House",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 215,
+  "description": "(S) 3rd Reading Not Passed as Amended by House",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 216,
+  "description": "(S) Reconsidered Previous Act; Remains in 2nd Read Process to Consider (H) Amend",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 219,
+  "description": "(S) 2nd Reading Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 221,
+  "description": "(S) 2nd Reading Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 222,
+  "description": "(S) 2nd Reading Conference Committee Report Reject Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 223,
+  "description": "(S) 3rd Reading Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 224,
+  "description": "(S) 3rd Reading Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 229,
+  "description": "(S) 2nd Reading Free Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 230,
+  "description": "(S) 2nd Reading Free Conference Committee Report Adopt Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 231,
+  "description": "(S) 2nd Reading Free Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 234,
+  "description": "(S) 3rd Reading Free Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 235,
+  "description": "(S) Free Conference Committee Dissolved",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 236,
+  "description": "(S) Reconsidered Previous Act; Remains in 2nd Reading FCC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 239,
+  "description": "(S) 2nd Reading Governor's Proposed Amendments Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 240,
+  "description": "(S) 2nd Reading Governor's Proposed Amendments Adopt Motion Failed",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 241,
+  "description": "(S) 2nd Reading Governor's Proposed Amendments Not Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 242,
+  "description": "(S) 2nd Reading Governor's Proposed Amendments Not Adopt Motion Failed",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 243,
+  "description": "(S) 3rd Reading Governor's Proposed Amendments Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 244,
+  "description": "(S) 3rd Reading Governor's Proposed Amendments Not Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 246,
+  "description": "(S) Vetoed by Governor",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 247,
+  "description": "(S) Veto Overridden in Senate",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 248,
+  "description": "(S) Veto Override Motion Failed in Senate",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 249,
+  "description": "(S) Veto Overridden by Legislature",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 250,
+  "description": "(S) Veto Override Failed in Legislature",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 251,
+  "description": "(S) Reconsidered Previous Act; Remains in 2nd Reading Veto Override Process",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 259,
+  "description": "(S) Motion to Reconsider Failed",
+  "progressCategory": null
+ },
+ {
+  "code": 260,
+  "description": "(S) Motion to Reconsider Laid on Table",
+  "progressCategory": null
+ },
+ {
+  "code": 261,
+  "description": "(S) On Motion Rules Suspended",
+  "progressCategory": null
+ },
+ {
+  "code": 262,
+  "description": "(S) Motion Failed",
+  "progressCategory": null
+ },
+ {
+  "code": 263,
+  "description": "(S) Motion Carried",
+  "progressCategory": null
+ },
+ {
+  "code": 264,
+  "description": "(S) Special Action Taken",
+  "progressCategory": null
+ },
+ {
+  "code": 265,
+  "description": "(S) Primary Sponsor Withdrew",
+  "progressCategory": null
+ },
+ {
+  "code": 266,
+  "description": "(S) Bill Withdrawn",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 268,
+  "description": "(S) Missed Deadline for Appropriation Bill Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 269,
+  "description": "(S) Missed Deadline for Revenue Bill Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 270,
+  "description": "(S) Missed Deadline for Interim Study Resolution Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 271,
+  "description": "(S) Missed Deadline for Return of Amendments to General Bills",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 272,
+  "description": "(S) Missed Deadline for Return of Amendments to Appropriation Bills",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 273,
+  "description": "(S) Missed Deadline for Return of Amendments to Revenue Bills",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 274,
+  "description": "(S) Died in Standing Committee",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 275,
+  "description": "(S) Died in Process",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 276,
+  "description": "(S) Reconsidered Previous Act; Remains in 3rd Read Process to Consider (H) Amend",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 277,
+  "description": "(S) Reconsidered Previous Act; Remains in 3rd Read CC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 278,
+  "description": "(S) Reconsidered Previous Act; Remains in 3rd Read FCC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 279,
+  "description": "(S) Reconsidered Previous Act; Remains in 3rd Read Gov Amend Process",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 280,
+  "description": "(S) Reconsidered Prev Act; Remains in 3rd Read Veto Override Process",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 518,
+  "description": "(H) Committee Executive Action--Bill Passed as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 519,
+  "description": "(H) Committee Executive Action--Bill Concurred as Amended",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 520,
+  "description": "(H) Committee Executive Action--Bill Not Passed",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 522,
+  "description": "(H) Committee Executive Action--Bill Not Passed as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 523,
+  "description": "(H) Committee Executive Action--Bill Not Concurred as Amended",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 526,
+  "description": "(H) Taken from Table in Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 527,
+  "description": "(H) Taken from Table in Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 532,
+  "description": "(H) Committee Report--Bill Passed as Amended",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 533,
+  "description": "(H) Committee Report--Bill Concurred as Amended",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 535,
+  "description": "(H) Committee Report--Bill Not Concurred",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 536,
+  "description": "(H) Committee Report--Bill Not Passed as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 537,
+  "description": "(H) Committee Report--Bill Not Concurred as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 539,
+  "description": "(H) Adverse Committee Report Adopted",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 542,
+  "description": "(H) Adverse Committee Report Rejected",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 544,
+  "description": "(H) Reconsidered Adoption of Adverse Committee Report",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 547,
+  "description": "(H) Objection Submitted to Consent Calendar Placement",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 548,
+  "description": "(H) Objection Submitted to Consent Calendar Placement",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 549,
+  "description": "(H) Taken from Committee; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 550,
+  "description": "(H) Taken from Committee; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 552,
+  "description": "(H) Reconsidered Previous Action; Remains in Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 555,
+  "description": "(H) 2nd Reading Pass Consideration",
+  "progressCategory": null
+ },
+ {
+  "code": 559,
+  "description": "(H) 2nd Reading Concurred as Amended",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 560,
+  "description": "(H) 2nd Reading Pass Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 561,
+  "description": "(H) 2nd Reading Concur Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 562,
+  "description": "(H) 2nd Reading Pass as Amended Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 563,
+  "description": "(H) 2nd Reading Concur as Amended Motion Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 564,
+  "description": "(H) 2nd Reading Not Passed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 565,
+  "description": "(H) 2nd Reading Not Concurred",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 566,
+  "description": "(H) 2nd Reading Not Passed as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 567,
+  "description": "(H) 2nd Reading Not Concurred as Amended",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 568,
+  "description": "(H) 2nd Reading Not Pass Motion Failed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 569,
+  "description": "(H) 2nd Reading Not Concur Motion Failed",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 570,
+  "description": "(H) 2nd Reading Not Pass as Amended Motion Failed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 571,
+  "description": "(H) 2nd Reading Not Concur as Amended Motion Failed",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 573,
+  "description": "(H) Resolution Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 574,
+  "description": "(H) 2nd Reading Indefinitely Postponed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 576,
+  "description": "(H) 2nd Reading Indefinitely Postpone Motion Failed",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 577,
+  "description": "(H) 2nd Reading Indefinitely Postpone Motion Failed",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 578,
+  "description": "(H) 2nd Reading Pass Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 579,
+  "description": "(H) 2nd Reading Concur Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 580,
+  "description": "(H) 2nd Reading Pass as Amended Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 581,
+  "description": "(H) 2nd Reading Concur as Amended Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 582,
+  "description": "(H) 2nd Reading Not Passed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 584,
+  "description": "(H) 2nd Reading Not Passed as Amended; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 585,
+  "description": "(H) 2nd Reading Not Concurred as Amended; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 586,
+  "description": "(H) Taken from 2nd Reading; Rereferred to Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 587,
+  "description": "(H) Taken from 2nd Reading; Rereferred to Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 588,
+  "description": "(H) Segregated from Committee of the Whole Report",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 589,
+  "description": "(H) Segregated from Committee of the Whole Report",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 590,
+  "description": "(H) Reconsidered Previous Action; Remains in 2nd Reading Process",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 591,
+  "description": "(H) Reconsidered Previous Action; Remains in 2nd Reading Process",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 592,
+  "description": "(H) Reconsidered Previous Action; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 593,
+  "description": "(H) Reconsidered Previous Action; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 595,
+  "description": "(H) 3rd Reading Pass Consideration",
+  "progressCategory": null
+ },
+ {
+  "code": 598,
+  "description": "(H) 3rd Reading Failed",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 600,
+  "description": "(H) Taken from 3rd Reading; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 601,
+  "description": "(H) Taken from 3rd Reading; Placed on 2nd Reading",
+  "progressCategory": {
+   "code": "090",
+   "description": "In Second House--Out of Committee"
+  }
+ },
+ {
+  "code": 602,
+  "description": "(H) Reconsidered Previous Action; Remains in 3rd Reading Process",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 603,
+  "description": "(H) Reconsidered Previous Action; Remains in 3rd Reading Process",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 604,
+  "description": "(H) Rules Suspended to Accept Late Transmittal of Bill",
+  "progressCategory": {
+   "code": "070",
+   "description": "Transmitted to Second House"
+  }
+ },
+ {
+  "code": 607,
+  "description": "(H) Rules Suspended to Accept Late Return of Amended Bill",
+  "progressCategory": {
+   "code": "120",
+   "description": "Returned to First House with Second House Amendments"
+  }
+ },
+ {
+  "code": 608,
+  "description": "(H) Returned to Senate with Amendments",
+  "progressCategory": {
+   "code": "120",
+   "description": "Returned to First House with Second House Amendments"
+  }
+ },
+ {
+  "code": 609,
+  "description": "(H) Referred to Committee to Consider Senate Amendments",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 610,
+  "description": "(H) 2nd Reading Senate Amendments Concurred",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 611,
+  "description": "(H) 2nd Reading Senate Amendments Concur Motion Failed",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 612,
+  "description": "(H) 2nd Reading Senate Amendments Not Concurred",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 613,
+  "description": "(H) 2nd Reading Senate Amendments Not Concur Motion Failed",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 614,
+  "description": "(H) 3rd Reading Passed as Amended by Senate",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 615,
+  "description": "(H) 3rd Reading Not Passed as Amended by Senate",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 616,
+  "description": "(H) Reconsidered Previous Act; Remains in 2nd Read Process to Consider (S) Amend",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 619,
+  "description": "(H) 2nd Reading Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 620,
+  "description": "(H) 2nd Reading Conference Committee Report Adopt Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 621,
+  "description": "(H) 2nd Reading Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 623,
+  "description": "(H) 3rd Reading Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 624,
+  "description": "(H) 3rd Reading Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 625,
+  "description": "(H) Conference Committee Dissolved",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 628,
+  "description": "(H) Free Conference Committee Report Received",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 630,
+  "description": "(H) 2nd Reading Free Conference Committee Report Adopt Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 631,
+  "description": "(H) 2nd Reading Free Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 632,
+  "description": "(H) 2nd Reading Free Conference Committee Report Reject Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 634,
+  "description": "(H) 3rd Reading Free Conference Committee Report Rejected",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 636,
+  "description": "(H) Reconsidered Previous Act; Remains in 2nd Reading FCC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 639,
+  "description": "(H) 2nd Reading Governor's Proposed Amendments Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 640,
+  "description": "(H) 2nd Reading Governor's Proposed Amendments Adopt Motion Failed",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 641,
+  "description": "(H) 2nd Reading Governor's Proposed Amendments Not Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 642,
+  "description": "(H) 2nd Reading Governor's Proposed Amendments Not Adopt Motion Failed",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 644,
+  "description": "(H) 3rd Reading Governor's Proposed Amendments Not Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 645,
+  "description": "(H) Reconsidered Previous Act; Remains in 2nd Reading Governor's Amend Process",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 646,
+  "description": "(H) Vetoed by Governor",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 647,
+  "description": "(H) Veto Overridden in House",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 648,
+  "description": "(H) Veto Override Motion Failed in House",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 649,
+  "description": "(H) Veto Overridden by Legislature",
+  "progressCategory": {
+   "code": "170",
+   "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+  }
+ },
+ {
+  "code": 650,
+  "description": "(H) Veto Override Failed in Legislature",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 651,
+  "description": "(H) Reconsidered Previous Act; Remains in 2nd Reading Veto Override Process",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 657,
+  "description": "(H) Filed with Secretary of State",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 659,
+  "description": "(H) Motion to Reconsider Failed",
+  "progressCategory": null
+ },
+ {
+  "code": 660,
+  "description": "(H) Motion to Reconsider Laid on Table",
+  "progressCategory": null
+ },
+ {
+  "code": 661,
+  "description": "(H) On Motion Rules Suspended",
+  "progressCategory": null
+ },
+ {
+  "code": 662,
+  "description": "(H) Motion Failed",
+  "progressCategory": null
+ },
+ {
+  "code": 663,
+  "description": "(H) Motion Carried",
+  "progressCategory": null
+ },
+ {
+  "code": 664,
+  "description": "(H) Special Action Taken",
+  "progressCategory": null
+ },
+ {
+  "code": 665,
+  "description": "(H) Primary Sponsor Withdrew",
+  "progressCategory": null
+ },
+ {
+  "code": 666,
+  "description": "(H) Bill Withdrawn per House Rule H30-50(3)(b)",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 667,
+  "description": "(H) Missed Deadline for General Bill Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 668,
+  "description": "(H) Missed Deadline for Appropriation Bill Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 669,
+  "description": "(H) Missed Deadline for Revenue Bill Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 670,
+  "description": "(H) Missed Deadline for Interim Study Resolution Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 671,
+  "description": "(H) Missed Deadline for Return of Amendments to General Bills",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 672,
+  "description": "(H) Missed Deadline for Return of Amendments to Appropriation Bills",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 673,
+  "description": "(H) Missed Deadline for Return of Amendments to Revenue Bills",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 674,
+  "description": "(H) Died in Standing Committee",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 675,
+  "description": "(H) Died in Process",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 676,
+  "description": "(H) Reconsidered Previous Act; Remains in 3rd Read Process to Consider (S) Amend",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 677,
+  "description": "(H) Reconsidered Previous Act; Remains in 3rd Read CC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 678,
+  "description": "(H) Reconsidered Previous Act; Remains in 3rd Read FCC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 679,
+  "description": "(H) Reconsidered Previous Act; Remains in 3rd Read Gov Amend Process",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 680,
+  "description": "(H) Reconsidered Previous Act; Remains in 3rd Read Veto Override Process",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 281,
+  "description": "(S) Fiscal Note Signed",
+  "progressCategory": null
+ },
+ {
+  "code": 282,
+  "description": "(S) Sponsor Rebuttal to Fiscal Note Signed",
+  "progressCategory": null
+ },
+ {
+  "code": 283,
+  "description": "(S) Revised Fiscal Note Requested",
+  "progressCategory": null
+ },
+ {
+  "code": 284,
+  "description": "(S) Revised Fiscal Note Received",
+  "progressCategory": null
+ },
+ {
+  "code": 285,
+  "description": "(S) Revised Fiscal Note Signed",
+  "progressCategory": null
+ },
+ {
+  "code": 286,
+  "description": "(S) Revised Fiscal Note Printed",
+  "progressCategory": null
+ },
+ {
+  "code": 681,
+  "description": "(H) Fiscal Note Signed",
+  "progressCategory": null
+ },
+ {
+  "code": 682,
+  "description": "(H) Sponsor Rebuttal to Fiscal Note Signed",
+  "progressCategory": null
+ },
+ {
+  "code": 683,
+  "description": "(H) Revised Fiscal Note Requested",
+  "progressCategory": null
+ },
+ {
+  "code": 684,
+  "description": "(H) Revised Fiscal Note Received",
+  "progressCategory": null
+ },
+ {
+  "code": 685,
+  "description": "(H) Revised Fiscal Note Signed",
+  "progressCategory": null
+ },
+ {
+  "code": 686,
+  "description": "(H) Revised Fiscal Note Printed",
+  "progressCategory": null
+ },
+ {
+  "code": 287,
+  "description": "(S) First Reading",
+  "progressCategory": {
+   "code": "070",
+   "description": "Transmitted to Second House"
+  }
+ },
+ {
+  "code": 687,
+  "description": "(H) First Reading",
+  "progressCategory": {
+   "code": "070",
+   "description": "Transmitted to Second House"
+  }
+ },
+ {
+  "code": 31,
+  "description": "(C) Fiscal Note Requested (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 32,
+  "description": "(C) Fiscal Note Received (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 33,
+  "description": "(C) Fiscal Note Signed (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 34,
+  "description": "(C) Fiscal Note Printed (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 35,
+  "description": "(C) Revised Fiscal Note Requested (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 36,
+  "description": "(C) Revised Fiscal Note Received (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 37,
+  "description": "(C) Revised Fiscal Note Signed (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 38,
+  "description": "(C) Revised Fiscal Note Printed (Local Government Fiscal Impact)",
+  "progressCategory": null
+ },
+ {
+  "code": 688,
+  "description": "(H) Committee Executive Action--Resolution Adopted",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 690,
+  "description": "(H) Committee Executive Action--Resolution Adopted as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 691,
+  "description": "(H) Committee Executive Action--Resolution Not Adopted as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 692,
+  "description": "(H) Committee Report--Resolution Adopted",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 693,
+  "description": "(H) Committee Report--Resolution Not Adopted",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 694,
+  "description": "(H) Committee Report--Resolution Adopted as Amended",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 695,
+  "description": "(H) Committee Report--Resolution Not Adopted as Amended",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 696,
+  "description": "(H) 3rd Reading Failed; 2nd House Vote Required",
+  "progressCategory": {
+   "code": "060",
+   "description": "In First House--Through 3rd Reading"
+  }
+ },
+ {
+  "code": 296,
+  "description": "(S) 3rd Reading Failed; 2nd House Vote Required",
+  "progressCategory": {
+   "code": "060",
+   "description": "In First House--Through 3rd Reading"
+  }
+ },
+ {
+  "code": 288,
+  "description": "(S) Committee Executive Action--Resolution Adopted",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 289,
+  "description": "(S) Committee Executive Action--Resolution Not Adopted",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 290,
+  "description": "(S) Committee Executive Action--Resolution Adopted as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 291,
+  "description": "(S) Committee Executive Action--Resolution Not Adopted as Amended",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 292,
+  "description": "(S) Committee Report--Resolution Adopted",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 293,
+  "description": "(S) Committee Report--Resolution Not Adopted",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 294,
+  "description": "(S) Committee Report--Resolution Adopted as Amended",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 295,
+  "description": "(S) Committee Report--Resolution Not Adopted as Amended",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 39,
+  "description": "(C) Printed - New Version Available",
+  "progressCategory": null
+ },
+ {
+  "code": 697,
+  "description": "(H) Transmitted to Senate for Consideration of Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 298,
+  "description": "(S) Returned to House Concurred in Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 299,
+  "description": "(S) Returned to House Not Concurred in Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 698,
+  "description": "(H) Returned to Senate Concurred in Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 699,
+  "description": "(H) Returned to Senate Not Concurred in Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 300,
+  "description": "(S) 3rd Reading Governor's Proposed Amendments Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 700,
+  "description": "(H) 3rd Reading Governor's Proposed Amendments Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 301,
+  "description": "(S) Discussed in Committee",
+  "progressCategory": null
+ },
+ {
+  "code": 701,
+  "description": "(H) Discussed in Committee",
+  "progressCategory": null
+ },
+ {
+  "code": 302,
+  "description": "(S) Subcommittee Meeting (See Subcommittee Minutes)",
+  "progressCategory": null
+ },
+ {
+  "code": 702,
+  "description": "(H) Subcommittee Meeting",
+  "progressCategory": null
+ },
+ {
+  "code": 40,
+  "description": "(C) Draft Died in Process",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 703,
+  "description": "(H) Veto Override Vote Mail Poll Letter Being Prepared",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 704,
+  "description": "(H) Veto Override Vote Mail Poll in Progress",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 303,
+  "description": "(S) Veto Override Vote Mail Poll Letter Being Prepared",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 304,
+  "description": "(S) Veto Override Vote Mail Poll in Progress",
+  "progressCategory": {
+   "code": "160",
+   "description": "In Process to Attempt Override of Governor 's Veto"
+  }
+ },
+ {
+  "code": 179,
+  "description": "(S) 2nd Reading Concur Motion Failed; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 203,
+  "description": "(S) Reconsidered Previous Action; Remains in 3rd Reading Process",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 226,
+  "description": "(S) Reconsidered Previous Act; Remains in 2nd Reading CC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 233,
+  "description": "(S) 3rd Reading Free Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 245,
+  "description": "(S) Reconsidered Previous Act; Remains in 2nd Reading Governor's Amend Process",
+  "progressCategory": {
+   "code": "145",
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 297,
+  "description": "(S) Transmitted to House for Consideration of Governor's Proposed Amendments",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 521,
+  "description": "(H) Committee Executive Action--Bill Not Concurred",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 543,
+  "description": "(H) Reconsidered Adoption of Adverse Committee Report",
+  "progressCategory": {
+   "code": "040",
+   "description": "In First House--Out of Committee"
+  }
+ },
+ {
+  "code": 551,
+  "description": "(H) Reconsidered Previous Action; Remains in Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 583,
+  "description": "(H) 2nd Reading Not Concurred; 3rd Reading Vote Required",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 626,
+  "description": "(H) Reconsidered Previous Act; Remains in 2nd Reading CC Process",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 689,
+  "description": "(H) Committee Executive Action--Resolution Not Adopted",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 220,
+  "description": "(S) 2nd Reading Conference Committee Report Adopt Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 225,
+  "description": "(S) Conference Committee Dissolved",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 232,
+  "description": "(S) 2nd Reading Free Conference Committee Report Reject Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 618,
+  "description": "(H) Conference Committee Report Received",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 622,
+  "description": "(H) 2nd Reading Conference Committee Report Reject Motion Failed",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 629,
+  "description": "(H) 2nd Reading Free Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 633,
+  "description": "(H) 3rd Reading Free Conference Committee Report Adopted",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 635,
+  "description": "(H) Free Conference Committee Dissolved",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 316,
+  "description": "(S) 2nd Reading Motion to Amend Carried on Voice Vote",
+  "progressCategory": null
+ },
+ {
+  "code": 305,
+  "description": "(S) 2nd Reading Passed on Voice Vote",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 306,
+  "description": "(S) 2nd Reading Concurred on Voice Vote",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 307,
+  "description": "(S) 2nd Reading Passed as Amended on Voice Vote",
+  "progressCategory": {
+   "code": "050",
+   "description": "In First House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 308,
+  "description": "(S) 2nd Reading Concurred as Amended on Voice Vote",
+  "progressCategory": {
+   "code": "100",
+   "description": "In Second House--Through 2nd Reading"
+  }
+ },
+ {
+  "code": 309,
+  "description": "(S) 2nd Reading Pass Motion Failed on Voice Vote",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 310,
+  "description": "(S) 2nd Reading Concur Motion Failed on Voice Vote",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 311,
+  "description": "(S) 2nd Reading Pass as Amended Motion Failed on Voice Vote",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 312,
+  "description": "(S) 2nd Reading Concur as Amended Motion Failed on Voice Vote",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 713,
+  "description": "(H) Line-item Veto Override Failed",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 714,
+  "description": "(H) 2nd Reading Motion to Amend Carried",
+  "progressCategory": null
+ },
+ {
+  "code": 715,
+  "description": "(H) 2nd Reading Motion to Amend Failed",
+  "progressCategory": null
+ },
+ {
+  "code": 314,
+  "description": "(S) 2nd Reading Motion to Amend Carried",
+  "progressCategory": null
+ },
+ {
+  "code": 315,
+  "description": "(S) 2nd Reading Motion to Amend Failed",
+  "progressCategory": null
+ },
+ {
+  "code": 313,
+  "description": "(S) Line-item Veto Override Failed",
+  "progressCategory": {
+   "code": "190",
+   "description": "Became Law"
+  }
+ },
+ {
+  "code": 317,
+  "description": "(S) 2nd Reading Motion to Amend Failed on Voice Vote",
+  "progressCategory": null
+ },
+ {
+  "code": 318,
+  "description": "(S) Scheduled for Executive Action",
+  "progressCategory": null
+ },
+ {
+  "code": 718,
+  "description": "(H) Scheduled for Executive Action",
+  "progressCategory": null
+ },
+ {
+  "code": 319,
+  "description": "(S) 2nd Reading House Amendments Concurred on Voice Vote",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 320,
+  "description": "(S) 2nd Reading Conference Committee Report Adopted on Voice Vote",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 321,
+  "description": "(S) 2nd Reading Free Conference committee Report Adopted on Voice Vote",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 322,
+  "description": "(S) 2nd Reading Governor's Proposed Amendments Adopted on Voice Vote",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 323,
+  "description": "(S) 2nd Reading House Amendments Not Concurred on Voice Vote",
+  "progressCategory": {
+   "code": "130",
+   "description": "In Process to Consider Second House Amendments"
+  }
+ },
+ {
+  "code": 324,
+  "description": "(S) 2nd Reading Conference Committee Report Rejected on Voice Vote",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 325,
+  "description": "(S) 2nd Reading Free Conference Committee Report Rejected on Voice Vote",
+  "progressCategory": {
+   "code": "140",
+   "description": "In Conference or Free Conference Committee Process"
+  }
+ },
+ {
+  "code": 41,
+  "description": "(C) Special Note",
+  "progressCategory": null
+ },
+ {
+  "code": 643,
+  "description": "(H) 3rd Reading Governor's Proposed Amendments Adopted",
+  "progressCategory": {
+   "code": "150",
+   "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+  }
+ },
+ {
+  "code": 400,
+  "description": "(S) Informational Testimony",
+  "progressCategory": null
+ },
+ {
+  "code": 411,
+  "description": "(S) Bill Not Heard at Sponsor's Request",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 412,
+  "description": "(S) Bill Not Heard at Sponsor's Request",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 42,
+  "description": "(C) Clerical Corrections Made - New Version Available",
+  "progressCategory": null
+ },
+ {
+  "code": 413,
+  "description": "(S) Committee Vote Failed; Remains in Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 414,
+  "description": "(S) Committee Vote Failed; Remains in Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 813,
+  "description": "(H) Committee Vote Failed; Remains in Committee",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 814,
+  "description": "(H) Committee Vote Failed; Remains in Committee",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 45,
+  "description": "(C) Sponsors Engrossed",
+  "progressCategory": null
+ },
+ {
+  "code": 43,
+  "description": "(C) Printed - Enrolled Version Available",
+  "progressCategory": null
+ },
+ {
+  "code": 330,
+  "description": "(S) Missed Deadline for Referendum Proposal Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 331,
+  "description": "(S) Missed Deadline for Return of Amendments to Referendum Proposals",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 730,
+  "description": "(H) Missed Deadline for Referendum Proposal Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 731,
+  "description": "(H) Missed Deadline for Return of Amendments to Referendum Proposals",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 111,
+  "description": "(S) Engrossed with Sponsor Names or Correction Made; New Bill Version Produced",
+  "progressCategory": null
+ },
+ {
+  "code": 46,
+  "description": "(C) Legal Review Note",
+  "progressCategory": null
+ },
+ {
+  "code": 811,
+  "description": "(H) Bill Not Heard at Sponsor's Request",
+  "progressCategory": {
+   "code": "030",
+   "description": "In First House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 812,
+  "description": "(H) Bill Not Heard at Sponsor's Request",
+  "progressCategory": {
+   "code": "080",
+   "description": "In Second House Committee--Nontabled"
+  }
+ },
+ {
+  "code": 25,
+  "description": "(C) Draft to Drafter - Edit Review [KWK]",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 26,
+  "description": "(C) Draft to Drafter - Edit Review [SMH]",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 732,
+  "description": "(H) Missed Deadline for Revenue Estimating Resolution Transmittal",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 733,
+  "description": "(H) Missed Deadline for Return of Amendments to Revenue Estimating Resolution",
+  "progressCategory": {
+   "code": "000",
+   "description": "Probably Dead"
+  }
+ },
+ {
+  "code": 448,
+  "description": "(H) Fiscal Note Unsigned",
+  "progressCategory": null
+ },
+ {
+  "code": 449,
+  "description": "(H) Fiscal Impact Unchanged",
+  "progressCategory": null
+ },
+ {
+  "code": 49,
+  "description": "(S) Fiscal Impact Unchanged",
+  "progressCategory": null
+ },
+ {
+  "code": 50,
+  "description": "(C) Amendments Available",
+  "progressCategory": null
+ },
+ {
+  "code": 27,
+  "description": "(C) Executive Director Final Review",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 47,
+  "description": "(C) LFD Fiscal Note Analysis",
+  "progressCategory": null
+ },
+ {
+  "code": 48,
+  "description": "(C) Fiscal Note Unsigned",
+  "progressCategory": null
+ },
+ {
+  "code": 21,
+  "description": "(C) Executive Director Review",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ },
+ {
+  "code": 24,
+  "description": "(C) Draft in Assembly",
+  "progressCategory": {
+   "code": "010",
+   "description": "In Drafting Process"
+  }
+ }
+]

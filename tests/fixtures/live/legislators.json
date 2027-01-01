@@ -1,0 +1,511 @@
+[
+  {
+    "id": 1,
+    "firstName": "Bob",
+    "lastName": "Keenan",
+    "middleName": "",
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": null,
+    "floorSeatNumber": null,
+    "startDate": "1994-12-31",
+    "endDate": "2024-12-31",
+    "chamber": "HOUSE",
+    "electionStatus": null,
+    "position": null,
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 6,
+      "code": "R",
+      "name": "Republican"
+    },
+    "district": {
+      "id": 10,
+      "chamber": "HOUSE",
+      "number": 10,
+      "name": "HOUSE DISTRICT 10"
+    },
+    "sessionMemberships": [
+      {
+        "id": 2,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  },
+  {
+    "id": 4,
+    "firstName": "Frank",
+    "lastName": "Smith",
+    "middleName": null,
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": "Frank.Smith@legmt.gov",
+    "floorSeatNumber": "49",
+    "startDate": "2024-11-05",
+    "endDate": "2026-11-03",
+    "chamber": "HOUSE",
+    "electionStatus": "ELECTED",
+    "position": null,
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 2,
+      "code": "D",
+      "name": "Democrat"
+    },
+    "district": {
+      "id": 31,
+      "chamber": "HOUSE",
+      "number": 31,
+      "name": "HOUSE DISTRICT 31"
+    },
+    "sessionMemberships": [
+      {
+        "id": 4,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  },
+  {
+    "id": 6,
+    "firstName": "Jill",
+    "lastName": "Cohenour",
+    "middleName": null,
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": "Jill.Cohenour@legmt.gov",
+    "floorSeatNumber": "6",
+    "startDate": "2024-11-05",
+    "endDate": "2026-11-03",
+    "chamber": "HOUSE",
+    "electionStatus": "ELECTED",
+    "position": null,
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 2,
+      "code": "D",
+      "name": "Democrat"
+    },
+    "district": {
+      "id": 83,
+      "chamber": "HOUSE",
+      "number": 83,
+      "name": "HOUSE DISTRICT 83"
+    },
+    "sessionMemberships": [
+      {
+        "id": 6,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  },
+  {
+    "id": 7,
+    "firstName": "Joe",
+    "lastName": "Read",
+    "middleName": "",
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": null,
+    "floorSeatNumber": null,
+    "startDate": "2011-01-02",
+    "endDate": "2024-12-31",
+    "chamber": "HOUSE",
+    "electionStatus": null,
+    "position": null,
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 6,
+      "code": "R",
+      "name": "Republican"
+    },
+    "district": {
+      "id": 93,
+      "chamber": "HOUSE",
+      "number": 93,
+      "name": "HOUSE DISTRICT 93"
+    },
+    "sessionMemberships": [
+      {
+        "id": 7,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  },
+  {
+    "id": 2,
+    "firstName": "Brad",
+    "lastName": "Molnar",
+    "middleName": "",
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": null,
+    "floorSeatNumber": null,
+    "startDate": "1993-01-03",
+    "endDate": "2024-12-31",
+    "chamber": "SENATE",
+    "electionStatus": null,
+    "position": null,
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 6,
+      "code": "R",
+      "name": "Republican"
+    },
+    "district": {
+      "id": 128,
+      "chamber": "SENATE",
+      "number": 28,
+      "name": "SENATE DISTRICT 28"
+    },
+    "sessionMemberships": [
+      {
+        "id": 1,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  },
+  {
+    "id": 3,
+    "firstName": "Edie",
+    "lastName": "McClafferty",
+    "middleName": "",
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": null,
+    "floorSeatNumber": null,
+    "startDate": "2009-01-04",
+    "endDate": "2024-12-31",
+    "chamber": "SENATE",
+    "electionStatus": null,
+    "position": null,
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 2,
+      "code": "D",
+      "name": "Democrat"
+    },
+    "district": {
+      "id": 138,
+      "chamber": "SENATE",
+      "number": 38,
+      "name": "SENATE DISTRICT 38"
+    },
+    "sessionMemberships": [
+      {
+        "id": 3,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  },
+  {
+    "id": 5,
+    "firstName": "Dan",
+    "lastName": "Salomon",
+    "middleName": "",
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": null,
+    "floorSeatNumber": null,
+    "startDate": "2011-01-02",
+    "endDate": "2024-12-31",
+    "chamber": "SENATE",
+    "electionStatus": null,
+    "position": null,
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 6,
+      "code": "R",
+      "name": "Republican"
+    },
+    "district": {
+      "id": 147,
+      "chamber": "SENATE",
+      "number": 47,
+      "name": "SENATE DISTRICT 47"
+    },
+    "sessionMemberships": [
+      {
+        "id": 5,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  },
+  {
+    "id": 8,
+    "firstName": "Tom",
+    "lastName": "McGillvray",
+    "middleName": null,
+    "namePrefix": null,
+    "nameSuffix": null,
+    "city": null,
+    "emailAddress": "Tom.McGillvray@legmt.gov",
+    "floorSeatNumber": "25",
+    "startDate": "2024-11-05",
+    "endDate": "2028-11-07",
+    "chamber": "SENATE",
+    "electionStatus": "ELECTED",
+    "position": "MAJORITY_LEADER",
+    "legislature": {
+      "id": 2,
+      "ordinals": "69",
+      "startDate": "2025-01-06",
+      "endDate": "2026-12-31"
+    },
+    "politicalParty": {
+      "id": 6,
+      "code": "R",
+      "name": "Republican"
+    },
+    "district": {
+      "id": 126,
+      "chamber": "SENATE",
+      "number": 26,
+      "name": "SENATE DISTRICT 26"
+    },
+    "sessionMemberships": [
+      {
+        "id": 8,
+        "session": {
+          "id": 2,
+          "ordinals": "20251",
+          "active": false,
+          "firstCount": 7,
+          "firstCountDate": "2024-12-05T23:59:59",
+          "secondCount": 2,
+          "secondCountDate": "2025-01-06T07:00:00",
+          "startDate": "2025-01-06T00:00:00",
+          "sineDieDate": "2025-04-30T14:30:00",
+          "type": "REGULAR",
+          "legislature": {
+            "id": 2,
+            "ordinals": "69",
+            "startDate": "2025-01-06",
+            "endDate": "2026-12-31"
+          }
+        }
+      },
+      {
+        "id": 1843,
+        "session": {
+          "id": 3,
+          "ordinals": "20271",
+          "active": true,
+          "firstCount": null,
+          "firstCountDate": "2026-12-05T07:00:00",
+          "secondCount": null,
+          "secondCountDate": null,
+          "startDate": "2027-01-04T07:00:00",
+          "sineDieDate": null,
+          "type": "REGULAR",
+          "legislature": {
+            "id": 3,
+            "ordinals": "70",
+            "startDate": "2027-01-04",
+            "endDate": "2028-12-31"
+          }
+        }
+      }
+    ],
+    "displayName": null,
+    "phoneNumber": null,
+    "roomNumber": null,
+    "parkingSpace": null,
+    "poBox": null
+  }
+]

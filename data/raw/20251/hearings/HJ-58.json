@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HJ 58",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-04-16T15:00:00",
+    "id": 3674,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HJ 58",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-28T15:30:00",
+    "id": 3806,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

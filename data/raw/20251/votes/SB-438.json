@@ -1,0 +1,124 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 28,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 91,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 162,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 239,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 42,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 23,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 92,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 97,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 45,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 17,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 438",
+    "bill_status_id": null,
+    "chamber": "SENATE",
+    "date": "2025-03-04T12:04:12",
+    "id": 3186,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 28,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 91,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 162,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 239,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 42,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 23,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 92,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 97,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 45,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 17,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 438",
+    "bill_status_id": 51198,
+    "chamber": "SENATE",
+    "date": "2025-03-04T12:05:30",
+    "id": 3187,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

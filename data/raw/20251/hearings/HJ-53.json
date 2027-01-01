@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HJ 53",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-04-16T15:00:00",
+    "id": 3660,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HJ 53",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-25T08:00:00",
+    "id": 3758,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

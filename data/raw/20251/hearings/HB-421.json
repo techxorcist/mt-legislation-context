@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 421",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-02-12T15:00:00",
+    "id": 1025,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 421",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-20T14:00:00",
+    "id": 1363,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 421",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-03-28T15:00:00",
+    "id": 2719,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 421",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-03-26T15:00:00",
+    "id": 2748,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

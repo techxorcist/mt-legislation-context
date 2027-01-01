@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "SB 104",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-02-14T08:30:00",
+    "id": 1068,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 104",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-02-27T08:00:00",
+    "id": 1825,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 104",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-03-17T09:00:00",
+    "id": 2181,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 104",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-26T09:00:00",
+    "id": 2898,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

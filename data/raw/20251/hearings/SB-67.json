@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SB 67",
+    "committee_id": 25,
+    "committee_name": "(S) Energy, Technology & Federal Relations",
+    "date": "2025-01-21T15:00:00",
+    "id": 347,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 67",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-03-24T15:00:00",
+    "id": 2440,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 67",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-09T14:00:00",
+    "id": 3541,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "threshold_mapping": {
+    "TWO_THIRDS_LEGISLATURE": "2/3 of Entire Legislature",
+    "THREE_FOURTHS": "3/4 of Each House",
+    "TWO_THIRDS": "2/3 of Each House",
+    "SIMPLE": "Simple",
+    "THREE_FIFTHS": "Three-Fifths"
+  },
+  "thresholds": [
+    "2/3 of Entire Legislature",
+    "3/4 of Each House",
+    "2/3 of Each House",
+    "Simple",
+    "Three-Fifths"
+  ],
+  "source": "mtfreepress/capitol-tracker-2025 process/config/procedure.js",
+  "extracted": "2026-07-04"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SR 4",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-03-03T15:00:00",
+    "id": 1549,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SR 4",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-03-19T15:00:00",
+    "id": 2366,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SR 4",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-03-19T15:00:00",
+    "id": 2367,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

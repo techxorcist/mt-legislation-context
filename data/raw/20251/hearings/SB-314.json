@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "SB 314",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-03-01T10:00:00",
+    "id": 1922,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 314",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-02-01T10:00:00",
+    "id": 1928,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 314",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-03-25T10:00:00",
+    "id": 2485,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 314",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-02-01T10:00:00",
+    "id": 3650,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

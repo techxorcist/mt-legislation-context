@@ -1,0 +1,50 @@
+app = "mt-legislation-mcp"
+primary_region = "sjc"
+
+[build]
+
+[env]
+  MT_LEG_REPO_ROOT = "/data/repo"
+  # A poll is a `git pull` plus one small GET for the commit's artifact
+  # descriptor (mcp_server/refresh.py); the download only happens when main
+  # moved and build-db.yml's ping was missed. Hourly dated from when a poll
+  # could cost a 13-minute rebuild.
+  MT_LEG_POLL_INTERVAL = "900"
+  # Token NAMES (not tokens) from MCP_AUTH_TOKENS that may read GET
+  # /auth-stats, which lists client addresses. uptime.yml uses github-actions.
+  MT_LEG_AUTH_STATS_CLIENTS = "jason,github-actions"
+
+[[mounts]]
+  source = "mt_leg_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  # The server binds and answers /healthz immediately (DB rebuilds happen in
+  # the background), so a short grace suffices — and anything over 60s just
+  # draws a flyctl deploy-time warning about being capped.
+  #
+  # timeout is a mitigation, not the fix: tools now run off the event loop
+  # (see mcp_server/server.py `_threaded_tool`), so /healthz answers in
+  # milliseconds even under a pathological query. 15s is headroom for the
+  # cases the offload does not cover — a rebuild saturating both sides of a
+  # shared-cpu-1x, or IO stalls on the volume — without letting a machine
+  # that is genuinely wedged sit unrestarted for long. grace_period covers a
+  # cold boot: git pull + fetch_text_packs before uvicorn binds, which is
+  # tens of seconds on a cold volume; 30s was optimistic enough to restart a
+  # machine that was booting normally.
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "15s"
+    grace_period = "60s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "2gb"

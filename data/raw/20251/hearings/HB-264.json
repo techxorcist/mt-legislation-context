@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 264",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-01-30T15:00:00",
+    "id": 683,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 264",
+    "committee_id": 29,
+    "committee_name": "(S) Fish and Game",
+    "date": "2025-03-27T15:00:00",
+    "id": 2263,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

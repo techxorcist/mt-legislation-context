@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 223",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-01-24T08:00:00",
+    "id": 405,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 223",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-02-21T15:00:00",
+    "id": 1338,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

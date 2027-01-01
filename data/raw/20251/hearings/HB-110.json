@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 110",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-01-13T12:00:00",
+    "id": 164,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 110",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-02-19T12:00:00",
+    "id": 1139,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

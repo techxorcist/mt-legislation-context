@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HJ 55",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-17T09:00:00",
+    "id": 3666,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HJ 55",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-04-25T08:00:00",
+    "id": 3757,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

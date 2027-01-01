@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 337",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-05T09:00:00",
+    "id": 785,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 337",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-26T09:00:00",
+    "id": 1606,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 337",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-04-09T09:00:00",
+    "id": 3365,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

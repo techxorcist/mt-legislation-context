@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 275",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-01-29T15:00:00",
+    "id": 550,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 275",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-10T07:00:00",
+    "id": 3023,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 275",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-09T08:00:00",
+    "id": 3389,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

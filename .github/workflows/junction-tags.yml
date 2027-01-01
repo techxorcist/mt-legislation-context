@@ -1,0 +1,69 @@
+name: Junction tags
+
+# Places the annotated tags that mark the vocabulary migration
+# (docs/PLAN-vocabulary-migration.md, "Junction tags").
+#
+# A pull request labelled `junction/<name>` earns the tag
+# `vocab-migration/<name>` on its merge commit when it merges. The tag message
+# is `docs/junctions/<name>.md` from the merged tree, so the words were
+# reviewed in the PR itself. The two data tags (02-data, 04-data) are not
+# placed here: they fire from a step at the end of scrape.yml, because the
+# scrape pushes with the workflow token and such pushes trigger no workflows.
+#
+# pull_request_target runs the workflow from the base branch with a token that
+# can push tags. We check out the MERGE commit (already on main), never the PR
+# head, and run nothing from it but `git`; the Python entry point comes from
+# main's tree too.
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: >
+      github.event.pull_request.merged == true &&
+      contains(join(github.event.pull_request.labels.*.name, ','), 'junction/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # This job runs on pull_request_target with a token that can push
+          # tags. It must not restore a dependency cache: a cache is shared
+          # state that a less trusted run could have written.
+          enable-cache: false
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Place one tag per junction label
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git config user.name "mt-leg-bot"
+          git config user.email "actions@github.com"
+          rc=0
+          for label in $LABELS; do
+            case "$label" in
+              junction/*)
+                name="${label#junction/}"
+                echo "::group::vocab-migration/$name"
+                uv run python -m pipeline.jobs.junction_tag pr --name "$name" --commit "$SHA" --pr "$PR" || rc=$?
+                echo "::endgroup::"
+                ;;
+            esac
+          done
+          exit $rc

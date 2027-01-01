@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 644",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-02-27T14:00:00",
+    "id": 1603,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 644",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-28T08:00:00",
+    "id": 1831,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

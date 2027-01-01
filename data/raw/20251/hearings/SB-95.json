@@ -1,0 +1,62 @@
+[
+  {
+    "bill_key": "SB 95",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-01-27T15:00:00",
+    "id": 396,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 95",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-01-20T15:00:00",
+    "id": 582,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 95",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-17T10:00:00",
+    "id": 2286,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 95",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-04-01T15:00:00",
+    "id": 2980,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 95",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-04-03T15:00:00",
+    "id": 3113,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 95",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-15T10:00:00",
+    "id": 3661,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

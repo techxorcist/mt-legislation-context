@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 511",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-02-20T15:00:00",
+    "id": 1281,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 511",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-03T14:00:00",
+    "id": 3297,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 511",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-04-14T15:00:00",
+    "id": 3532,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 511",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-18T08:00:00",
+    "id": 3693,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

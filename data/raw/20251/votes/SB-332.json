@@ -1,0 +1,51 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 160,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 152,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 124,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 229,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 145,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 128,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 332",
+    "bill_status_id": 45412,
+    "chamber": "SENATE",
+    "date": "2025-02-25T09:51:24",
+    "id": 1949,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

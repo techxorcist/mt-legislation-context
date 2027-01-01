@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 26",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-01-15T15:00:00",
+    "id": 227,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 26",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-02-10T12:00:00",
+    "id": 976,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "_comment": "Per-session constants. 'active' is the session the scrape and document-sync CLIs default to. Every entry with plane 'live' AND a 'sessionId' (the live API's id for the session) is covered by --all-live, which is what the scheduled scrape runs; a session leaves that set when its plane flips to 'archive' (RUNBOOK section 8). Each entry under 'sessions' needs endDate + houseBlastThreshold for derivation (progress.py raises without them). legislatureOrdinal maps sessionOrdinal -> the /docs legislature number (from the archive /sessions payload's 'ordinal' field). HISTORICAL NOTES: (1) endDate for pre-2023 archive sessions is month-accurate (regular sessions adjourn ~late April of the odd year; specials as noted) -- exact value is derivation-invariant for long-closed sessions because progress.py only compares endDate against the build clock, never against action dates. (2) houseBlastThreshold is 55 (the modern House rule: 3/5 of 100 - not-yet-voted... = 55 to blast a bill from committee) for every session; historical rule variations are not tracked here (bounded effect: only the blast-motion progress hint). See docs/RUNBOOK-2027.md before changing thresholds. (3) legislatureOrdinal for the Dec 2005 special (20052) is set to 59 (the concurrent 59th Legislature); the archive payload reported ordinal 56 for it, an upstream anomaly we override so any future /docs fetch uses the correct legislature.",
+  "active": {"sessionId": 3, "sessionOrdinal": 20271, "legislatureOrdinal": 70},
+  "watch": true,
+  "sessions": {
+    "19991": {"name": "56th Regular Session (1999)", "endDate": "1999-04-30", "legislatureOrdinal": 56, "sessionOrdinal": 19991, "houseBlastThreshold": 55, "plane": "archive"},
+    "20011": {"name": "57th Regular Session (2001)", "endDate": "2001-04-30", "legislatureOrdinal": 57, "sessionOrdinal": 20011, "houseBlastThreshold": 55, "plane": "archive"},
+    "20031": {"name": "58th Regular Session (2003)", "endDate": "2003-04-30", "legislatureOrdinal": 58, "sessionOrdinal": 20031, "houseBlastThreshold": 55, "plane": "archive"},
+    "20051": {"name": "59th Regular Session (2005)", "endDate": "2005-04-30", "legislatureOrdinal": 59, "sessionOrdinal": 20051, "houseBlastThreshold": 55, "plane": "archive"},
+    "20052": {"name": "December 2005 Special Session", "endDate": "2005-12-31", "legislatureOrdinal": 59, "sessionOrdinal": 20052, "houseBlastThreshold": 55, "plane": "archive"},
+    "20071": {"name": "60th Regular Session (2007)", "endDate": "2007-04-30", "legislatureOrdinal": 60, "sessionOrdinal": 20071, "houseBlastThreshold": 55, "plane": "archive"},
+    "20072": {"name": "May 2007 Special Session", "endDate": "2007-05-31", "legislatureOrdinal": 60, "sessionOrdinal": 20072, "houseBlastThreshold": 55, "plane": "archive"},
+    "20091": {"name": "61st Regular Session (2009)", "endDate": "2009-04-30", "legislatureOrdinal": 61, "sessionOrdinal": 20091, "houseBlastThreshold": 55, "plane": "archive"},
+    "20111": {"name": "62nd Regular Session (2011)", "endDate": "2011-04-30", "legislatureOrdinal": 62, "sessionOrdinal": 20111, "houseBlastThreshold": 55, "plane": "archive"},
+    "20131": {"name": "63rd Regular Session (2013)", "endDate": "2013-04-30", "legislatureOrdinal": 63, "sessionOrdinal": 20131, "houseBlastThreshold": 55, "plane": "archive"},
+    "20151": {"name": "64th Regular Session (2015)", "endDate": "2015-04-30", "legislatureOrdinal": 64, "sessionOrdinal": 20151, "houseBlastThreshold": 55, "plane": "archive"},
+    "20171": {"name": "65th Regular Session (2017)", "endDate": "2017-04-30", "legislatureOrdinal": 65, "sessionOrdinal": 20171, "houseBlastThreshold": 55, "plane": "archive"},
+    "20172": {"name": "November 2017 Special Session", "endDate": "2017-11-30", "legislatureOrdinal": 65, "sessionOrdinal": 20172, "houseBlastThreshold": 55, "plane": "archive"},
+    "20191": {"name": "66th Regular Session (2019)", "endDate": "2019-04-30", "legislatureOrdinal": 66, "sessionOrdinal": 20191, "houseBlastThreshold": 55, "plane": "archive"},
+    "20211": {
+      "name": "67th Regular Session (2021)",
+      "endDate": "2021-04-30",
+      "legislatureOrdinal": 67,
+      "sessionOrdinal": 20211,
+      "houseBlastThreshold": 55,
+      "plane": "archive"
+    },
+    "20231": {
+      "name": "2023 Regular Session (68th Legislature)",
+      "endDate": "2023-05-02",
+      "legislatureOrdinal": 68,
+      "sessionOrdinal": 20231,
+      "houseBlastThreshold": 55,
+      "budgetBills": ["HB 1","HB 2","HB 3","HB 4","HB 5","HB 6","HB 7","HB 8","HB 9","HB 10","HB 11","HB 12","HB 13","HB 14","HB 15"],
+      "plane": "archive"
+    },
+    "20251": {
+      "name": "2025 Regular Session (69th Legislature)",
+      "endDate": "2025-04-30",
+      "legislatureOrdinal": 69,
+      "sessionOrdinal": 20251,
+      "sessionId": 2,
+      "houseBlastThreshold": 55,
+      "budgetBills": ["HB 1","HB 2","HB 3","HB 4","HB 5","HB 6","HB 7","HB 8","HB 9","HB 10","HB 11","HB 12","HB 13","HB 14","HB 15"],
+      "plane": "live"
+    },
+    "20271": {
+      "name": "2027 Regular Session (70th Legislature)",
+      "endDate": "2027-04-30",
+      "legislatureOrdinal": 70,
+      "sessionOrdinal": 20271,
+      "sessionId": 3,
+      "houseBlastThreshold": 55,
+      "budgetBills": ["HB 1","HB 2","HB 3","HB 4","HB 5","HB 6","HB 7","HB 8","HB 9","HB 10","HB 11","HB 12","HB 13","HB 14","HB 15"],
+      "plane": "live"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 692",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-27T07:00:00",
+    "id": 1669,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 692",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-02T15:00:00",
+    "id": 2869,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 692",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-16T15:00:00",
+    "id": 3255,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

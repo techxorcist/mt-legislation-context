@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 42",
+    "committee_id": 102,
+    "committee_name": "(S) Judiciary",
+    "date": "2027-01-08T08:00:00",
+    "id": 3859,
+    "location": "Room 303",
+    "session_ordinal": 20271,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 42",
+    "committee_id": 102,
+    "committee_name": "(S) Judiciary",
+    "date": "2027-01-11T08:00:00",
+    "id": 4036,
+    "location": "Room 303",
+    "session_ordinal": 20271,
+    "status": "SCHEDULED"
+  }
+]

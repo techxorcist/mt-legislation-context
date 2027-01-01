@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SR 94",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-04-04T08:00:00",
+    "id": 3198,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SR 94",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-04-09T09:00:00",
+    "id": 3364,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

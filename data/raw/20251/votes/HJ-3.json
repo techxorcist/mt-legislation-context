@@ -1,0 +1,140 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 4,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HJ 3",
+    "bill_status_id": 18185,
+    "chamber": "HOUSE",
+    "date": "2025-01-15T17:04:03",
+    "id": 86,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 4,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HJ 3",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-01-15T17:00:05",
+    "id": 3620,
+    "motion": "be_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

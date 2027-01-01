@@ -1,0 +1,90 @@
+{
+  "_comment": "Historical text packs: per-session tar.xz snapshots of data/text/<ordinal>/, published as GitHub Release assets under release_tag. Built by pipeline/jobs/pack_text.py (deterministic tar; sha256 pins the exact published artifact); downloaded, verified, and unpacked by pipeline/jobs/fetch_text_packs.py. Packs are immutable once published.",
+  "packs": {
+    "20011": {
+      "asset": "text-20011.tar.xz",
+      "bytes": 3410184,
+      "files": 3887,
+      "sha256": "6dd34bab49fcca11e8da8c0eebc485fa366b83540f1d9b30226a5188903a4a63"
+    },
+    "20031": {
+      "asset": "text-20031.tar.xz",
+      "bytes": 3592036,
+      "files": 4030,
+      "sha256": "4e8fd8d9e5f40bc8e0b807e351dc5dc4caab36f62e4a3a4e8606c96153ef9bef"
+    },
+    "20051": {
+      "asset": "text-20051.tar.xz",
+      "bytes": 3599152,
+      "files": 4034,
+      "sha256": "f21c5b24f10a8ce2ca9188c1b306d4e0b5d0093bd0f596451e12762997f32694"
+    },
+    "20052": {
+      "asset": "text-20052.tar.xz",
+      "bytes": 96804,
+      "files": 20,
+      "sha256": "a4e8a766a6b06309cb37be8eeb89a090dfdcf78976dd7db14ab7a0aafabacf79"
+    },
+    "20071": {
+      "asset": "text-20071.tar.xz",
+      "bytes": 3710940,
+      "files": 4086,
+      "sha256": "1c4e8a40e4384ff7efc88729aa2ffe85c4ff359af2cbcad226330995fbccf103"
+    },
+    "20072": {
+      "asset": "text-20072.tar.xz",
+      "bytes": 221892,
+      "files": 39,
+      "sha256": "830934df24f9b552406aa3357d610795b8055bbecb1eac15d334d8861216984d"
+    },
+    "20091": {
+      "asset": "text-20091.tar.xz",
+      "bytes": 3909972,
+      "files": 3632,
+      "sha256": "b822a5404797755bc5ad2d7f616e95974e8a5c3aaefbc0e11529b3a328a0f225"
+    },
+    "20111": {
+      "asset": "text-20111.tar.xz",
+      "bytes": 4376484,
+      "files": 3365,
+      "sha256": "3f2bdc1d1f43d3da9ea0d5ecc8965474d5d57ac71b55710fad2bd8b10dee6f7b"
+    },
+    "20131": {
+      "asset": "text-20131.tar.xz",
+      "bytes": 3966216,
+      "files": 3278,
+      "sha256": "8c9e93cf91d9333774f46aeaacee93d0aef815327e1f733de0b862d7a814cc79"
+    },
+    "20151": {
+      "asset": "text-20151.tar.xz",
+      "bytes": 3936596,
+      "files": 3287,
+      "sha256": "6ded4306fc5bbf614d468f6cdcedbff966a62edb2bf8efe85a9b6d2da499da43"
+    },
+    "20171": {
+      "asset": "text-20171.tar.xz",
+      "bytes": 4255432,
+      "files": 3539,
+      "sha256": "d9f13c3632221a473fda701977b65dc29502d007b396f16cfc698edc2552a379"
+    },
+    "20172": {
+      "asset": "text-20172.tar.xz",
+      "bytes": 237676,
+      "files": 69,
+      "sha256": "09135255b25599785b96009ca6680b48c2547bd65c88d6f24e5f06fb8cc9c310"
+    },
+    "20191": {
+      "asset": "text-20191.tar.xz",
+      "bytes": 3878428,
+      "files": 2876,
+      "sha256": "14f548f9570b68495eaada0cc5b4c4828f3f675c50c432aefda5d8d7c2c47d87"
+    },
+    "20211": {
+      "asset": "text-20211.tar.xz",
+      "bytes": 5391060,
+      "files": 5926,
+      "sha256": "1198675166de863e00e1f2c2df9d19587dad0350e3df12e200f66fb4539ab81b"
+    }
+  },
+  "release_tag": "text-packs"
+}

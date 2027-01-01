@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 817",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-03-01T08:00:00",
+    "id": 2005,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 817",
+    "committee_id": 29,
+    "committee_name": "(S) Fish and Game",
+    "date": "2025-04-03T15:00:00",
+    "id": 2882,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

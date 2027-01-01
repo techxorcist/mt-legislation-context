@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 358",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-11T10:00:00",
+    "id": 875,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 358",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-19T14:00:00",
+    "id": 1336,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 358",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-20T14:00:00",
+    "id": 1353,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 358",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-03-26T15:00:00",
+    "id": 2265,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 358",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-11T12:00:00",
+    "id": 3584,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 117",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-01-14T08:00:00",
+    "id": 106,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 117",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-01-22T14:00:00",
+    "id": 467,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 117",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-25T08:00:00",
+    "id": 2505,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 117",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-07T10:00:00",
+    "id": 3309,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 117",
+    "committee_id": 63,
+    "committee_name": "Free Conference Committee on HB 117",
+    "date": "2025-04-28T11:00:00",
+    "id": 3776,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

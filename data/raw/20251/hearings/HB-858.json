@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 858",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-03-28T08:00:00",
+    "id": 2893,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 858",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-01T14:00:00",
+    "id": 3224,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

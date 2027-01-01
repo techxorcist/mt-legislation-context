@@ -1,0 +1,1561 @@
+{
+ "components": {
+  "schemas": {
+   "ActionType": {
+    "properties": {
+     "code": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "description": {
+      "type": "string"
+     },
+     "progressCategory": {
+      "$ref": "#/components/schemas/ProgressCategory"
+     }
+    },
+    "type": "object"
+   },
+   "Bill": {
+    "properties": {
+     "billActions": {
+      "items": {
+       "$ref": "#/components/schemas/BillAction"
+      },
+      "type": "array"
+     },
+     "billNumber": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "billSortNumber": {
+      "type": "string"
+     },
+     "billType": {
+      "type": "string"
+     },
+     "coSponsor": {
+      "type": "string"
+     },
+     "deadlineCategory": {
+      "$ref": "#/components/schemas/DeadlineCategory"
+     },
+     "drafters": {
+      "items": {
+       "$ref": "#/components/schemas/EntityBillRole"
+      },
+      "type": "array"
+     },
+     "hasFiscalNote": {
+      "type": "boolean"
+     },
+     "id": {
+      "$ref": "#/components/schemas/BillId"
+     },
+     "latestVersion": {
+      "type": "string"
+     },
+     "preintroductionRequired": {
+      "type": "string"
+     },
+     "primarySponsorBillRoles": {
+      "items": {
+       "$ref": "#/components/schemas/EntityBillRole"
+      },
+      "type": "array"
+     },
+     "requestOf": {
+      "items": {
+       "$ref": "#/components/schemas/EntityBillRole"
+      },
+      "type": "array"
+     },
+     "requesters": {
+      "items": {
+       "$ref": "#/components/schemas/EntityBillRole"
+      },
+      "type": "array"
+     },
+     "sessionLawChapterNumber": {
+      "type": "string"
+     },
+     "shortTitle": {
+      "type": "string"
+     },
+     "subjects": {
+      "items": {
+       "$ref": "#/components/schemas/Subject"
+      },
+      "type": "array",
+      "uniqueItems": true
+     }
+    },
+    "type": "object"
+   },
+   "BillAction": {
+    "properties": {
+     "actionType": {
+      "$ref": "#/components/schemas/ActionType"
+     },
+     "amendmentFileName": {
+      "type": "string"
+     },
+     "code": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "committee": {
+      "$ref": "#/components/schemas/Committee"
+     },
+     "date": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "noVotes": {
+      "type": "string"
+     },
+     "voteSeq": {
+      "type": "string"
+     },
+     "yesVotes": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "BillFilterCriteria": {
+    "description": "Filtering criteria for searching bills",
+    "properties": {
+     "billSortDirection": {
+      "description": "Direction of sorting: ASC or DESC",
+      "example": "ASC",
+      "type": "string"
+     },
+     "billTypes": {
+      "description": "Collection of Bill Type Codes",
+      "example": [
+       "HR",
+       "HJ",
+       "HB",
+       "SR",
+       "SJ",
+       "SB"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "chamber": {
+      "description": "Chamber House Code: S for Senate, H for House",
+      "example": "S",
+      "type": "string"
+     },
+     "committeeCode": {
+      "description": "Committee Code",
+      "example": "AGS",
+      "type": "string"
+     },
+     "currentProgressCategory": {
+      "description": "Bill Progress category Code",
+      "example": "010",
+      "type": "string"
+     },
+     "currentStatus": {
+      "description": "Collection of codes of bill action",
+      "example": [
+       2,
+       17,
+       267
+      ],
+      "items": {
+       "format": "int32",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "dateFrom": {
+      "description": "From date of effective period by which to return bills",
+      "example": "12/22/2024",
+      "format": "date-time",
+      "type": "string"
+     },
+     "dateTo": {
+      "description": "To date of effective period by which to return bills",
+      "example": "12/22/2024",
+      "format": "date-time",
+      "type": "string"
+     },
+     "deadlineCategories": {
+      "description": "Collection of Deadline Category Codes",
+      "example": [
+       "AD",
+       "RP",
+       "IS",
+       "AP"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "drafter": {
+      "description": "entity Id Sequence",
+      "example": 15139,
+      "format": "int64",
+      "type": "integer"
+     },
+     "hasAmendment": {
+      "description": "Whether bill has amendments",
+      "example": false,
+      "type": "boolean"
+     },
+     "hasFiscalNote": {
+      "description": "If Fiscal Note Indicator is true or false",
+      "example": false,
+      "type": "boolean"
+     },
+     "hasLegalNote": {
+      "description": "Whether bill has legal notes",
+      "example": false,
+      "type": "boolean"
+     },
+     "legislator": {
+      "description": "entity Id Sequence of legislator ID",
+      "example": 15139,
+      "format": "int64",
+      "type": "integer"
+     },
+     "parties": {
+      "description": "Collection of Political Party Codes",
+      "example": [
+       "R",
+       "L",
+       "D",
+       "C",
+       "RF",
+       "G",
+       "I"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "sessionId": {
+      "description": "ID of the legislative session",
+      "example": 2,
+      "format": "int64",
+      "type": "integer"
+     },
+     "sessionLawChapterNumbers": {
+      "description": "Session LAW chapter numbers to filter by",
+      "example": [
+       "33",
+       "96",
+       "305"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "sortBy": {
+      "description": "Properties to sort by",
+      "example": "billNumber",
+      "type": "string"
+     },
+     "subjects": {
+      "description": "Collection of Subject Codes",
+      "example": [
+       "AGR",
+       "APHR",
+       "ENVP",
+       "SGIS"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "text": {
+      "description": "any text to search for in the bill title or summary",
+      "example": "Revise insurance law",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "BillId": {
+    "properties": {
+     "billDraftNumber": {
+      "type": "string"
+     },
+     "sessionId": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "BillSection": {
+    "properties": {
+     "billSections": {
+      "type": "string"
+     },
+     "effectiveDate": {
+      "type": "string"
+     },
+     "effectiveDateQualifier": {
+      "type": "string"
+     },
+     "id": {
+      "$ref": "#/components/schemas/BillSectionId"
+     }
+    },
+    "type": "object"
+   },
+   "BillSectionId": {
+    "properties": {
+     "applicationSeq": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "billId": {
+      "$ref": "#/components/schemas/BillId"
+     }
+    },
+    "type": "object"
+   },
+   "BillType": {
+    "properties": {
+     "description": {
+      "type": "string"
+     },
+     "houseCode": {
+      "type": "string"
+     },
+     "typeCode": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Chamber": {
+    "properties": {
+     "houseCode": {
+      "type": "string"
+     },
+     "houseName": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Committee": {
+    "properties": {
+     "committeeEmail": {
+      "type": "string"
+     },
+     "committeeName": {
+      "type": "string"
+     },
+     "committeeTypeName": {
+      "type": "string"
+     },
+     "houseCode": {
+      "type": "string"
+     },
+     "id": {
+      "$ref": "#/components/schemas/CommitteeId"
+     },
+     "meetingDays": {
+      "type": "string"
+     },
+     "meetingRoom": {
+      "type": "string"
+     },
+     "meetingTime": {
+      "type": "string"
+     },
+     "zoomEmail": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "CommitteeAssignment": {
+    "properties": {
+     "committee": {
+      "$ref": "#/components/schemas/Committee"
+     },
+     "committeeAssignmentType": {
+      "$ref": "#/components/schemas/CommitteeAssignmentType"
+     },
+     "id": {
+      "$ref": "#/components/schemas/CommitteeAssignmentId"
+     }
+    },
+    "type": "object"
+   },
+   "CommitteeAssignmentId": {
+    "properties": {
+     "applicationSeq": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "committeeCode": {
+      "type": "string"
+     },
+     "sessionId": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "CommitteeAssignmentType": {
+    "properties": {
+     "assignmentCode": {
+      "type": "string"
+     },
+     "assignmentName": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "CommitteeDto": {
+    "properties": {
+     "districtNumber": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatorEntityId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatorFname": {
+      "type": "string"
+     },
+     "legislatorLname": {
+      "type": "string"
+     },
+     "legislatorParty": {
+      "type": "string"
+     },
+     "legislatorTitle": {
+      "type": "string"
+     },
+     "position": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "CommitteeId": {
+    "properties": {
+     "committeeCode": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "DeadlineCategory": {
+    "properties": {
+     "id": {
+      "$ref": "#/components/schemas/DeadlineCategoryId"
+     },
+     "name": {
+      "type": "string"
+     },
+     "returnDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "transmittalDate": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "DeadlineCategoryId": {
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "sessionId": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "EntityBillRole": {
+    "properties": {
+     "lawEntity": {
+      "$ref": "#/components/schemas/LawEntity"
+     },
+     "legislator": {
+      "$ref": "#/components/schemas/Legislator"
+     }
+    },
+    "type": "object"
+   },
+   "LawEntity": {
+    "properties": {
+     "entityIdSequence": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "firstName": {
+      "type": "string"
+     },
+     "lastName": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "LegislativeCalendar": {
+    "properties": {
+     "calendarDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "$ref": "#/components/schemas/LegislativeCalendarId"
+     }
+    },
+    "type": "object"
+   },
+   "LegislativeCalendarId": {
+    "properties": {
+     "legDD": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "sessionId": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "LegislativeCalendarRequest": {
+    "properties": {
+     "date": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Legislator": {
+    "properties": {
+     "chamber": {
+      "$ref": "#/components/schemas/Chamber"
+     },
+     "committeeAssignments": {
+      "items": {
+       "$ref": "#/components/schemas/CommitteeAssignment"
+      },
+      "type": "array"
+     },
+     "districtNumber": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "lawEntity": {
+      "$ref": "#/components/schemas/LawEntity"
+     },
+     "politicalParty": {
+      "$ref": "#/components/schemas/PoliticalParty"
+     },
+     "position": {
+      "$ref": "#/components/schemas/LegislatorPosition"
+     }
+    },
+    "type": "object"
+   },
+   "LegislatorPosition": {
+    "properties": {
+     "description": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "PoliticalParty": {
+    "properties": {
+     "partyCode": {
+      "type": "string"
+     },
+     "partyName": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ProgressCategory": {
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Session": {
+    "properties": {
+     "ordinal": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sessionId": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sessionName": {
+      "type": "string"
+     },
+     "sessionTypeCode": {
+      "type": "string"
+     },
+     "sessionTypeDesc": {
+      "type": "string"
+     },
+     "sessionYear": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "StatusDesc": {
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Subject": {
+    "properties": {
+     "billDraftNumber": {
+      "type": "string"
+     },
+     "code": {
+      "type": "string"
+     },
+     "sessionId": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "subject": {
+      "$ref": "#/components/schemas/SubjectDescription"
+     }
+    },
+    "type": "object"
+   },
+   "SubjectDescription": {
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "VoteDetail": {
+    "properties": {
+     "entityName": {
+      "type": "string"
+     },
+     "houseCode": {
+      "type": "string"
+     },
+     "id": {
+      "$ref": "#/components/schemas/VoteDetailId"
+     },
+     "vote": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "VoteDetailId": {
+    "properties": {
+     "billId": {
+      "type": "string"
+     },
+     "entityId": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "rollBackIdSeq": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "sessionId": {
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Web service for 2023 and before bill, committee and legislator related data",
+  "title": "LAWS Archive Service",
+  "version": "0.71.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/v1/actionTypes": {
+   "get": {
+    "description": "Retrieves a list of all available action types for bills  ",
+    "operationId": "getAllActionTypes",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionType"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of action types"
+     }
+    },
+    "summary": "Get All ActionTypes",
+    "tags": [
+     "Listing ActionTypes Descriptions"
+    ]
+   }
+  },
+  "/v1/billSections/{sessionId}/{billDraftNumber}": {
+   "get": {
+    "description": "Retrieves bill sections for a bill based on the provided session ID and bill draft number. Returns the bill sections if found.",
+    "operationId": "getBillSections",
+    "parameters": [
+     {
+      "description": "The bill draft number",
+      "in": "path",
+      "name": "billDraftNumber",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "The ID of the session",
+      "in": "path",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BillSection"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     }
+    },
+    "summary": "Get a bill sections value for a specific bill by session ID and bill draft number",
+    "tags": [
+     "Showing bill sections for Bills"
+    ]
+   }
+  },
+  "/v1/billTypes": {
+   "get": {
+    "description": "Retrieves a list of all available bill types.",
+    "operationId": "getAll_3",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BillType"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of bill types"
+     }
+    },
+    "summary": "Get all bill types",
+    "tags": [
+     "Listing Bill Types"
+    ]
+   }
+  },
+  "/v1/bills/findBySession": {
+   "get": {
+    "description": "Returns a paginated list of bills for a specific session. You can specify the number of results to return and an offset for pagination.",
+    "operationId": "getAllBills",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 10,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The ID of the session for which to retrieve bills",
+      "in": "query",
+      "name": "session",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of bills"
+     }
+    },
+    "summary": "Get a list of all bills for a given session",
+    "tags": [
+     "Searching and listing Bills"
+    ]
+   }
+  },
+  "/v1/bills/search": {
+   "post": {
+    "description": "Performs a search for bills based on a set of filtering criteria, such as session ID, bill types, party, and legislator. Supports pagination.",
+    "operationId": "getBills",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 10,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BillFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered bills"
+     }
+    },
+    "summary": "Search bills based on filter criteria",
+    "tags": [
+     "Searching and listing Bills"
+    ]
+   }
+  },
+  "/v1/bills/{sessionId}/{billDraftNumber}": {
+   "get": {
+    "description": "Retrieves a bill based on the provided session ID and bill draft number. Returns the bill details if found.",
+    "operationId": "getBill",
+    "parameters": [
+     {
+      "description": "The bill draft number",
+      "in": "path",
+      "name": "billDraftNumber",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "The ID of the session",
+      "in": "path",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Successfully retrieved the bill"
+     }
+    },
+    "summary": "Get a specific bill by session ID and bill draft number",
+    "tags": [
+     "Searching and listing Bills"
+    ]
+   }
+  },
+  "/v1/chambers": {
+   "get": {
+    "description": "Returns a list of chambers.",
+    "operationId": "getAllChambers",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Chamber"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of chambers"
+     }
+    },
+    "summary": "Get a list of all chambers",
+    "tags": [
+     "Listing Chambers"
+    ]
+   }
+  },
+  "/v1/committeeMembers/{sessionId}/{commiteeCode}": {
+   "get": {
+    "description": "Retrieves a a list of all Committee Members based on the provided session ID and commitee Code . Returns the list members if found.",
+    "operationId": "getAll_2",
+    "parameters": [
+     {
+      "description": "The Commitee Code",
+      "in": "path",
+      "name": "commiteeCode",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "The ID of the session",
+      "in": "path",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommitteeDto"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of members"
+     }
+    },
+    "summary": "Get a list of all Committee Members by session ID and commitee Code",
+    "tags": [
+     "Listing Committee Members"
+    ]
+   }
+  },
+  "/v1/committees/findBySession/{sessionId}": {
+   "get": {
+    "description": "Retrieves a list of all committees associated with the specified session ID.",
+    "operationId": "getAllCommitteesBySessionId",
+    "parameters": [
+     {
+      "description": "The ID of the session",
+      "in": "path",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Committee"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of committees"
+     }
+    },
+    "summary": "Get all committees for a specific session",
+    "tags": [
+     "Listing Committees"
+    ]
+   }
+  },
+  "/v1/deadlineCategory/findBySession": {
+   "get": {
+    "description": "Retrieves a list of all deadline categories associated with the specified session ID.",
+    "operationId": "getAllDeadline",
+    "parameters": [
+     {
+      "description": "The ID of the session",
+      "in": "query",
+      "name": "session",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeadlineCategory"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of deadline categories"
+     }
+    },
+    "summary": "Get all deadline categories for a specific session",
+    "tags": [
+     "Listing deadline categories"
+    ]
+   }
+  },
+  "/v1/draftersBySession": {
+   "get": {
+    "description": "Retrieves a list of all law entities who are drafters associated with the specified session ID.",
+    "operationId": "getAllDrafters",
+    "parameters": [
+     {
+      "description": "The ID of the session for which to retrieve drafters",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LawEntity"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of drafters"
+     }
+    },
+    "summary": "Get all drafters for a specific session",
+    "tags": [
+     "Listing drafters"
+    ]
+   }
+  },
+  "/v1/legislativeCalendars/byDate": {
+   "post": {
+    "description": "Retrieves legislative calendar records for a specific date in mm/dd/yyyy format. Returns the records if found.",
+    "operationId": "getLegislativeCalendarByDate",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegislativeCalendarRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LegislativeCalendar"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     }
+    },
+    "summary": "Get legislative calendar by date",
+    "tags": [
+     "Getting  Legislative Calendar"
+    ]
+   }
+  },
+  "/v1/legislators/findByEntityIdSeq": {
+   "get": {
+    "description": "Retrieves legislator details using EntityIdSeq ( LawEntityId ) for All Sessions. ",
+    "operationId": "getAllByLawEntityId",
+    "parameters": [
+     {
+      "description": "The entyIdSeq of the Legislator reffered also by the LawEntityId",
+      "in": "query",
+      "name": "entyIdSeq",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislator"
+        }
+       }
+      },
+      "description": "Successfully retrieved the legislator details "
+     }
+    },
+    "summary": "Get the legislator Details for all sessions",
+    "tags": [
+     "Listing legislators"
+    ]
+   }
+  },
+  "/v1/legislators/findBySession": {
+   "get": {
+    "description": "Retrieves a paginated list of legislators associated with a given session ID. Allows specifying the number of results per page (limit) and the offset for pagination.",
+    "operationId": "getAllBySession",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 10,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The session ID to filter legislators",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislator"
+        }
+       }
+      },
+      "description": "Successfully retrieved the paginated list of legislators"
+     }
+    },
+    "summary": "Get legislators for a specific session with pagination",
+    "tags": [
+     "Listing legislators"
+    ]
+   }
+  },
+  "/v1/legislators/findBySessionAndEntityIdSeq": {
+   "get": {
+    "description": "Retrieves unique legislator details using sessionId and EntityIdSeq ( LawEntityId ). ",
+    "operationId": "getAllBySessionAndLawEntityId",
+    "parameters": [
+     {
+      "description": "The session ID to filter the legislator",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The entyIdSeq of the Legislator reffered also by the LawEntityId",
+      "in": "query",
+      "name": "entyIdSeq",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislator"
+        }
+       }
+      },
+      "description": "Successfully retrieved the legislator details "
+     }
+    },
+    "summary": "Get unique legislator Details",
+    "tags": [
+     "Listing legislators"
+    ]
+   }
+  },
+  "/v1/legislators/findBySessionAndName": {
+   "get": {
+    "description": "Retrieves a list of legislators associated with a given session ID whose first or last name starts with the specified text.",
+    "operationId": "getAllBySession_1",
+    "parameters": [
+     {
+      "description": "The session ID to filter legislators",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The text to match the beginning of the legislator's first or last name",
+      "in": "query",
+      "name": "text",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislator"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of legislators"
+     }
+    },
+    "summary": "Get legislators by session ID and name",
+    "tags": [
+     "Listing legislators"
+    ]
+   }
+  },
+  "/v1/parties": {
+   "get": {
+    "description": "Retrieves a list of all political parties.",
+    "operationId": "getAll_1",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PoliticalParty"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of political parties"
+     }
+    },
+    "summary": "Get all political parties",
+    "tags": [
+     "Listing political parties"
+    ]
+   }
+  },
+  "/v1/progressCategories": {
+   "get": {
+    "description": "Retrieves a list of all available Progress Categories.",
+    "operationId": "getAll",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProgressCategory"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of progress categories"
+     }
+    },
+    "summary": "Get all Progress Categories",
+    "tags": [
+     "Listing Progress Categories"
+    ]
+   }
+  },
+  "/v1/sessions": {
+   "get": {
+    "description": "Retrieves a list of all sessions.",
+    "operationId": "getAllSessions_1",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Session"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of sessions"
+     }
+    },
+    "summary": "Get all sessions",
+    "tags": [
+     "Listing sessions"
+    ]
+   }
+  },
+  "/v1/statusDescs": {
+   "get": {
+    "description": "Retrieves a list of all distinct status descriptions.",
+    "operationId": "getAllSessions",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StatusDesc"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of status descriptions"
+     }
+    },
+    "summary": "Get all status descriptions",
+    "tags": [
+     "Listing all status with description"
+    ]
+   }
+  },
+  "/v1/subjects": {
+   "get": {
+    "description": "Retrieves a list of all subjects along with their descriptions.",
+    "operationId": "getAllSubjects",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SubjectDescription"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of subject descriptions"
+     }
+    },
+    "summary": "Get all subject descriptions",
+    "tags": [
+     "Listing all subjects with description"
+    ]
+   }
+  },
+  "/v1/votes/findBySessionIdAndBillDraftNo": {
+   "get": {
+    "description": "Retrieves a list of all law entities who are drafters associated with the specified session ID.",
+    "operationId": "getAllVoteMasters",
+    "parameters": [
+     {
+      "description": "The ID of the session",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The Bill Draft Number",
+      "in": "query",
+      "name": "billDraftNo",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LawEntity"
+        }
+       }
+      },
+      "description": "Successfully retrieved the list of drafters"
+     }
+    },
+    "summary": "Get all drafters for a specific session",
+    "tags": [
+     "Search and List Votes from Vote Master"
+    ]
+   }
+  },
+  "/v1/votes/voteDetails": {
+   "get": {
+    "description": "Retrieves detailed votes for legislators  excluding attendance Data.",
+    "operationId": "getVotesDetails",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 10,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VoteDetail"
+        }
+       }
+      },
+      "description": "Successfully retrieved votes details "
+     }
+    },
+    "summary": "Get Votes Details ",
+    "tags": [
+     "Listing TotalVotes "
+    ]
+   }
+  }
+ },
+ "servers": [
+  {
+   "description": "Generated server url",
+   "url": "https://api.legmt.gov/archive"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SB 474",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-02-27T15:00:00",
+    "id": 1859,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 474",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-09T08:00:00",
+    "id": 3342,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 474",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-10T11:00:00",
+    "id": 3559,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

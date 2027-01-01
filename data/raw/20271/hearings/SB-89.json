@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 89",
+    "committee_id": 97,
+    "committee_name": "(S) Energy, Technology and Federal Relations",
+    "date": "2027-01-07T15:00:00",
+    "id": 3839,
+    "location": "Room 317",
+    "session_ordinal": 20271,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 89",
+    "committee_id": 97,
+    "committee_name": "(S) Energy, Technology and Federal Relations",
+    "date": "2027-01-12T15:00:00",
+    "id": 3988,
+    "location": "Room 317",
+    "session_ordinal": 20271,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 243",
+    "bill_status_id": 28470,
+    "chamber": "HOUSE",
+    "date": "2025-01-29T09:40:21",
+    "id": 496,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

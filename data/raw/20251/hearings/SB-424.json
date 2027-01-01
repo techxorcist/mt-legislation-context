@@ -1,0 +1,62 @@
+[
+  {
+    "bill_key": "SB 424",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-03-21T09:00:00",
+    "id": 2321,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 424",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-02T09:00:00",
+    "id": 3237,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 424",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-04-10T09:00:00",
+    "id": 3420,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 424",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-04-16T08:00:00",
+    "id": 3428,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 424",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-04-17T08:00:00",
+    "id": 3528,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 424",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-23T14:00:00",
+    "id": 3751,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

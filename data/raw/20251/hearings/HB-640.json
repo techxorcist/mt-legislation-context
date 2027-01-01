@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 640",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-26T07:00:00",
+    "id": 1554,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 640",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-25T09:00:00",
+    "id": 1658,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 640",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-04T08:00:00",
+    "id": 2090,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

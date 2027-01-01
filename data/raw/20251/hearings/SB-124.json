@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 124",
+    "committee_id": 25,
+    "committee_name": "(S) Energy, Technology & Federal Relations",
+    "date": "2025-01-21T15:00:00",
+    "id": 350,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 124",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-03-18T08:00:00",
+    "id": 2244,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

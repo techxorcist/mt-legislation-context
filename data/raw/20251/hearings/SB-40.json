@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "SB 40",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-01-22T08:00:00",
+    "id": 330,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 40",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-03-26T08:00:00",
+    "id": 2598,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 40",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-03-27T08:00:00",
+    "id": 2845,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 40",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-03T08:00:00",
+    "id": 2965,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 40",
+    "committee_id": 68,
+    "committee_name": "Free Conference Committee on SB 40",
+    "date": "2025-04-25T16:00:00",
+    "id": 3769,
+    "location": "Room 350",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

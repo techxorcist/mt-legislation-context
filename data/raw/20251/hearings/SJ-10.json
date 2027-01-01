@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SJ 10",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-02-12T12:00:00",
+    "id": 980,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SJ 10",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-03-21T12:00:00",
+    "id": 2554,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

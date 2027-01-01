@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 567",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-02-24T15:00:00",
+    "id": 1444,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 567",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-04T14:00:00",
+    "id": 2093,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 567",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-03-27T15:00:00",
+    "id": 2643,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 567",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-09T08:00:00",
+    "id": 3432,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

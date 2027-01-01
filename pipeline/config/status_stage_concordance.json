@@ -1,0 +1,41 @@
+{
+  "_comment": [
+    "Concordance between our 23 derived bill statuses (bill_statuses.json keys,",
+    "the MTFP model) and the Legislature's 24 record-level progress stages",
+    "(docs/openapi/tables/billProgressCategories.json, the `stage` carried on",
+    "every live action since August 2026). Each status lists the stages the",
+    "record may show for a bill we place at that status. Read by",
+    "tests/test_vocabulary_concordance.py: for every 2025 bill, our status and",
+    "the stage of the bill's last staged action must agree through this table,",
+    "except for the bills listed with a reason in",
+    "tests/fixtures/oracle/expected_differences.json.",
+    "",
+    "Dead and stalled statuses accept the record's two terminal stages and the",
+    "veto stage (a vetoed bill's last staged action is the veto itself)."
+  ],
+  "statuses": {
+    "In Drafting Process": ["Drafting"],
+    "In First House--Introduced": ["In First House--Introduced"],
+    "In First House Committee--Nontabled": ["First Chamber Committee Process"],
+    "In First House Committee--Tabled": ["In First House Committee--Tabled", "Progress Stopped", "Bill or Draft Died"],
+    "In First House--Out of Committee": ["In First House--Out of Committee"],
+    "In First House--Through 2nd Reading": ["First Chamber 2nd Reading Process"],
+    "In First House--Through 3rd Reading": ["First Chamber 3rd Reading Process"],
+    "Transmitted to Second House": ["Transmitted to Second House"],
+    "In Second House Committee--Nontabled": ["Second Chamber Committee Process"],
+    "In Second House Committee--Tabled": ["In Second House Committee--Tabled", "Progress Stopped", "Bill or Draft Died"],
+    "In Second House--Out of Committee": ["In Second House--Out of Committee"],
+    "In Second House--Through 2nd Reading": ["Second Chamber 2nd Reading Process"],
+    "In Second House--Through 3rd Reading": ["Second Chamber 3rd Reading Process"],
+    "Returned to First House with Second House Amendments": ["Returned to First House with Second House Amendments"],
+    "In Process to Consider Second House Amendments": ["In Process to Consider Second House Amendments"],
+    "In Conference or Free Conference Committee Process": ["Conference or Free Conference Committee Process"],
+    "Passed By Legislature--Enrolling and Final Preparation Process": ["Law Finalization Process"],
+    "Transmitted to Governor": ["Transmitted to Governor"],
+    "Returned With Governor's Proposed Amendments or Line Item Veto": ["Returned With Governor's Proposed Amendments or Line Item Veto"],
+    "In Process to Consider Governor's Proposed Amendments or Line Item Veto": ["Governor's Amendment Process"],
+    "In Process to Attempt Override of Governor 's Veto": ["Governor's Veto Process"],
+    "Probably Dead": ["Bill or Draft Died", "Progress Stopped", "Governor's Veto Process"],
+    "Became Law": ["Became Law"]
+  }
+}

@@ -1,0 +1,210 @@
+name: Scrape live session
+
+on:
+  workflow_dispatch:
+    inputs:
+      inject_test_action:
+        description: "Inject a fake unmatched action string (gate testing only)"
+        required: false
+        type: string
+        default: ""
+  # Fired by the Fly dispatcher
+  # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
+  # only clock for this repository since 2026-10-17. There is no GitHub
+  # `schedule:` block on purpose: it fires five to nine hours late here.
+  # The cadence lives in dispatch_schedule.json, exactly one scrape entry
+  # enabled at a time (RUNBOOK section 2):
+  #   daily canary   17 12 * * *              interim; a red run is the alert
+  #                                           that the scrape/doc-sync path broke
+  #   in-session     */30 12-23,0-5 * * 1-6   Jan–Apr of odd years, Mon–Sat,
+  #                                           ~05:00–23:59 America/Denver
+  #   post-session   0 * * * *                sine die until the archive move
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # Every live-plane session in session.json with a sessionId, one after
+      # another, into the single data commit below. During the interim that is
+      # 2025 (still receiving upstream corrections) plus 2027 as it ramps; a
+      # session drops out when its plane flips to archive (RUNBOOK section 8).
+      # Upstream is read from here on; reported to the MCP server at the end.
+      - name: Note when upstream was read
+        run: echo "SCRAPE_STARTED_AT=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+
+      # Exit 40 (scrape_live.EXIT_PARTIAL) from either job: something failed,
+      # but what was written is consistent. It is committed like any other
+      # run, and the last step fails the job so the run is still red. Any
+      # other nonzero code is a crash and stops here with nothing committed.
+      - name: Scrape live session (incremental)
+        id: scrape
+        run: |
+          rc=0
+          uv run python -m pipeline.jobs.scrape_live --all-live || rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" != "0" ] && [ "$rc" != "40" ]; then exit "$rc"; fi
+
+      - name: Sync documents (incremental)
+        id: documents
+        run: |
+          rc=0
+          uv run python -m pipeline.jobs.sync_documents --all-live || rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" != "0" ] && [ "$rc" != "40" ]; then exit "$rc"; fi
+
+      # The README's coverage table is generated from data/sessions.json. It is
+      # rewritten here so the commit that changes a session's coverage also
+      # updates the table; on nearly every run nothing changes. A failure (the
+      # markers were edited out of the README) must not hold back the data, so
+      # it is recorded and fails the run after the commit.
+      - name: Refresh the README coverage table
+        id: readme
+        run: |
+          rc=0
+          uv run python -m pipeline.monitor.coverage_table --write-readme || rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Unmatched-action monitor
+        id: monitor
+        env:
+          INJECT: ${{ github.event.inputs.inject_test_action }}
+        run: |
+          set +e
+          ARGS=(--format json)
+          if [ -n "$INJECT" ]; then
+            ARGS+=(--inject-test-action "$INJECT")
+          fi
+          uv run python -m pipeline.monitor.report "${ARGS[@]}" > monitor.json
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat monitor.json
+          # Only 0 (clean) and 20 (new unmatched -> issue step) are expected.
+          # Anything else is a monitor crash and MUST fail the job — otherwise
+          # the alert channel goes dark silently.
+          if [ "$rc" != "0" ] && [ "$rc" != "20" ]; then
+            echo "monitor crashed with unexpected exit code $rc" >&2
+            exit "$rc"
+          fi
+
+      - name: Open/append pinned issue on new unmatched strings
+        if: steps.monitor.outputs.exit_code == '20'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Unmatched action strings"
+          BODY_FILE=issue-body.md
+          {
+            echo "The unmatched-action monitor found action descriptions not in the"
+            echo "committed baseline (\`pipeline/monitor/unmatched-baseline.json\`)."
+            echo ""
+            echo "New strings:"
+            echo ""
+            echo '```json'
+            uv run python -c "import json,sys; d=json.load(open('monitor.json')); print(json.dumps(d['new'], indent=2))"
+            echo '```'
+            echo ""
+            echo "Totals: $(uv run python -c "import json; d=json.load(open('monitor.json')); print(f\"{d['total_unmatched']}/{d['total_actions']} actions unmatched ({d['rate']*100:.4f}%)\")")"
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > "$BODY_FILE"
+
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+
+      - name: Commit and push data changes
+        id: commit
+        run: |
+          git config user.name "mt-leg-bot"
+          git config user.email "actions@github.com"
+          git add data/ README.md
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Commit BEFORE rebasing so the working tree is clean for the pull
+          # (rebase refuses to run with unstaged changes).
+          git commit -m "Data: scrape $(date -u +%FT%TZ)"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Place a junction tag if this data commit is one
+        # docs/PLAN-vocabulary-migration.md "Junction tags": 02-data is the first
+        # rewrite of the 2025 bill files after 01-code; 04-data the first
+        # changelog burst after 03-classifier. The decision is in
+        # pipeline.jobs.junction_tag and does nothing on an ordinary day.
+        if: steps.commit.outputs.committed == 'true'
+        run: |
+          git fetch --tags origin
+          uv run python -m pipeline.jobs.junction_tag data --commit "${{ steps.commit.outputs.sha }}"
+
+      # Tell the server upstream matched this data tree as of the scrape
+      # (mcp_server.freshness -> _meta.upstream_checked_at). A run that
+      # changed nothing commits nothing, so without this report the server
+      # cannot tell "nothing changed" from "the scrape stopped running". Only
+      # a run whose scrape was complete reports: after a partial one the data
+      # is known not to match. A document failure does not hold it back; the
+      # document shows as extraction "failed", and one PDF that stays broken
+      # upstream would otherwise mark every bill stale for as long as it did.
+      - name: Report the upstream check to the MCP server
+        if: steps.scrape.outputs.exit_code == '0'
+        env:
+          URL: ${{ secrets.MCP_REFRESH_URL }}
+          TOKEN: ${{ secrets.MCP_REFRESH_TOKEN }}
+        run: |
+          case "$URL" in
+            */refresh) ;;
+            "") echo "MCP_REFRESH_URL secret not set; skipping."; exit 0 ;;
+            *) echo "::warning::MCP_REFRESH_URL does not end in /refresh; cannot derive /checked"; exit 0 ;;
+          esac
+          TREE=$(git rev-parse HEAD:data)
+          curl -fsS -X POST --max-time 30 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"data_tree\": \"$TREE\", \"checked_at\": \"$SCRAPE_STARTED_AT\"}" \
+            "${URL%/refresh}/checked" \
+            || echo "::warning::upstream-check report failed; _meta.upstream_checked_at will lag"
+
+      # The MCP server is NOT pinged to refresh from here. When this workflow completes,
+      # build-db.yml builds the DB for the new commit, publishes it, and pings
+      # the server only once the artifact is there to download (issue #4).
+
+      - name: Fail the run if the README table could not be refreshed
+        if: steps.readme.outputs.exit_code != '0'
+        run: |
+          echo "::error::The README coverage table was not refreshed (see that step). Data was committed as usual. Restore the coverage-table markers in README.md, then run: uv run python -m pipeline.monitor.coverage_table --write-readme"
+          exit 1
+
+      # Last on purpose: everything that succeeded is already on main.
+      # build-db.yml runs on completion whatever the conclusion.
+      - name: Fail the run if anything was left out
+        if: always() && (steps.scrape.outputs.exit_code == '40' || steps.documents.outputs.exit_code == '40')
+        run: |
+          echo "::error::Partial scrape: what succeeded was committed; see the scrape and document steps for what failed. The next run retries it."
+          exit 1

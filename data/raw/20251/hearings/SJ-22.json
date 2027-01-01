@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SJ 22",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-04-03T12:00:00",
+    "id": 3123,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SJ 22",
+    "committee_id": 7,
+    "committee_name": "(H) Energy, Technology and Federal Relations",
+    "date": "2025-04-14T15:00:00",
+    "id": 3556,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

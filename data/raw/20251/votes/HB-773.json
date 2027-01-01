@@ -1,0 +1,71 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 82,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 38,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 4,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 183,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 53,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 86,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 773",
+    "bill_status_id": 49092,
+    "chamber": "HOUSE",
+    "date": "2025-02-28T18:20:56",
+    "id": 2593,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

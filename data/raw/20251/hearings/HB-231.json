@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 231",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-01-22T09:00:00",
+    "id": 430,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 231",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-10T14:00:00",
+    "id": 938,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 231",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-03-18T10:00:00",
+    "id": 2327,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 231",
+    "committee_id": 71,
+    "committee_name": "Conference Committee on HB 231",
+    "date": "2025-04-29T09:00:00",
+    "id": 3813,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

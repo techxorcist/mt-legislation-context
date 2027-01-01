@@ -1,0 +1,70 @@
+name: Backfill archive session
+
+on:
+  workflow_dispatch:
+    inputs:
+      session_ordinal:
+        description: "Archive session ordinal to backfill (e.g. 20231)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Backfill archive session
+        env:
+          SESSION_ORDINAL: ${{ github.event.inputs.session_ordinal }}
+        run: uv run python -m pipeline.jobs.backfill_archive --session "$SESSION_ORDINAL"
+
+      # Same as scrape.yml: a backfill is what gives an archive session its
+      # coverage, so the README table is rewritten in the same commit. A
+      # failure must not throw away hours of backfill, so it fails the run
+      # only after the data is pushed.
+      - name: Refresh the README coverage table
+        id: readme
+        run: |
+          rc=0
+          uv run python -m pipeline.monitor.coverage_table --write-readme || rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push data changes
+        env:
+          SESSION_ORDINAL: ${{ github.event.inputs.session_ordinal }}
+        run: |
+          git config user.name "mt-leg-bot"
+          git config user.email "actions@github.com"
+          git add data/ README.md
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          # Commit BEFORE rebasing so the working tree is clean for the pull
+          # (rebase refuses to run with unstaged changes).
+          git commit -m "Data: backfill ${SESSION_ORDINAL} $(date -u +%FT%TZ)"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Fail the run if the README table could not be refreshed
+        if: steps.readme.outputs.exit_code != '0'
+        run: |
+          echo "::error::The README coverage table was not refreshed (see that step). Data was committed as usual. Restore the coverage-table markers in README.md, then run: uv run python -m pipeline.monitor.coverage_table --write-readme"
+          exit 1

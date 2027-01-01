@@ -1,0 +1,188 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 134",
+    "bill_status_id": 29661,
+    "chamber": "HOUSE",
+    "date": "2025-01-30T17:19:05",
+    "id": 586,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 67,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 134",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-01-30T17:14:44",
+    "id": 3465,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

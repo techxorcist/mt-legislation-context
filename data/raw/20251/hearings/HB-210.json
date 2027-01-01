@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 210",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-01-22T08:00:00",
+    "id": 366,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 210",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-01-30T14:00:00",
+    "id": 730,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 210",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-03-05T08:00:00",
+    "id": 2021,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 210",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-03-17T08:00:00",
+    "id": 2173,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 210",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-25T09:00:00",
+    "id": 2785,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

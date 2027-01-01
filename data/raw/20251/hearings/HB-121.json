@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 121",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-01-10T08:00:00",
+    "id": 154,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 121",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-01-30T08:00:00",
+    "id": 556,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

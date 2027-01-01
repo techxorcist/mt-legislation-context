@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 194",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-01-23T08:30:00",
+    "id": 358,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 194",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-02-19T09:00:00",
+    "id": 1173,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 194",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-08T08:00:00",
+    "id": 3286,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

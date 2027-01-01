@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 310",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-01-31T08:00:00",
+    "id": 687,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 310",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-24T14:00:00",
+    "id": 1562,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

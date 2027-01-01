@@ -1,0 +1,112 @@
+name: Dispatcher heartbeat
+
+# The one workflow that runs on GitHub's own clock, on purpose.
+#
+# Every other cadence in this repository is fired by the Fly dispatcher
+# (RUNBOOK-2027 section 12). That makes a dead dispatcher silent: nothing in
+# the table runs until the Machine is back. GitHub's schedule:
+# trigger fires five to nine hours late here, which is useless for a
+# 30-minute cadence and perfectly adequate for a once-a-day question:
+#
+#   "Has the dispatcher fired anything recently?"
+#
+# Answered from the Actions API, not from Fly: uptime.yml is dispatched every
+# 30 minutes, so a workflow_dispatch run of it created within the last
+# LOOKBACK_HOURS proves the dispatcher is alive. None means it is not (or its
+# token is not), and the job opens or appends to one issue and goes red. On
+# recovery it comments once and closes the issue, the same shape uptime.yml
+# uses for the server.
+#
+# This workflow must never appear in pipeline/config/dispatch_schedule.json:
+# a heartbeat the dispatcher fires cannot notice the dispatcher stopping.
+# tests/test_dispatch_workflows.py enforces that, and names this file as the
+# one allowed to carry a schedule: block.
+
+on:
+  schedule:
+    # Daily. The nominal time is irrelevant: GitHub will run it hours late,
+    # and any time of day answers the question.
+    - cron: "11 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+env:
+  WITNESS_WORKFLOW: uptime.yml
+  LOOKBACK_HOURS: "6" # twelve expected dispatches; one is enough
+  ISSUE_TITLE: "Fly dispatcher is not firing workflows"
+  # No checkout here: `gh issue ...` infers its target from a local clone and
+  # fails with "not a git repository" unless GH_REPO names it (see uptime.yml).
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look for a recent dispatched run of the witness workflow
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d "-${LOOKBACK_HOURS} hours" +%FT%TZ)
+          runs="repos/${{ github.repository }}/actions/workflows/${WITNESS_WORKFLOW}/runs"
+          # Only runs the dispatcher started count: a manual or scheduled run
+          # of the witness would otherwise vouch for a dispatcher that is down.
+          count=$(gh api -X GET "$runs" -f event=workflow_dispatch -f created=">=${since}" -F per_page=1 --jq '.total_count')
+          latest=$(gh api -X GET "$runs" -f event=workflow_dispatch -F per_page=1 --jq '.workflow_runs[0].created_at // "never"')
+          echo "since=$since dispatched_runs=$count latest_dispatched=$latest"
+          echo "since=$since" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [ "${count:-0}" -gt 0 ]; then
+            echo "alive=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "alive=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or append the alert issue
+        if: steps.look.outputs.alive == 'false'
+        env:
+          LOOK_LATEST: ${{ steps.look.outputs.latest }}
+          LOOK_SINCE: ${{ steps.look.outputs.since }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "No \`workflow_dispatch\` run of \`$WITNESS_WORKFLOW\` has been created since ${LOOK_SINCE} (it is due every 30 minutes). The last one the dispatcher started was at \`${LOOK_LATEST}\`."
+            echo ""
+            echo "The Fly dispatcher (\`mt-legislation-dispatch\`) is the clock for every scheduled workflow in this repository, so while it is down nothing in \`pipeline/config/dispatch_schedule.json\` runs: no scrape, no uptime probe."
+            echo ""
+            echo "Playbook: RUNBOOK-2027.md section 12.4. Start with \`fly status -a mt-legislation-dispatch\` and \`fly logs -a mt-legislation-dispatch\`; a \`configuration error, exiting\` line means the \`GH_DISPATCH_TOKEN\` secret is expired, revoked or mis-scoped (section 12.1)."
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > issue-body.md
+          existing=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file issue-body.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file issue-body.md
+          fi
+
+      - name: Close the alert issue on recovery
+        if: steps.look.outputs.alive == 'true'
+        env:
+          LOOK_LATEST: ${{ steps.look.outputs.latest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "The dispatcher is firing again: a \`workflow_dispatch\` run of \`$WITNESS_WORKFLOW\` was created at ${LOOK_LATEST}. Closing. _Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+            gh issue close "$existing"
+          fi
+
+      - name: Fail the run while the dispatcher is silent
+        if: steps.look.outputs.alive == 'false'
+        env:
+          LOOK_SINCE: ${{ steps.look.outputs.since }}
+        run: |
+          echo "::error::no dispatched run of $WITNESS_WORKFLOW since ${LOOK_SINCE}; see the issue '$ISSUE_TITLE'"
+          exit 1

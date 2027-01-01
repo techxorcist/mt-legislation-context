@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "SB 491",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-04T07:00:00",
+    "id": 1993,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 491",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-18T10:00:00",
+    "id": 2295,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 491",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-14T09:00:00",
+    "id": 3403,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 491",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-17T14:00:00",
+    "id": 3699,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

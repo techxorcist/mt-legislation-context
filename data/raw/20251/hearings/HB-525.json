@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 525",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-25T09:00:00",
+    "id": 1380,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 525",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-24T14:00:00",
+    "id": 2661,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 525",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-25T14:00:00",
+    "id": 2821,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

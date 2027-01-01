@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 454",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-02-26T15:00:00",
+    "id": 1833,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 454",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-02-28T15:00:00",
+    "id": 1842,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

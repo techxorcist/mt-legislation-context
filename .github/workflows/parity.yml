@@ -1,0 +1,132 @@
+name: MCP parity
+
+# Proves the deployed MCP server answers what the Legislature's API says:
+# every LC draft of the active session compared field by field (title,
+# status and its time, drafter, requester, subjects), the draft count, the
+# whats_new feed reaching every recent status, and how long ago the server
+# last confirmed upstream. tests/parity/test_mcp_parity.py says what fails
+# and what is excused as scrape lag.
+#
+# Fired daily at 13:05 UTC by the Fly dispatcher
+# (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12): after the
+# 12:17 scrape has committed, build-db has published, and the server has
+# installed the new DB. Also run it by hand after every `fly deploy`
+# (`gh workflow run parity.yml`, RUNBOOK section 9). There is no GitHub
+# `schedule:` block on purpose: it fires five to nine hours late here.
+#
+# Divergence opens (or comments on) one "MCP parity divergence" issue; a
+# green run closes it. A difference in a field upstream does not timestamp
+# (title, subjects, drafter, requester) is a warning on the run until the
+# server has scraped upstream again and still disagrees; more than five at
+# once fail immediately.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: parity
+  cancel-in-progress: false
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # The previous run's divergence report. It carries the time each
+      # undated difference (a retitle, say) was first seen, which is what
+      # lets the check tell a fresh upstream edit from a real divergence
+      # (tests/parity/confirm.py). A miss is safe: everything counts as
+      # first seen now. The key is unique per run, so the prefix match
+      # restores the newest report.
+      - name: Restore the previous run's divergence report
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: parity-state
+          key: parity-report-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: parity-report-
+
+      - name: Compare upstream with the MCP server
+        id: parity
+        env:
+          URL: ${{ secrets.MCP_REFRESH_URL }}
+          MT_LEG_MCP_TOKEN: ${{ secrets.MCP_REFRESH_TOKEN }}
+          MT_LEG_PARITY: "1"
+          # Read, then rewritten in place: the same file is the previous
+          # report on the way in and this run's report on the way out.
+          MT_LEG_PARITY_PREVIOUS: parity-state/report.json
+          MT_LEG_PARITY_REPORT: parity-state/report.json
+        run: |
+          case "$URL" in
+            */refresh) ;;
+            *) echo "::error::MCP_REFRESH_URL must be set and end in /refresh"; exit 1 ;;
+          esac
+          export MT_LEG_MCP_URL="${URL%/refresh}/mcp"
+          set +e
+          uv run pytest tests/parity -q -rA > parity.txt 2>&1
+          rc=$?
+          cat parity.txt
+          # Differences waiting on the next scrape: visible on the run, not failing it.
+          grep -E "^UNCONFIRMED " parity.txt | sed 's/^/::warning::/' || true
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: Print every divergence
+        if: always()
+        run: cat parity-state/report.json 2>/dev/null || echo "no divergence report written"
+
+      - name: Keep this run's divergence report for the next run
+        if: always() && hashFiles('parity-state/report.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: parity-state
+          key: parity-report-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Open or update the parity issue
+        if: failure() && steps.parity.outputs.rc != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="MCP parity divergence"
+          {
+            echo "The MCP server disagrees with the Legislature's API."
+            echo ""
+            echo '```'
+            grep -E "^(FAILED|E  )" parity.txt | head -n 60
+            echo '```'
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_ (every divergence is printed in the run log)"
+          } > body.md
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
+
+      - name: Close the parity issue when back in agreement
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="MCP parity divergence"
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "Parity restored: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi

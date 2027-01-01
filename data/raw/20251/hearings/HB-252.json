@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 252",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-01-29T15:00:00",
+    "id": 544,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 252",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-11T14:00:00",
+    "id": 1039,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 252",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-03-18T15:00:00",
+    "id": 2253,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 252",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-18T08:00:00",
+    "id": 3690,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,36 @@
+[project]
+name = "montana-legislation"
+version = "0.1.0"
+description = "Agent-facing Montana legislation context: historical catalog, session tracking, and MCP server"
+requires-python = ">=3.12"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "LICENSE-DATA.md", "NOTICE"]
+dependencies = [
+    "anyio",
+    "httpx",
+    "tenacity",
+    "pydantic>=2",
+    "mcp",
+    "pymupdf4llm",
+    "pyyaml",
+    "uvicorn",
+    "zstandard>=0.25.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "pytest",
+    "pytest-asyncio",
+    "respx",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pipeline", "mcp_server"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

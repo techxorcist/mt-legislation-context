@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 115",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-01-13T09:30:00",
+    "id": 105,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 115",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-02-25T12:00:00",
+    "id": 1416,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

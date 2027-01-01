@@ -1,0 +1,221 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 144,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 272,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 265",
+    "bill_status_id": 33668,
+    "chamber": "HOUSE",
+    "date": "2025-02-07T15:32:15",
+    "id": 917,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 144,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 272,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 265",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-02-07T15:19:00",
+    "id": 3322,
+    "motion": "be_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 144,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 272,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 265",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-02-07T15:22:43",
+    "id": 3323,
+    "motion": "do_pass_as_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

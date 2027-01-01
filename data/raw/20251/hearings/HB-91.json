@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 91",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-01-10T08:00:00",
+    "id": 51,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 91",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-02-25T09:00:00",
+    "id": 1504,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 693",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-28T07:00:00",
+    "id": 1630,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 693",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-28T07:00:00",
+    "id": 2535,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

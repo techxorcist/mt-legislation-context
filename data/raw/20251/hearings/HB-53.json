@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 53",
+    "committee_id": 7,
+    "committee_name": "(H) Energy, Technology and Federal Relations",
+    "date": "2025-01-13T15:00:00",
+    "id": 59,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 53",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-02-26T15:00:00",
+    "id": 1546,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

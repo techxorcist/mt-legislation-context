@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 308",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-02-20T08:30:00",
+    "id": 1159,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 308",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-19T10:00:00",
+    "id": 2296,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

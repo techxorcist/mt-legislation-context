@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 275",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-02-13T08:00:00",
+    "id": 1007,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 275",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-03-18T08:00:00",
+    "id": 2240,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

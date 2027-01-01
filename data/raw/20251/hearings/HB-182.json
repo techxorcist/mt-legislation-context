@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 182",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-01-27T09:00:00",
+    "id": 449,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 182",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-05T14:00:00",
+    "id": 845,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 182",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-03-04T08:00:00",
+    "id": 1966,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 182",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-28T08:00:00",
+    "id": 2827,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

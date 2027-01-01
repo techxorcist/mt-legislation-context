@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 17",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-01-07T09:00:00",
+    "id": 62,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 17",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-01-23T09:00:00",
+    "id": 383,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

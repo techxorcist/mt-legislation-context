@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 954",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-18T11:30:00",
+    "id": 3713,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 954",
+    "committee_id": 25,
+    "committee_name": "(S) Energy, Technology & Federal Relations",
+    "date": "2025-04-24T15:00:00",
+    "id": 3764,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 954",
+    "committee_id": 25,
+    "committee_name": "(S) Energy, Technology & Federal Relations",
+    "date": "2025-04-24T15:00:00",
+    "id": 3765,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 79,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 146,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 234,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 49,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 811",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-03-04T09:04:06",
+    "id": 3105,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 79,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 146,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 234,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 49,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 811",
+    "bill_status_id": 50964,
+    "chamber": "HOUSE",
+    "date": "2025-03-04T09:06:34",
+    "id": 3106,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "SB 413",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-02-27T07:00:00",
+    "id": 1637,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 413",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-18T10:00:00",
+    "id": 2293,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 413",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-27T08:00:00",
+    "id": 2830,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 413",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-14T09:00:00",
+    "id": 3402,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

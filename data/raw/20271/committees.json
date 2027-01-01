@@ -1,0 +1,3154 @@
+[
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 77,
+    "members": [
+      {
+        "legislator_id": 9,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 135,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 160,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 90,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Committee on Committees"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 78,
+    "members": [
+      {
+        "legislator_id": 111,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 227,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1846,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 82,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1876,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1852,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 146,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 97,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1867,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 183,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1873,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 102,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1861,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 144,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1829,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1844,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 233,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 157,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 272,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1843,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Agriculture"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 79,
+    "members": [
+      {
+        "legislator_id": 63,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 105,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 75,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 115,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 83,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 226,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1869,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 185,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 163,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 24,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1841,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1866,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 106,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 84,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1863,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 73,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 176,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 47,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 236,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1855,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1845,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 181,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1847,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Appropriations"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 80,
+    "members": [
+      {
+        "legislator_id": 103,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 142,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 144,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1859,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1842,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 237,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 16,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 228,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 97,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 178,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 117,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1873,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1854,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1861,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 156,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 307,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 69,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 232,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 197,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 157,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1843,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 146,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Business and Labor"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 81,
+    "members": [
+      {
+        "legislator_id": 71,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1870,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 184,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1856,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1851,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 223,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 178,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1873,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 102,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 144,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 241,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 49,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1874,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1844,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 103,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 72,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 272,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Education"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 82,
+    "members": [
+      {
+        "legislator_id": 181,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 241,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 231,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 176,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Ethics"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 83,
+    "members": [
+      {
+        "legislator_id": 66,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 225,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 146,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 43,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1852,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1842,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 61,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 234,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 304,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1867,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 179,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 202,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1858,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 174,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1846,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 147,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 57,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Energy, Technology and Federal Relations"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 84,
+    "members": [
+      {
+        "legislator_id": 27,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 158,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 178,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1856,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1842,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1853,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1851,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 71,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 177,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 61,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 237,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 136,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 140,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 228,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1854,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 49,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 66,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1874,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1858,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 197,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 225,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Fish, Wildlife and Parks"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 85,
+    "members": [
+      {
+        "legislator_id": 143,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 69,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 231,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1859,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 201,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 240,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1860,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 117,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 182,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1848,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1865,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 156,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 175,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1850,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 232,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1843,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 147,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Human Services"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 86,
+    "members": [
+      {
+        "legislator_id": 49,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 182,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 234,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 82,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1857,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 240,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1849,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 71,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 143,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 140,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 27,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 117,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1848,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 183,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 158,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 202,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1829,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 225,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 147,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1840,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Judiciary"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 87,
+    "members": [
+      {
+        "legislator_id": 174,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 71,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 228,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1869,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 163,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 177,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 24,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 75,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1848,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1863,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 66,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1874,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 115,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Legislative Administration"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 88,
+    "members": [
+      {
+        "legislator_id": 43,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 202,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 223,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1857,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1849,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 16,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 56,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 234,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 304,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 179,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 241,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 307,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 174,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 197,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 103,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 142,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 184,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 72,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1870,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1840,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 57,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Local Government"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 89,
+    "members": [
+      {
+        "legislator_id": 56,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 157,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 177,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1876,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1853,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 140,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 228,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 227,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 27,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1854,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1861,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 158,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 111,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 197,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 233,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Natural Resources"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 90,
+    "members": [
+      {
+        "legislator_id": 241,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 69,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 73,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 43,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 71,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 61,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 140,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1866,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 234,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 27,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 117,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 84,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 182,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 49,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 175,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 63,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1855,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 197,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 72,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 181,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1843,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 147,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 202,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Rules"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 91,
+    "members": [
+      {
+        "legislator_id": 102,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 272,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 179,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1852,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1851,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 177,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 136,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 304,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1867,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1865,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 66,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1844,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1850,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 174,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 233,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 184,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1870,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) State Administration"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 92,
+    "members": [
+      {
+        "legislator_id": 61,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1860,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 72,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1876,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 43,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1856,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 201,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1853,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 223,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 56,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 227,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 241,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 111,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 175,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1874,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1858,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1846,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 231,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 57,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Taxation"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 93,
+    "members": [
+      {
+        "legislator_id": 183,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 307,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 82,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1857,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1849,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 237,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 136,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 97,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1829,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 142,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1840,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 16,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Transportation"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 94,
+    "members": [
+      {
+        "legislator_id": 135,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1868,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 186,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 94,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 91,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 9,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 90,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 229,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 15,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 155,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 293,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 110,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Agriculture, Livestock and Irrigation"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 95,
+    "members": [
+      {
+        "legislator_id": 17,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 154,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 39,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 186,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 91,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 152,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 23,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 239,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 293,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 110,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Business, Labor and Economic Affairs"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 96,
+    "members": [
+      {
+        "legislator_id": 94,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 239,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 126,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 9,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 119,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 79,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 162,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 37,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Education and Cultural Resources"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 97,
+    "members": [
+      {
+        "legislator_id": 89,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 152,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 31,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1871,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 161,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 39,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 34,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 79,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 60,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 33,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1864,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Energy, Technology and Federal Relations"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 98,
+    "members": [
+      {
+        "legislator_id": 29,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 59,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 31,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Ethics"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 99,
+    "members": [
+      {
+        "legislator_id": 9,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 119,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 150,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1871,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1875,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 34,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 79,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 90,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 29,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 162,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 31,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 33,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 134,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 155,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1864,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 89,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Finance and Claims"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 100,
+    "members": [
+      {
+        "legislator_id": 23,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1875,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 67,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1872,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 150,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 17,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 45,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 160,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 134,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 37,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Fish and Game"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 101,
+    "members": [
+      {
+        "legislator_id": 154,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 59,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 126,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 22,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 18,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 119,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 29,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 124,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 239,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 77,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 162,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Highways and Transportation"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 102,
+    "members": [
+      {
+        "legislator_id": 160,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 59,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 15,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 67,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 60,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 124,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 229,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 45,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 37,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Judiciary"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 103,
+    "members": [
+      {
+        "legislator_id": 155,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 77,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 39,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 67,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 79,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 239,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 110,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Legislative Administration"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 104,
+    "members": [
+      {
+        "legislator_id": 29,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1871,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 34,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 18,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 67,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 60,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 152,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1868,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 293,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Local Government"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 105,
+    "members": [
+      {
+        "legislator_id": 161,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 186,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 91,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1875,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 39,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 23,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 17,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 15,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1864,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 89,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Natural Resources"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 106,
+    "members": [
+      {
+        "legislator_id": 90,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 110,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 229,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 22,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 154,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 59,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 160,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Public Health, Welfare and Safety"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 107,
+    "members": [
+      {
+        "legislator_id": 37,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 29,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 9,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 39,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 18,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 119,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 135,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 152,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 90,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 150,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 229,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 17,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 33,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 134,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1864,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Rules"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 108,
+    "members": [
+      {
+        "legislator_id": 124,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 155,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 134,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 135,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1872,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 77,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 150,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 45,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 31,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 33,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) State Administration"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 109,
+    "members": [
+      {
+        "legislator_id": 18,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 94,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 22,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 126,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 161,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 135,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1872,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 77,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1868,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Taxation"
+  },
+  {
+    "chamber": "JOINT",
+    "committee_type": "standing",
+    "id": 110,
+    "members": [
+      {
+        "legislator_id": 75,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1847,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 24,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 163,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 29,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 155,
+        "role": "Member"
+      }
+    ],
+    "name": "Joint Appropriations Subcommittee on General Government (A)"
+  },
+  {
+    "chamber": "JOINT",
+    "committee_type": "standing",
+    "id": 111,
+    "members": [
+      {
+        "legislator_id": 105,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1845,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 84,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 185,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 9,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 34,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 90,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 31,
+        "role": "Member"
+      }
+    ],
+    "name": "Joint Appropriations Subcommittee on Health and Human Services (B)"
+  },
+  {
+    "chamber": "JOINT",
+    "committee_type": "standing",
+    "id": 112,
+    "members": [
+      {
+        "legislator_id": 63,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1863,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1869,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 236,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1875,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1864,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 89,
+        "role": "Member"
+      }
+    ],
+    "name": "Joint Appropriations Subcommittee on Natural Resources and Transportation (C)"
+  },
+  {
+    "chamber": "JOINT",
+    "committee_type": "standing",
+    "id": 123,
+    "members": [
+      {
+        "legislator_id": 83,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 1855,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 176,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 73,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 119,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 162,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 134,
+        "role": "Member"
+      }
+    ],
+    "name": "Joint Appropriations Subcommittee on Education (E)"
+  },
+  {
+    "chamber": "JOINT",
+    "committee_type": "standing",
+    "id": 124,
+    "members": [
+      {
+        "legislator_id": 181,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 115,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 33,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1871,
+        "role": "Member"
+      }
+    ],
+    "name": "Joint Appropriations Subcommittee on Long Range Planning (F)"
+  },
+  {
+    "chamber": "JOINT",
+    "committee_type": "standing",
+    "id": 125,
+    "members": [
+      {
+        "legislator_id": 37,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 241,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 73,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 69,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 43,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 71,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 61,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 140,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1866,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 234,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 27,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 117,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 84,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 90,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 182,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 152,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 135,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 202,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 175,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 63,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1855,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 197,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 72,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 181,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1843,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 147,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 150,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 17,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 229,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 29,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 49,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 9,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 39,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 18,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 119,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 33,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 134,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1864,
+        "role": "Member"
+      }
+    ],
+    "name": "Joint Rules Committee"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 156,
+    "members": [
+      {
+        "legislator_id": 47,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Vice Chair"
+      },
+      {
+        "legislator_id": 1841,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1866,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 106,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 79,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 150,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Joint Appropriations Subcommittee on Judicial Branch, Law Enforcement, and Justice (D)"
+  },
+  {
+    "chamber": "HOUSE",
+    "committee_type": "standing",
+    "id": 157,
+    "members": [
+      {
+        "legislator_id": 57,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 83,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 82,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1876,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1857,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 43,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 226,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1852,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 146,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1856,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1859,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1842,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1869,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 201,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1853,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 185,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 240,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1851,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1849,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 163,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 71,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 177,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 24,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 223,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 143,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 75,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 61,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1841,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 237,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 16,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 136,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 140,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1866,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 228,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 97,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 105,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 56,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 227,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 234,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1860,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 106,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 27,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 117,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 178,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 304,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 84,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1867,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 182,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1848,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 183,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1873,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1854,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 179,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 102,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1863,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1865,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1861,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 144,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 158,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 73,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 241,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 111,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 49,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 156,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 176,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 47,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 307,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1843,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 69,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 202,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 66,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 236,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 175,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1829,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1874,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1858,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1844,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1850,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 63,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 232,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1855,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 174,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 197,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 103,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 225,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 233,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 142,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1845,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 184,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 72,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 157,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 272,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1846,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 115,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 181,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1847,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1870,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 231,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 147,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1840,
+        "role": "Member"
+      }
+    ],
+    "name": "(H) Committee of the Whole"
+  },
+  {
+    "chamber": "SENATE",
+    "committee_type": "standing",
+    "id": 158,
+    "members": [
+      {
+        "legislator_id": 33,
+        "role": "Chair"
+      },
+      {
+        "legislator_id": 186,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 94,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 99,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 122,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 34,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 91,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 22,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 126,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1871,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 161,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 9,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1875,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 39,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 18,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 67,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 154,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 119,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 135,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 79,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 60,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 152,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 90,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 23,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 29,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 124,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 8,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1872,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 239,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 150,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 229,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 77,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 17,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 162,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 15,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1862,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 45,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 31,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 59,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 160,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1868,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 293,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 134,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 145,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 155,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 37,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 1864,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 118,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 110,
+        "role": "Member"
+      },
+      {
+        "legislator_id": 89,
+        "role": "Member"
+      }
+    ],
+    "name": "(S) Committee of the Whole"
+  }
+]

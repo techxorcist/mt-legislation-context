@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 366",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-10T08:00:00",
+    "id": 869,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 366",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-01T14:00:00",
+    "id": 3222,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

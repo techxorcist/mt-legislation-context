@@ -1,0 +1,162 @@
+name: Build DB artifact
+
+# Builds the derived SQLite DB once, here, after every change to main, and
+# publishes it as a release asset so the MCP server downloads it instead of
+# rebuilding on its own throttled vCPU (issue #4; pipeline/jobs/db_artifact.py
+# has the contract). One build per commit, immutable once published.
+#
+# Triggers. `push` covers merges. It does NOT cover the data commits the
+# scrape and backfill workflows push, because those push with the workflow
+# token and such pushes start no workflows (the same reason the junction tags
+# fire from a step inside scrape.yml). `workflow_run` on those two workflows
+# covers them. Both can fire for the same commit, and a scrape that committed
+# nothing fires too, so the first step checks whether this commit's
+# descriptor is already published and the rest is skipped if so.
+#
+# Ordering. The server is pinged to refresh only AFTER the artifact is up,
+# from this workflow, so it is never told to look for an artifact that is not
+# there yet. Within the publish step the DB asset goes up before its
+# descriptor, so a descriptor's presence means the DB asset is complete; that
+# is what makes cancel-in-progress safe (an interrupted upload leaves an
+# orphan .db.zst with no descriptor, which the prune step removes).
+#
+# Not in pipeline/config/dispatch_schedule.json on purpose: this is
+# event-driven, not scheduled.
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Scrape live session", "Backfill archive session"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-db
+  cancel-in-progress: true
+
+env:
+  RELEASE_TAG: db
+  KEEP: "3"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A workflow_run event's own sha is the run that completed, not
+          # necessarily the commit it pushed; main's tip is what we build.
+          ref: main
+          fetch-depth: 1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Resolve artifact names
+        id: names
+        run: |
+          sha=$(git rev-parse HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          uv run python -m pipeline.jobs.db_artifact names --commit "$sha" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      - name: Skip if this commit is already published
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' 2>/dev/null \
+               | grep -qx "${{ steps.names.outputs.descriptor }}"; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "${{ steps.names.outputs.descriptor }} is already on release $RELEASE_TAG; nothing to do"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The artifact must be the FULL corpus. The server fetches these packs
+      # too, but a DB built without them would index the historical sessions
+      # without their text and be installed as fresh -- so unlike the deploy
+      # entrypoint, a failed fetch fails this job.
+      - name: Fetch text packs
+        if: steps.check.outputs.published != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run python -m pipeline.jobs.fetch_text_packs
+
+      - name: Build DB
+        if: steps.check.outputs.published != 'true'
+        run: uv run python -m pipeline.db.build
+
+      - name: Pack
+        if: steps.check.outputs.published != 'true'
+        run: |
+          uv run python -m pipeline.jobs.db_artifact pack \
+            --db-path data/db/mt_legislation.db --out-dir dist/db \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          ls -la dist/db
+
+      - name: Ensure the release exists
+        if: steps.check.outputs.published != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 \
+            || gh release create "$RELEASE_TAG" --prerelease \
+                 --title "Derived DB artifacts (rolling)" \
+                 --notes "One prebuilt DB per commit of main, installed by the MCP server. See pipeline/jobs/db_artifact.py. Assets are pruned; do not link to them."
+
+      - name: Publish the artifact
+        if: steps.check.outputs.published != 'true'
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # DB first, descriptor second: a descriptor means a complete DB asset.
+          gh release upload "$RELEASE_TAG" "dist/db/${{ steps.names.outputs.asset }}" --clobber
+          gh release upload "$RELEASE_TAG" "dist/db/${{ steps.names.outputs.descriptor }}" --clobber
+          gh release upload "$RELEASE_TAG" dist/db/latest.json --clobber
+
+      - name: Prune old artifacts
+        if: steps.check.outputs.published != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(gh api "repos/${{ github.repository }}/releases/tags/$RELEASE_TAG")
+          # The newest KEEP descriptors decide which commits stay; every other
+          # asset but latest.json goes, including orphan DBs with no descriptor.
+          keep=$(printf '%s' "$release" | jq -r --argjson n "$KEEP" \
+            '[.assets[] | select(.name | test("^mt_legislation-[0-9a-f]{12}\\.json$"))]
+             | sort_by(.created_at) | reverse | .[:$n] | .[].name | sub("\\.json$"; "")')
+          printf '%s' "$release" | jq -r '.assets[] | select(.name != "latest.json") | [.id, .name] | @tsv' \
+          | while IFS=$'\t' read -r id name; do
+              stem="${name%.db.zst}"; stem="${stem%.json}"
+              if ! printf '%s\n' "$keep" | grep -qx "$stem"; then
+                echo "deleting $name"
+                gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$id"
+              fi
+            done
+
+      - name: Ping MCP server to refresh
+        if: steps.publish.outcome == 'success'
+        env:
+          URL: ${{ secrets.MCP_REFRESH_URL }}
+          TOKEN: ${{ secrets.MCP_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$URL" ]; then
+            echo "MCP_REFRESH_URL secret not set; skipping refresh ping."
+            exit 0
+          fi
+          curl -fsS -X POST --max-time 30 \
+            -H "Authorization: Bearer $TOKEN" \
+            "$URL" \
+            || echo "::warning::MCP refresh ping failed; server will catch up on hourly poll"

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 546",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-02-24T12:00:00",
+    "id": 1406,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 546",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-03-20T12:00:00",
+    "id": 2409,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

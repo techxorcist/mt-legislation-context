@@ -1,0 +1,349 @@
+name: Uptime check
+
+# External health probe for the remote MCP server (issue #27).
+#
+# Fly's own health check restarts a failing machine silently; nothing tells an
+# operator it happened. This job runs off-Fly, so a machine that is down cannot
+# also be the thing that fails to report it. These conditions are checked:
+#
+#   1. Reachability: GET /healthz answers 200 with status "ok" or "building".
+#      ("building" is the honest first-ever-build state from RUNBOOK §9, not an
+#      outage.)
+#   2. Freshness: the commit the server reports in `git_commit` is the tip of
+#      `main`, OR `main` moved less than FRESHNESS_GRACE ago. build-db.yml
+#      pings /refresh once each commit's artifact is published and the server
+#      polls every 15 minutes, so a server more than a few hours behind main
+#      is stuck, even if it is answering.
+#   3. The artifact path (issue #4): the server should install the prebuilt
+#      DB, never build one itself. A second issue is raised when /healthz
+#      shows a fallback build in the last FALLBACK_WINDOW, a server stuck
+#      waiting for an artifact past the grace the server itself uses, or an
+#      artifact built for another schema (a merged schema bump that has not
+#      been deployed). This is how an operator learns the build workflow is
+#      broken: its own failed runs are triggered by the bot's pushes, and
+#      GitHub does not notify anyone about those.
+#   4. Stuck clients: GET /auth-stats shows a client throttled for rejected
+#      requests longer than THROTTLE_ALERT_SECONDS, usually a connector still
+#      holding a retired token. A third issue is opened once (no comment per
+#      probe) and closed when it stops. It does not turn the run red: the
+#      server is fine, and a stranger must not be able to fail this job. The
+#      issue and the log carry counts only, never client addresses, because
+#      both are public once the repository is.
+#
+# On failure the job opens (or appends to) one pinned-style issue per
+# condition, the same pattern scrape.yml uses for the unmatched-action
+# monitor, and exits nonzero so the run itself is red. On recovery it
+# comments once and closes the issue.
+
+on:
+  # Fired every 30 minutes (one HTTP request and a git ls-remote) by the Fly dispatcher
+  # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
+  # only clock for this repository since 2026-10-17. There is no GitHub
+  # `schedule:` block on purpose: it fires five to nine hours late here.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  HEALTHZ_URL: https://mt-legislation-mcp.fly.dev/healthz
+  FRESHNESS_GRACE_SECONDS: "14400" # 4 h; the refresh ping + hourly poll should land well inside this
+  ISSUE_TITLE: "MCP server health check failing"
+  # Mirrors the server's MT_LEG_ARTIFACT_GRACE default (mcp_server/refresh.py).
+  ARTIFACT_GRACE_SECONDS: "7200"
+  FALLBACK_WINDOW_SECONDS: "21600" # 6 h: long enough to be seen, short enough to self-clear
+  FALLBACK_ISSUE_TITLE: "DB artifact path fell back to a local rebuild"
+  AUTH_STATS_URL: https://mt-legislation-mcp.fly.dev/auth-stats
+  THROTTLE_ALERT_SECONDS: "3600"
+  THROTTLE_ISSUE_TITLE: "A client is stuck sending rejected requests to the MCP server"
+  # This job never checks out the repo, and `gh issue ...` infers its target
+  # from a local clone: without GH_REPO every issue step died with "not a git
+  # repository" and no alert was ever opened (seen 2026-10-23).
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe /healthz
+        id: probe
+        run: |
+          set +e
+          body=$(curl -sS --max-time 20 -w '\n%{http_code}' "$HEALTHZ_URL")
+          rc=$?
+          code=$(printf '%s' "$body" | tail -n1)
+          json=$(printf '%s' "$body" | sed '$d')
+          echo "curl_exit=$rc" >> "$GITHUB_OUTPUT"
+          echo "http_code=$code" >> "$GITHUB_OUTPUT"
+          echo "healthz=$json"
+          status=$(printf '%s' "$json" | jq -r '.status // empty' 2>/dev/null)
+          commit=$(printf '%s' "$json" | jq -r '.git_commit // empty' 2>/dev/null)
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          # Artifact-path provenance (mcp_server/refresh.py); empty on older images.
+          {
+            echo "db_source=$(printf '%s' "$json" | jq -r '.db_source // empty' 2>/dev/null)"
+            echo "last_status=$(printf '%s' "$json" | jq -r '.last_refresh.status // empty' 2>/dev/null)"
+            echo "last_error=$(printf '%s' "$json" | jq -r '.last_refresh.error // empty' 2>/dev/null)"
+            echo "local_build_at=$(printf '%s' "$json" | jq -r '.last_local_build.at // empty' 2>/dev/null)"
+            echo "local_build_commit=$(printf '%s' "$json" | jq -r '.last_local_build.commit // empty' 2>/dev/null)"
+            echo "local_build_reason=$(printf '%s' "$json" | jq -r '.last_local_build.reason // empty' 2>/dev/null)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Compare against main
+        id: fresh
+        env:
+          PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main_sha=$(gh api "repos/${{ github.repository }}/commits/main" --jq '.sha')
+          main_date=$(gh api "repos/${{ github.repository }}/commits/main" --jq '.commit.committer.date')
+          main_age=$(( $(date -u +%s) - $(date -u -d "$main_date" +%s) ))
+          echo "main_sha=$main_sha" >> "$GITHUB_OUTPUT"
+          echo "main_age=$main_age" >> "$GITHUB_OUTPUT"
+          echo "main=$main_sha age=${main_age}s server=${PROBE_COMMIT}"
+
+      - name: Decide
+        id: decide
+        env:
+          FRESH_MAIN_AGE: ${{ steps.fresh.outputs.main_age }}
+          FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
+          PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
+          PROBE_CURL_EXIT: ${{ steps.probe.outputs.curl_exit }}
+          PROBE_HTTP_CODE: ${{ steps.probe.outputs.http_code }}
+          PROBE_STATUS: ${{ steps.probe.outputs.status }}
+        run: |
+          reasons=""
+          if [ "${PROBE_CURL_EXIT}" != "0" ] || [ "${PROBE_HTTP_CODE}" != "200" ]; then
+            reasons="$reasons- /healthz unreachable or non-200 (curl exit ${PROBE_CURL_EXIT}, HTTP ${PROBE_HTTP_CODE})"$'\n'
+          fi
+          case "${PROBE_STATUS}" in
+            ok|building) ;;
+            *) reasons="$reasons- status is '${PROBE_STATUS}', expected ok or building"$'\n' ;;
+          esac
+          if [ -n "${PROBE_COMMIT}" ] \
+             && [ "${PROBE_COMMIT}" != "${FRESH_MAIN_SHA}" ] \
+             && [ "${FRESH_MAIN_AGE}" -gt "$FRESHNESS_GRACE_SECONDS" ]; then
+            reasons="$reasons- server is on ${PROBE_COMMIT} but main has been at ${FRESH_MAIN_SHA} for ${FRESH_MAIN_AGE}s (> ${FRESHNESS_GRACE_SECONDS}s)"$'\n'
+          fi
+          if [ -n "$reasons" ]; then
+            echo "healthy=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "reasons<<EOF"
+              printf '%s' "$reasons"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            printf 'UNHEALTHY\n%s' "$reasons"
+          else
+            echo "healthy=true" >> "$GITHUB_OUTPUT"
+            echo "healthy"
+          fi
+
+      - name: Open or append the alert issue
+        if: steps.decide.outputs.healthy == 'false'
+        env:
+          FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
+          PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
+          PROBE_STATUS: ${{ steps.probe.outputs.status }}
+          GH_TOKEN: ${{ github.token }}
+          REASONS: ${{ steps.decide.outputs.reasons }}
+        run: |
+          {
+            echo "The external uptime probe found the remote MCP server unhealthy at $(date -u +%FT%TZ)."
+            echo ""
+            echo "$REASONS"
+            echo ""
+            echo "Server reported: status=\`${PROBE_STATUS}\` git_commit=\`${PROBE_COMMIT}\`; main is \`${FRESH_MAIN_SHA}\`."
+            echo ""
+            echo "Playbook: RUNBOOK-2027.md §9 (Fly server), §6 (recovery). Check \`fly status\` and \`fly logs\` first."
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > issue-body.md
+          existing=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file issue-body.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file issue-body.md
+          fi
+
+      - name: Close the alert issue on recovery
+        if: steps.decide.outputs.healthy == 'true'
+        env:
+          PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
+          PROBE_STATUS: ${{ steps.probe.outputs.status }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Recovered at $(date -u +%FT%TZ): status=\`${PROBE_STATUS}\` git_commit=\`${PROBE_COMMIT}\`. Closing."
+            gh issue close "$existing"
+          fi
+
+      - name: Decide on the artifact path
+        id: artifact
+        env:
+          FRESH_MAIN_AGE: ${{ steps.fresh.outputs.main_age }}
+          FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
+          PROBE_LAST_ERROR: ${{ steps.probe.outputs.last_error }}
+          PROBE_LAST_STATUS: ${{ steps.probe.outputs.last_status }}
+          PROBE_LOCAL_BUILD_AT: ${{ steps.probe.outputs.local_build_at }}
+          PROBE_LOCAL_BUILD_COMMIT: ${{ steps.probe.outputs.local_build_commit }}
+          PROBE_LOCAL_BUILD_REASON: ${{ steps.probe.outputs.local_build_reason }}
+        run: |
+          reasons=""
+          now=$(date -u +%s)
+          at="${PROBE_LOCAL_BUILD_AT}"
+          if [ -n "$at" ]; then
+            age=$(( now - $(date -u -d "$at" +%s) ))
+            if [ "$age" -lt "$FALLBACK_WINDOW_SECONDS" ]; then
+              reasons="$reasons- the server built the DB locally ${age}s ago for \`${PROBE_LOCAL_BUILD_COMMIT}\` (reason: \`${PROBE_LOCAL_BUILD_REASON}\`); the artifact for that commit was not usable"$'\n'
+            fi
+          fi
+          case "${PROBE_LAST_STATUS}" in
+            artifact_pending|artifact_failed)
+              if [ "${FRESH_MAIN_AGE}" -gt "$ARTIFACT_GRACE_SECONDS" ]; then
+                reasons="$reasons- last refresh is \`${PROBE_LAST_STATUS}\` while main has been at \`${FRESH_MAIN_SHA}\` for ${FRESH_MAIN_AGE}s (> ${ARTIFACT_GRACE_SECONDS}s): no artifact for it has been published${PROBE_LAST_ERROR:+ (${PROBE_LAST_ERROR})}"$'\n'
+              fi ;;
+            artifact_schema_mismatch)
+              reasons="$reasons- the artifact for \`${FRESH_MAIN_SHA}\` was built for another schema version than the running image: a schema change merged and \`fly deploy\` has not happened (${PROBE_LAST_ERROR})"$'\n' ;;
+          esac
+          if [ -n "$reasons" ]; then
+            echo "fallback=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "reasons<<EOF"
+              printf '%s' "$reasons"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            printf 'ARTIFACT PATH DEGRADED\n%s' "$reasons"
+          else
+            echo "fallback=false" >> "$GITHUB_OUTPUT"
+            echo "artifact path healthy (last_refresh=${PROBE_LAST_STATUS})"
+          fi
+
+      - name: Open or append the fallback issue
+        if: steps.artifact.outputs.fallback == 'true'
+        env:
+          FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
+          PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
+          PROBE_DB_SOURCE: ${{ steps.probe.outputs.db_source }}
+          PROBE_LAST_STATUS: ${{ steps.probe.outputs.last_status }}
+          GH_TOKEN: ${{ github.token }}
+          REASONS: ${{ steps.artifact.outputs.reasons }}
+        run: |
+          {
+            echo "The server is not installing the prebuilt DB the way issue #4 intends (probe at $(date -u +%FT%TZ))."
+            echo ""
+            echo "$REASONS"
+            echo ""
+            echo "Server reported: db_source=\`${PROBE_DB_SOURCE}\` last_refresh=\`${PROBE_LAST_STATUS}\` git_commit=\`${PROBE_COMMIT}\`; main is \`${FRESH_MAIN_SHA}\`."
+            echo ""
+            echo "Look first at the build runs: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/build-db.yml — a red or missing run for the commit above is the usual cause. Then \`fly logs -a mt-legislation-mcp\` for the refresh lines. Playbook: RUNBOOK-2027.md section 9, \"The artifact path\"."
+            echo ""
+            echo "This comment repeats on every probe while the condition holds and the issue closes itself once an artifact installs and the window passes."
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > fallback-body.md
+          existing=$(gh issue list --state open --search "$FALLBACK_ISSUE_TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$FALLBACK_ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file fallback-body.md
+          else
+            gh issue create --title "$FALLBACK_ISSUE_TITLE" --body-file fallback-body.md
+          fi
+
+      - name: Close the fallback issue on recovery
+        if: steps.artifact.outputs.fallback == 'false'
+        env:
+          PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
+          PROBE_LAST_STATUS: ${{ steps.probe.outputs.last_status }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "$FALLBACK_ISSUE_TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$FALLBACK_ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Recovered at $(date -u +%FT%TZ): last_refresh=\`${PROBE_LAST_STATUS}\` git_commit=\`${PROBE_COMMIT}\`, no local build in the last ${FALLBACK_WINDOW_SECONDS}s. Closing."
+            gh issue close "$existing"
+          fi
+
+      # A transport error or 5xx is the health check's business, and a 404 is
+      # an image from before the endpoint existed; neither opens nor closes
+      # anything. 401/403 means this check can never work, so it fails the run.
+      - name: Check for stuck clients
+        id: throttle
+        env:
+          TOKEN: ${{ secrets.MCP_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::MCP_REFRESH_TOKEN secret not set; skipping the stuck-client check."
+            exit 0
+          fi
+          code=$(curl -sS --max-time 20 -o auth-stats.json -w '%{http_code}' \
+            -H "Authorization: Bearer $TOKEN" "$AUTH_STATS_URL") || code=000
+          case "$code" in
+            200) ;;
+            401|403)
+              echo "misconfigured=true" >> "$GITHUB_OUTPUT"
+              echo "::error::/auth-stats answered $code: MCP_REFRESH_TOKEN must be a current token whose name is in MT_LEG_AUTH_STATS_CLIENTS (fly.toml)."
+              exit 0 ;;
+            *)
+              echo "::warning::/auth-stats answered $code; stuck-client check skipped."
+              exit 0 ;;
+          esac
+          # Aggregates only: this log is public.
+          if ! summary=$(jq -er --argjson limit "$THROTTLE_ALERT_SECONDS" '
+              [.throttled[] | select(.for_seconds > $limit)] as $stuck
+              | "stuck=\($stuck | length)",
+                "longest=\([$stuck[].for_seconds] | max // 0)",
+                "stuck_rejected=\([$stuck[].rejected] | add // 0)",
+                "rejected=\(.rejected)",
+                "since=\(.since)"' auth-stats.json); then
+            echo "::warning::/auth-stats returned something unexpected; stuck-client check skipped."
+            exit 0
+          fi
+          echo "$summary" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Open the stuck-client issue
+        if: steps.throttle.outputs.stuck != '' && steps.throttle.outputs.stuck != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STUCK: ${{ steps.throttle.outputs.stuck }}
+          LONGEST: ${{ steps.throttle.outputs.longest }}
+          STUCK_REJECTED: ${{ steps.throttle.outputs.stuck_rejected }}
+        run: |
+          existing=$(gh issue list --state open --search "$THROTTLE_ISSUE_TITLE in:title" --json number,title,author \
+            --jq "[.[] | select(.title == \"$THROTTLE_ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number] | first // empty")
+          if [ -n "$existing" ]; then
+            echo "already open: #$existing"
+            exit 0
+          fi
+          {
+            echo "$STUCK client(s) have been throttled for more than ${THROTTLE_ALERT_SECONDS}s (longest: ${LONGEST}s; $STUCK_REJECTED requests rejected). Seen at $(date -u +%FT%TZ)."
+            echo ""
+            echo "The server is healthy and valid tokens are unaffected. The usual cause is a connector still holding a retired token."
+            echo ""
+            echo "To see who it is, read \`/auth-stats\` (RUNBOOK-2027.md section 9, \"Who is being rejected\"). Addresses are left out here on purpose: do not paste them into this issue."
+            echo ""
+            echo "This issue closes itself once no client has been throttled that long."
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > throttle-body.md
+          gh issue create --title "$THROTTLE_ISSUE_TITLE" --body-file throttle-body.md
+
+      - name: Close the stuck-client issue
+        if: steps.throttle.outputs.stuck == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "$THROTTLE_ISSUE_TITLE in:title" --json number,title,author \
+            --jq "[.[] | select(.title == \"$THROTTLE_ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number] | first // empty")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "No client has been throttled for more than ${THROTTLE_ALERT_SECONDS}s as of $(date -u +%FT%TZ). Closing. (A server restart also resets this.)"
+            gh issue close "$existing"
+          fi
+
+      - name: Fail the run when unhealthy
+        if: steps.decide.outputs.healthy == 'false' || steps.artifact.outputs.fallback == 'true' || steps.throttle.outputs.misconfigured == 'true'
+        run: exit 1

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 294",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-01-29T08:00:00",
+    "id": 628,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 294",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-02-05T09:00:00",
+    "id": 781,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

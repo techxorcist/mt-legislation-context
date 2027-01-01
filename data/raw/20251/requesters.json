@@ -1,0 +1,1562 @@
+[
+  {
+    "chamber": null,
+    "district": null,
+    "id": 111,
+    "name": "Board of Public Education by Education Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 115,
+    "name": "Department of Agriculture by Economic Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 117,
+    "name": "Department of Corrections by Law and Justice Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 118,
+    "name": "Department of Environmental Quality by Environmental Quality Council",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 119,
+    "name": "Department of Environmental Quality by Water Policy Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 120,
+    "name": "Department of Fish, Wildlife, and Parks by Environmental Quality Council",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 121,
+    "name": "Department of Justice by Law and Justice Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 123,
+    "name": "Department of Livestock by Economic Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 124,
+    "name": "Department of Public Health and Human Services by CFHHS",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 125,
+    "name": "Department of Revenue by Economic Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 126,
+    "name": "Department of Revenue by Revenue Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 130,
+    "name": "Office of Budget and Program Planning by Legislative Council",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 132,
+    "name": "State Auditor by Economic Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 135,
+    "name": "State Public Defender by Law and Justice Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 141,
+    "name": "Department of Administration by State Administration and Veterans' Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 142,
+    "name": "Department of Military Affairs by State Administration and Veterans' Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 143,
+    "name": "Department of Natural Resources and Conservation by Environmental Quality Council",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 144,
+    "name": "Department of Natural Resources and Conservation by Water Policy Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 145,
+    "name": "Public Employees' Retirement Board by State Administration and Veterans' Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 146,
+    "name": "Public Safety Officer Standards and Training Council by Law and Justice Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 147,
+    "name": "Public Service Commission by Energy and Telecommunications Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 150,
+    "name": "Teachers' Retirement Board by State Administration and Veterans' Affairs Interim Committee",
+    "party": null,
+    "type": "AGENCY"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 31",
+    "id": 4,
+    "name": "Frank Smith",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 83",
+    "id": 6,
+    "name": "Jill Cohenour",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 26",
+    "id": 8,
+    "name": "Tom McGillvray",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 3",
+    "id": 9,
+    "name": "Carl Glimm",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 81",
+    "id": 10,
+    "name": "Mary Caferro",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 48",
+    "id": 15,
+    "name": "Andrea Olsen",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 24",
+    "id": 16,
+    "name": "Steve Fitzpatrick",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 6",
+    "id": 17,
+    "name": "Mark Noland",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 7",
+    "id": 18,
+    "name": "Greg Hertz",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 42",
+    "id": 22,
+    "name": "Mary Ann Dunwell",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 45",
+    "id": 23,
+    "name": "Denley Loge",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 81",
+    "id": 24,
+    "name": "Janet Ellis",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 32",
+    "id": 26,
+    "name": "Denise Hayman",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 67",
+    "id": 27,
+    "name": "Jedediah Hinkle",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 10",
+    "id": 28,
+    "name": "Jeremy Trebas",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 28",
+    "id": 29,
+    "name": "Forrest Mandeville",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 33",
+    "id": 31,
+    "name": "Christopher Pope",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 14",
+    "id": 32,
+    "name": "Russ Tempel",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 5",
+    "id": 33,
+    "name": "Matt Regier",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 23",
+    "id": 34,
+    "name": "Emma Kerr-Carpenter",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 20",
+    "id": 37,
+    "name": "Sue Vinton",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 84",
+    "id": 38,
+    "name": "Julie Darling",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 37",
+    "id": 39,
+    "name": "Derek Harvey",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 43",
+    "id": 42,
+    "name": "Jason Ellsworth",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 43",
+    "id": 43,
+    "name": "Larry Brewster",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 4",
+    "id": 44,
+    "name": "John Fuller",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 17",
+    "id": 45,
+    "name": "Bob Phalen",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 56",
+    "id": 47,
+    "name": "Fiona Nave",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 18",
+    "id": 48,
+    "name": "Kenneth Bogner",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 5",
+    "id": 49,
+    "name": "Braxton Mitchell",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 13",
+    "id": 50,
+    "name": "Linda Reksten",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 92",
+    "id": 51,
+    "name": "Connie Keogh",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 93",
+    "id": 53,
+    "name": "Katie Sullivan",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 25",
+    "id": 56,
+    "name": "Steve Gist",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 44",
+    "id": 57,
+    "name": "Katie Zolnikov",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 4",
+    "id": 59,
+    "name": "Amy Regier",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 32",
+    "id": 60,
+    "name": "Kelly Kortum",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 14",
+    "id": 61,
+    "name": "Paul Fielder",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 34",
+    "id": 63,
+    "name": "Jerry Schillinger",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 35",
+    "id": 66,
+    "name": "Gary Parry",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 34",
+    "id": 67,
+    "name": "Caleb Hinkle",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 69",
+    "id": 68,
+    "name": "Ken Walsh",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 38",
+    "id": 69,
+    "name": "Greg Oblander",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 54",
+    "id": 71,
+    "name": "Lee Deming",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 89",
+    "id": 72,
+    "name": "Mark Thane",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 66",
+    "id": 73,
+    "name": "Eric Matthews",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 10",
+    "id": 75,
+    "name": "Terry Falk",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 11",
+    "id": 76,
+    "name": "Daniel Emrich",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 12",
+    "id": 77,
+    "name": "George Nikolakakos",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 18",
+    "id": 79,
+    "name": "Greg Kmetz",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 45",
+    "id": 82,
+    "name": "Denise Baum",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 55",
+    "id": 83,
+    "name": "Brad Barker",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 98",
+    "id": 84,
+    "name": "Jonathan Karlen",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 17",
+    "id": 86,
+    "name": "Zack Wirth",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 29",
+    "id": 87,
+    "name": "John Esp",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 1",
+    "id": 88,
+    "name": "Mike Cuffe",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 22",
+    "id": 89,
+    "name": "Daniel Zolnikov",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 25",
+    "id": 90,
+    "name": "Dennis Lenz",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 49",
+    "id": 91,
+    "name": "Willis Curdy",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 8",
+    "id": 92,
+    "name": "Susan Webber",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 38",
+    "id": 94,
+    "name": "Becky Beard",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 1",
+    "id": 96,
+    "name": "Neil Duram",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 18",
+    "id": 97,
+    "name": "Bruce \"Butch\" Gillespie",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 52",
+    "id": 98,
+    "name": "Bill Mercer",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 43",
+    "id": 99,
+    "name": "David Bedey",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 94",
+    "id": 100,
+    "name": "Marilyn Marler",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 31",
+    "id": 101,
+    "name": "Pat Flowers",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 33",
+    "id": 102,
+    "name": "Brandon Ler",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 39",
+    "id": 103,
+    "name": "Kerri Seekins-Crowe",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 59",
+    "id": 104,
+    "name": "Ed Stafman",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 77",
+    "id": 105,
+    "name": "Jane Gillette",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 72",
+    "id": 106,
+    "name": "Donavon Hawk",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 49",
+    "id": 109,
+    "name": "Sherry Essmann",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 24",
+    "id": 110,
+    "name": "Mike Yakawich",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 26",
+    "id": 111,
+    "name": "Russ Miner",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 53",
+    "id": 112,
+    "name": "Nelly Nicol",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 34",
+    "id": 113,
+    "name": "Shelley Vance",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 27",
+    "id": 115,
+    "name": "Paul Tuss",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 80",
+    "id": 116,
+    "name": "Melissa Romano",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 100",
+    "id": 117,
+    "name": "SJ Howell",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 16",
+    "id": 118,
+    "name": "Jonathan Windy Boy",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 9",
+    "id": 119,
+    "name": "Llew Jones",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 21",
+    "id": 121,
+    "name": "Ed Buttrey",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 47",
+    "id": 122,
+    "name": "Ellie Boldman",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 44",
+    "id": 124,
+    "name": "Theresa Manzella",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 12",
+    "id": 125,
+    "name": "Wendy McKamey",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 2",
+    "id": 126,
+    "name": "Dave Fern",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 19",
+    "id": 128,
+    "name": "Barry Usher",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 8",
+    "id": 134,
+    "name": "Tyson Running Wolf",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 13",
+    "id": 135,
+    "name": "Josh Kassmier",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 75",
+    "id": 138,
+    "name": "Marta Bertoglio",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 87",
+    "id": 139,
+    "name": "Ron Marshall",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 99",
+    "id": 140,
+    "name": "Tom France",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 7",
+    "id": 142,
+    "name": "Courtenay Sprunger",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 51",
+    "id": 143,
+    "name": "Jodee Etchart",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 73",
+    "id": 144,
+    "name": "Jennifer Lynch",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 40",
+    "id": 145,
+    "name": "Laura Smith",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 96",
+    "id": 146,
+    "name": "Bob Carter",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 95",
+    "id": 147,
+    "name": "Zooey Zephyr",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 76",
+    "id": 148,
+    "name": "John Fitzpatrick",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 50",
+    "id": 150,
+    "name": "Shane Morigeau",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 21",
+    "id": 152,
+    "name": "Gayle Lammers",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 15",
+    "id": 154,
+    "name": "Gregg Hunter",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 35",
+    "id": 155,
+    "name": "Tony Tezak",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 29",
+    "id": 156,
+    "name": "Valerie Moore",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 30",
+    "id": 157,
+    "name": "Morgan Thiel",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 70",
+    "id": 158,
+    "name": "Shannon Maness",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 90",
+    "id": 159,
+    "name": "Curtis Cochran",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 27",
+    "id": 160,
+    "name": "Vince Ricci",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 39",
+    "id": 161,
+    "name": "Wylie Galt",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 36",
+    "id": 162,
+    "name": "Sara Novak",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 71",
+    "id": 163,
+    "name": "Scott DeMarois",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 8",
+    "id": 174,
+    "name": "Lukas Schubert",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 47",
+    "id": 175,
+    "name": "James Reavis",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 79",
+    "id": 176,
+    "name": "Luke Muszkiewicz",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 57",
+    "id": 177,
+    "name": "Becky Edwards",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 58",
+    "id": 178,
+    "name": "Jamie Isaly",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 74",
+    "id": 179,
+    "name": "Marc Lee",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 20",
+    "id": 180,
+    "name": "Melissa Nikolakakos",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 40",
+    "id": 181,
+    "name": "Mike Vinton",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 9",
+    "id": 182,
+    "name": "Steven Kelly",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 37",
+    "id": 183,
+    "name": "Shane Klakken",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 63",
+    "id": 184,
+    "name": "Peter Strand",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 14",
+    "id": 186,
+    "name": "Eric Albus",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 62",
+    "id": 197,
+    "name": "Joshua Seckinger",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 85",
+    "id": 199,
+    "name": "Kathy Love",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 50",
+    "id": 200,
+    "name": "Anthony Nicastro",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 65",
+    "id": 201,
+    "name": "Brian Close",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 88",
+    "id": 202,
+    "name": "Greg Overstreet",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 82",
+    "id": 223,
+    "name": "Pete Elverum",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 12",
+    "id": 225,
+    "name": "Tracy Sharp",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 11",
+    "id": 226,
+    "name": "Ed Byrne",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 78",
+    "id": 227,
+    "name": "Randyn Gregg",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 91",
+    "id": 228,
+    "name": "Shelly Fyant",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 30",
+    "id": 229,
+    "name": "Cora Neumann",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 4",
+    "id": 230,
+    "name": "Lyn Bennett",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 19",
+    "id": 231,
+    "name": "Jane Weber",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 48",
+    "id": 232,
+    "name": "Curtis Schomer",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 41",
+    "id": 233,
+    "name": "Jade Sooktis",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 60",
+    "id": 234,
+    "name": "Alanah Griffith",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 3",
+    "id": 236,
+    "name": "Debo Powers",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 46",
+    "id": 239,
+    "name": "Jacinda Morigeau",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 97",
+    "id": 240,
+    "name": "Melody Cunningham",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 2",
+    "id": 241,
+    "name": "Tom Millett",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 23",
+    "id": 272,
+    "name": "Eric Tilleman",
+    "party": "R",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "SENATE",
+    "district": "SD 29",
+    "id": 293,
+    "name": "Scott Rosenzweig",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": "HOUSE",
+    "district": "HD 46",
+    "id": 304,
+    "name": "Denise Joy",
+    "party": "D",
+    "type": "LEGISLATOR"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 1,
+    "name": "Criminal Justice Oversight Council",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 2,
+    "name": "Law and Justice Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 3,
+    "name": "State Administration and Veterans' Affairs Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 4,
+    "name": "Education Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 5,
+    "name": "Environmental Quality Council",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 7,
+    "name": "Children, Families, Health and Human Services Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 8,
+    "name": "(H) Natural Resources",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 9,
+    "name": "Economic Affairs Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 11,
+    "name": "Energy and Technology Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 17,
+    "name": "(S) Natural Resources",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 20,
+    "name": "Local Government Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 26,
+    "name": "Revenue Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 29,
+    "name": "State Tribal Relations Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 32,
+    "name": "Transportation Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 33,
+    "name": "Water Policy Interim Committee",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 38,
+    "name": "(H) Joint Appropriations Subcommittee on Judicial Branch, Law Enforcement, and Justice (D)",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 39,
+    "name": "Joint Appropriations Subcommittee on Natural Resources and Transportation (C)",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 40,
+    "name": "Legislative Council",
+    "party": null,
+    "type": "NON_STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 2,
+    "name": "Law and Justice Interim Committee",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 5,
+    "name": "Environmental Quality Council",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 6,
+    "name": "(H) Education",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 10,
+    "name": "Education Interim Budget Committee",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 12,
+    "name": "General Government Interim Budget Committee",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 25,
+    "name": "Public Safety Interim Budget Committee",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 28,
+    "name": "(H) Human Services",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  },
+  {
+    "chamber": null,
+    "district": null,
+    "id": 44,
+    "name": "Modernization and Risk Analysis Committee",
+    "party": null,
+    "type": "STANDING_COMMITTEE"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 477",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-02-24T08:00:00",
+    "id": 1194,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 477",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-02-24T15:00:00",
+    "id": 1298,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 477",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-04-07T15:00:00",
+    "id": 2953,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

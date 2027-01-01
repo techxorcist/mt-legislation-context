@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 108",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-01-09T09:00:00",
+    "id": 72,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 108",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-02-25T09:00:00",
+    "id": 1506,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 168",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-01-17T14:30:00",
+    "id": 259,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 168",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-03T14:00:00",
+    "id": 759,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 168",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-15T15:00:00",
+    "id": 3571,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

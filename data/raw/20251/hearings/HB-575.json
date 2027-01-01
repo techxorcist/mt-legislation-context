@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 575",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-24T08:00:00",
+    "id": 1389,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 575",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-02T08:00:00",
+    "id": 2687,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 575",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-09T08:00:00",
+    "id": 3014,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

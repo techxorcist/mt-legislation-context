@@ -1,0 +1,14 @@
+# The workflows pin third-party actions to commit ids, which never move, so
+# fixes do not arrive on their own. Dependabot proposes the bumps instead: one
+# pull request covering every action with a newer release, checked daily, updating
+# the commit id and the version comment together.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    groups:
+      actions:
+        patterns:
+          - "*"

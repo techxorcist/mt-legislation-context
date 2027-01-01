@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 591",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-02-26T15:00:00",
+    "id": 1449,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 591",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-08T15:00:00",
+    "id": 3026,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

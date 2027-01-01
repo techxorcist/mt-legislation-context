@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 201",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-01-21T10:00:00",
+    "id": 367,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 201",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-02-24T15:00:00",
+    "id": 1250,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 201",
+    "committee_id": 53,
+    "committee_name": "Free Conference Committee on HB 201",
+    "date": "2025-03-28T09:00:00",
+    "id": 2968,
+    "location": "Room 350",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

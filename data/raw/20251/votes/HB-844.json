@@ -1,0 +1,802 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-03-26T11:39:29",
+    "id": 4679,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": 61485,
+    "chamber": "HOUSE",
+    "date": "2025-03-26T11:43:32",
+    "id": 4681,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-04-01T12:46:39",
+    "id": 5275,
+    "motion": "reconsider_previous_action",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-04-01T12:48:35",
+    "id": 5276,
+    "motion": "be_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 16,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 72,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 201,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 57,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 102,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 111,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 175,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 180,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 231,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 156,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": 66246,
+    "chamber": "HOUSE",
+    "date": "2025-04-01T12:50:08",
+    "id": 5277,
+    "motion": "do_pass_as_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 10,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 83,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 99,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 186,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 75,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 98,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 185,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 148,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 136,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 105,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 106,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 51,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 73,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 176,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 200,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 47,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 293,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 236,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 63,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 115,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 181,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 68,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 119,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-04-03T10:22:06",
+    "id": 5604,
+    "motion": "be_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 99,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 98,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 75,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 186,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 148,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 136,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 105,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 106,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 185,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 51,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 176,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 73,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 200,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 47,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 236,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 63,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 293,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 115,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 83,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 68,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 119,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 181,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-04-03T10:25:39",
+    "id": 5605,
+    "motion": "do_pass_as_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 98,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 99,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 186,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 185,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 10,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 83,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 75,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 148,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 136,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 51,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 73,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 176,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 105,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 200,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 106,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 293,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 236,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 47,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 63,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 115,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 119,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 181,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 68,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 844",
+    "bill_status_id": 68054,
+    "chamber": "HOUSE",
+    "date": "2025-04-03T10:27:59",
+    "id": 5606,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

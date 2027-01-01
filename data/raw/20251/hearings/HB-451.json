@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 451",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-19T09:00:00",
+    "id": 1177,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 451",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-04-04T08:00:00",
+    "id": 3105,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

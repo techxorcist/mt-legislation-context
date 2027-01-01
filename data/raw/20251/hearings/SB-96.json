@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SB 96",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-01-20T15:00:00",
+    "id": 306,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 96",
+    "committee_id": 29,
+    "committee_name": "(S) Fish and Game",
+    "date": "2025-02-18T15:00:00",
+    "id": 1163,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 96",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-03-18T15:00:00",
+    "id": 2140,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

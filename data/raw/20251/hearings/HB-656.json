@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 656",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-26T07:00:00",
+    "id": 1556,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 656",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-25T09:00:00",
+    "id": 1662,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 656",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-02-27T07:00:00",
+    "id": 1813,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 656",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-03-01T07:00:00",
+    "id": 1814,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 656",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-03-24T08:30:00",
+    "id": 2609,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

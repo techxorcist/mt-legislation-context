@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 402",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-02-26T15:00:00",
+    "id": 1619,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 402",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-01T08:00:00",
+    "id": 2891,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

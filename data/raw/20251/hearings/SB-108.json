@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 108",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-01-24T15:00:00",
+    "id": 385,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 108",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-14T09:00:00",
+    "id": 1056,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

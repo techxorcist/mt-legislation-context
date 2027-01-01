@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 808",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-03-01T09:00:00",
+    "id": 1942,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 808",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-04-09T16:00:00",
+    "id": 3314,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

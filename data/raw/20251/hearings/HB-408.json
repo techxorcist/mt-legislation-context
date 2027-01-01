@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 408",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-19T08:00:00",
+    "id": 1052,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 408",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-24T08:00:00",
+    "id": 2730,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 408",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-01T08:00:00",
+    "id": 2734,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 408",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-08T08:00:00",
+    "id": 3029,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 408",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-07T08:00:00",
+    "id": 3346,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

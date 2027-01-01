@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 919",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-31T14:00:00",
+    "id": 3080,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 919",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-23T15:00:00",
+    "id": 3605,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 919",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-14T15:00:00",
+    "id": 3607,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 77,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 115,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 75,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 177,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 59,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 79,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 116,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 68,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 188",
+    "bill_status_id": 30816,
+    "chamber": "HOUSE",
+    "date": "2025-02-03T12:26:21",
+    "id": 650,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 48",
+    "committee_id": 96,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2027-01-18T15:00:00",
+    "id": 3842,
+    "location": "Room 405",
+    "session_ordinal": 20271,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 48",
+    "committee_id": 96,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2027-01-11T15:00:00",
+    "id": 3846,
+    "location": "Room 405",
+    "session_ordinal": 20271,
+    "status": "CANCELED"
+  }
+]

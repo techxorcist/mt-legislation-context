@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 940",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-03-31T15:00:00",
+    "id": 3131,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 940",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-04-11T15:00:00",
+    "id": 3591,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 940",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-04-16T15:00:00",
+    "id": 3595,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

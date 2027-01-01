@@ -1,0 +1,3252 @@
+[
+  {
+    "chamber": null,
+    "display_name": "Amy Braml",
+    "end_date": null,
+    "first_name": "Amy",
+    "id": 11,
+    "last_name": "Braml",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Hunter Camac",
+    "end_date": null,
+    "first_name": "Hunter",
+    "id": 12,
+    "last_name": "Camac",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Stephen Abson",
+    "end_date": null,
+    "first_name": "Stephen",
+    "id": 13,
+    "last_name": "Abson",
+    "start_date": "2023-09-25",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Brian Akashaba",
+    "end_date": null,
+    "first_name": "Brian",
+    "id": 14,
+    "last_name": "Akashaba",
+    "start_date": "2024-01-04",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Ania Alduenda",
+    "end_date": null,
+    "first_name": "Ania",
+    "id": 15,
+    "last_name": "Alduenda",
+    "start_date": "2024-03-26",
+    "title": "Legislative Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Milly Allen",
+    "end_date": null,
+    "first_name": "Milly",
+    "id": 16,
+    "last_name": "Allen",
+    "start_date": "2021-09-09",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Lesli Amundson",
+    "end_date": null,
+    "first_name": "Lesli",
+    "id": 17,
+    "last_name": "Amundson",
+    "start_date": "2023-03-15",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Bennet Aube",
+    "end_date": null,
+    "first_name": "Bennet",
+    "id": 18,
+    "last_name": "Aube",
+    "start_date": null,
+    "title": "AV Technician"
+  },
+  {
+    "chamber": null,
+    "display_name": "Ken Bagg",
+    "end_date": null,
+    "first_name": "Ken",
+    "id": 19,
+    "last_name": "Bagg",
+    "start_date": "2015-04-22",
+    "title": "Network Administrator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Ryan Ball",
+    "end_date": null,
+    "first_name": "Ryan",
+    "id": 20,
+    "last_name": "Ball",
+    "start_date": "2014-09-29",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Heather Basinger",
+    "end_date": null,
+    "first_name": "Heather",
+    "id": 21,
+    "last_name": "Basinger",
+    "start_date": "2020-09-27",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Nick Beckius",
+    "end_date": null,
+    "first_name": "Nick",
+    "id": 22,
+    "last_name": "Beckius",
+    "start_date": null,
+    "title": "System Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Cody Boucher",
+    "end_date": null,
+    "first_name": "Cody",
+    "id": 23,
+    "last_name": "Boucher",
+    "start_date": "2023-11-06",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Julianne Burkhardt",
+    "end_date": null,
+    "first_name": "Julianne",
+    "id": 24,
+    "last_name": "Burkhardt",
+    "start_date": "2011-11-16",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Griffin Burns",
+    "end_date": null,
+    "first_name": "Griffin",
+    "id": 25,
+    "last_name": "Burns",
+    "start_date": "2024-02-06",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Katy Callon",
+    "end_date": null,
+    "first_name": "Katy",
+    "id": 26,
+    "last_name": "Callon",
+    "start_date": null,
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jay Campbell",
+    "end_date": null,
+    "first_name": "Jay",
+    "id": 27,
+    "last_name": "Campbell",
+    "start_date": null,
+    "title": "Cloud Services Administrator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Lisa Campbell",
+    "end_date": null,
+    "first_name": "Lisa",
+    "id": 28,
+    "last_name": "Campbell",
+    "start_date": "2022-01-25",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Amy Carlson",
+    "end_date": null,
+    "first_name": "Amy",
+    "id": 29,
+    "last_name": "Carlson",
+    "start_date": "2011-11-16",
+    "title": "Director, Legislative Fiscal Division"
+  },
+  {
+    "chamber": null,
+    "display_name": "Joseph Carroll",
+    "end_date": null,
+    "first_name": "Joseph",
+    "id": 30,
+    "last_name": "Carroll",
+    "start_date": "2018-10-02",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Angie Carter",
+    "end_date": null,
+    "first_name": "Angie",
+    "id": 31,
+    "last_name": "Carter",
+    "start_date": "2016-06-22",
+    "title": "Financial Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Thomas Castona",
+    "end_date": null,
+    "first_name": "Thomas",
+    "id": 32,
+    "last_name": "Castona",
+    "start_date": "2014-12-16",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jaret Coles",
+    "end_date": null,
+    "first_name": "Jaret",
+    "id": 33,
+    "last_name": "Coles",
+    "start_date": "2011-11-16",
+    "title": "Deputy Legal Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Manus Crampsey",
+    "end_date": null,
+    "first_name": "Manus",
+    "id": 34,
+    "last_name": "Crampsey",
+    "start_date": null,
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Cory Cummings",
+    "end_date": null,
+    "first_name": "Cory",
+    "id": 35,
+    "last_name": "Cummings",
+    "start_date": null,
+    "title": ""
+  },
+  {
+    "chamber": null,
+    "display_name": "Timothy Danforth",
+    "end_date": null,
+    "first_name": "Timothy",
+    "id": 36,
+    "last_name": "Danforth",
+    "start_date": "2022-12-26",
+    "title": "Systems Engineer - Linux"
+  },
+  {
+    "chamber": null,
+    "display_name": "Stacey Darragh",
+    "end_date": null,
+    "first_name": "Stacey",
+    "id": 37,
+    "last_name": "Darragh",
+    "start_date": null,
+    "title": "Propylon Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kelly DaSilva",
+    "end_date": null,
+    "first_name": "Kelly",
+    "id": 38,
+    "last_name": "DaSilva",
+    "start_date": "2011-11-16",
+    "title": "HR Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Allison Dunbar",
+    "end_date": null,
+    "first_name": "Allison",
+    "id": 39,
+    "last_name": "Dunbar",
+    "start_date": null,
+    "title": "Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Todd Everts",
+    "end_date": null,
+    "first_name": "Todd",
+    "id": 40,
+    "last_name": "Everts",
+    "start_date": "2011-11-16",
+    "title": "Legal Services Director/Code Commissioner"
+  },
+  {
+    "chamber": null,
+    "display_name": "Dawn Field",
+    "end_date": null,
+    "first_name": "Dawn",
+    "id": 41,
+    "last_name": "Field",
+    "start_date": null,
+    "title": "Research Assistant"
+  },
+  {
+    "chamber": null,
+    "display_name": "Sky Foster",
+    "end_date": null,
+    "first_name": "Sky",
+    "id": 42,
+    "last_name": "Foster",
+    "start_date": "2019-08-08",
+    "title": "Deputy CIO, Enterprise Infrastructure Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Josh Gillespie",
+    "end_date": null,
+    "first_name": "Josh",
+    "id": 43,
+    "last_name": "Gillespie",
+    "start_date": null,
+    "title": "Lead System Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Emil Glatz",
+    "end_date": null,
+    "first_name": "Emil",
+    "id": 44,
+    "last_name": "Glatz",
+    "start_date": null,
+    "title": "Programmer Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Dale Gow",
+    "end_date": null,
+    "first_name": "Dale",
+    "id": 45,
+    "last_name": "Gow",
+    "start_date": "2011-11-16",
+    "title": "Chief Information Officer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Katya Grover",
+    "end_date": null,
+    "first_name": "Katya",
+    "id": 46,
+    "last_name": "Grover",
+    "start_date": null,
+    "title": "Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Andria Hardin",
+    "end_date": null,
+    "first_name": "Andria",
+    "id": 47,
+    "last_name": "Hardin",
+    "start_date": "2022-11-27",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Shana Harrington",
+    "end_date": null,
+    "first_name": "Shana",
+    "id": 48,
+    "last_name": "Harrington",
+    "start_date": "2014-07-03",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Toni Henneman",
+    "end_date": null,
+    "first_name": "Toni",
+    "id": 49,
+    "last_name": "Henneman",
+    "start_date": "2018-07-25",
+    "title": "Deputy Research Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Sara Hess",
+    "end_date": null,
+    "first_name": "Sara",
+    "id": 50,
+    "last_name": "Hess",
+    "start_date": null,
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Leah Hibbs",
+    "end_date": null,
+    "first_name": "Leah",
+    "id": 51,
+    "last_name": "Hibbs",
+    "start_date": "2020-11-12",
+    "title": "Administrative Assistant"
+  },
+  {
+    "chamber": null,
+    "display_name": "Audrey Hinman",
+    "end_date": "2026-10-14",
+    "first_name": "Audrey",
+    "id": 52,
+    "last_name": "Hinman",
+    "start_date": "2022-08-31",
+    "title": "Operations Services Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Quinn Holzer",
+    "end_date": null,
+    "first_name": "Quinn",
+    "id": 53,
+    "last_name": "Holzer",
+    "start_date": null,
+    "title": "Assistant Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jerry Howe",
+    "end_date": null,
+    "first_name": "Jerry",
+    "id": 54,
+    "last_name": "Howe",
+    "start_date": "2022-06-07",
+    "title": "Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Avery Jackson",
+    "end_date": null,
+    "first_name": "Avery",
+    "id": 55,
+    "last_name": "Jackson",
+    "start_date": null,
+    "title": "Programmer Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Suzi Jackson",
+    "end_date": null,
+    "first_name": "Suzi",
+    "id": 56,
+    "last_name": "Jackson",
+    "start_date": "2022-09-12",
+    "title": "Senior Software Engineer UI/UX"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jessica James",
+    "end_date": null,
+    "first_name": "Jessica",
+    "id": 57,
+    "last_name": "James",
+    "start_date": "2017-10-10",
+    "title": "AV Systems Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Julie Johnson",
+    "end_date": null,
+    "first_name": "Julie",
+    "id": 58,
+    "last_name": "Johnson",
+    "start_date": "2012-01-11",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rolf Johnson",
+    "end_date": null,
+    "first_name": "Rolf",
+    "id": 59,
+    "last_name": "Johnson",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Devlin Kelly",
+    "end_date": null,
+    "first_name": "Devlin",
+    "id": 60,
+    "last_name": "Kelly",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Karlissa Kelly",
+    "end_date": null,
+    "first_name": "Karlissa",
+    "id": 61,
+    "last_name": "Kelly",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Breanna Kirby",
+    "end_date": null,
+    "first_name": "Breanna",
+    "id": 62,
+    "last_name": "Kirby",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Karl Krempel",
+    "end_date": null,
+    "first_name": "Karl",
+    "id": 63,
+    "last_name": "Krempel",
+    "start_date": "2014-07-03",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Maddie Krezowski",
+    "end_date": null,
+    "first_name": "Maddie",
+    "id": 64,
+    "last_name": "Krezowski",
+    "start_date": "2022-06-30",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Cyndie Lockett",
+    "end_date": null,
+    "first_name": "Cyndie",
+    "id": 65,
+    "last_name": "Lockett",
+    "start_date": "2011-11-16",
+    "title": "Technical Support Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Angus Maciver",
+    "end_date": null,
+    "first_name": "Angus",
+    "id": 66,
+    "last_name": "Maciver",
+    "start_date": "2011-11-16",
+    "title": "Legislative Auditor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Pad McCracken",
+    "end_date": null,
+    "first_name": "Pad",
+    "id": 67,
+    "last_name": "McCracken",
+    "start_date": "2012-07-30",
+    "title": "Deputy Research Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jaycee McGowan",
+    "end_date": null,
+    "first_name": "Jaycee",
+    "id": 68,
+    "last_name": "McGowan",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Nigel McIntyre",
+    "end_date": null,
+    "first_name": "Nigel",
+    "id": 69,
+    "last_name": "McIntyre",
+    "start_date": null,
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jason Mohr",
+    "end_date": null,
+    "first_name": "Jason",
+    "id": 70,
+    "last_name": "Mohr",
+    "start_date": "2011-11-16",
+    "title": "Legislative Environmental Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Megan Moore",
+    "end_date": null,
+    "first_name": "Megan",
+    "id": 71,
+    "last_name": "Moore",
+    "start_date": "2011-11-16",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Craig Myers",
+    "end_date": null,
+    "first_name": "Craig",
+    "id": 72,
+    "last_name": "Myers",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Loran Nelson",
+    "end_date": null,
+    "first_name": "Loran",
+    "id": 73,
+    "last_name": "Nelson",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Karin Ohlin",
+    "end_date": null,
+    "first_name": "Karin",
+    "id": 74,
+    "last_name": "Ohlin",
+    "start_date": null,
+    "title": "Systems Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "John Olson",
+    "end_date": null,
+    "first_name": "John",
+    "id": 75,
+    "last_name": "Olson",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Molly Petersen",
+    "end_date": null,
+    "first_name": "Molly",
+    "id": 76,
+    "last_name": "Petersen",
+    "start_date": "2017-01-16",
+    "title": "Publications Officer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Scott Phillips",
+    "end_date": null,
+    "first_name": "Scott",
+    "id": 77,
+    "last_name": "Phillips",
+    "start_date": null,
+    "title": "Network Administrator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Taylor Plant",
+    "end_date": null,
+    "first_name": "Taylor",
+    "id": 78,
+    "last_name": "Plant",
+    "start_date": "2020-12-15",
+    "title": "Payroll Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Austin Powell",
+    "end_date": null,
+    "first_name": "Austin",
+    "id": 79,
+    "last_name": "Powell",
+    "start_date": null,
+    "title": "Associate Management"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rebecca Power",
+    "end_date": null,
+    "first_name": "Rebecca",
+    "id": 80,
+    "last_name": "Power",
+    "start_date": "2021-05-09",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Tony Quirini",
+    "end_date": null,
+    "first_name": "Tony",
+    "id": 81,
+    "last_name": "Quirini",
+    "start_date": "2023-08-16",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Dan Rawson",
+    "end_date": null,
+    "first_name": "Dan",
+    "id": 82,
+    "last_name": "Rawson",
+    "start_date": "2023-08-28",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Daniel Rosenberg",
+    "end_date": null,
+    "first_name": "Daniel",
+    "id": 103,
+    "last_name": "Rosenberg",
+    "start_date": "2023-05-03",
+    "title": "Legislative Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Denise Rowan",
+    "end_date": null,
+    "first_name": "Denise",
+    "id": 104,
+    "last_name": "Rowan",
+    "start_date": null,
+    "title": "Publications Assistant"
+  },
+  {
+    "chamber": null,
+    "display_name": "Christiane Rudmann",
+    "end_date": null,
+    "first_name": "Christiane",
+    "id": 105,
+    "last_name": "Rudmann",
+    "start_date": null,
+    "title": "Associate Management"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kip Rusek",
+    "end_date": null,
+    "first_name": "Kip",
+    "id": 106,
+    "last_name": "Rusek",
+    "start_date": null,
+    "title": "Assistant Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Alexis Sandru",
+    "end_date": null,
+    "first_name": "Alexis",
+    "id": 107,
+    "last_name": "Sandru",
+    "start_date": "2012-01-11",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Laura Sankey Keip",
+    "end_date": null,
+    "first_name": "Laura",
+    "id": 108,
+    "last_name": "Sankey Keip",
+    "start_date": "2012-08-23",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jonny Santy",
+    "end_date": null,
+    "first_name": "Jonny",
+    "id": 109,
+    "last_name": "Santy",
+    "start_date": "2024-01-01",
+    "title": "Programmer/Developer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Michael Schneider",
+    "end_date": null,
+    "first_name": "Michael",
+    "id": 110,
+    "last_name": "Schneider",
+    "start_date": "2020-12-14",
+    "title": "Technical Support Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Alysa Semans",
+    "end_date": null,
+    "first_name": "Alysa",
+    "id": 111,
+    "last_name": "Semans",
+    "start_date": "2001-07-21",
+    "title": "Software Engineering Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Laura Sherley",
+    "end_date": null,
+    "first_name": "Laura",
+    "id": 112,
+    "last_name": "Sherley",
+    "start_date": "2024-01-01",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Chris Silvonen",
+    "end_date": null,
+    "first_name": "Chris",
+    "id": 113,
+    "last_name": "Silvonen",
+    "start_date": null,
+    "title": "Chief Information Security Officer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Daniel Simser",
+    "end_date": null,
+    "first_name": "Daniel",
+    "id": 114,
+    "last_name": "Simser",
+    "start_date": "2022-12-22",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "DJ Smetana",
+    "end_date": null,
+    "first_name": "DJ",
+    "id": 115,
+    "last_name": "Smetana",
+    "start_date": "2023-04-13",
+    "title": "Database Administrator"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jolanda Songer",
+    "end_date": null,
+    "first_name": "Jolanda",
+    "id": 116,
+    "last_name": "Songer",
+    "start_date": "2024-01-01",
+    "title": "Committee Support Supervisor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Alexander Spikes",
+    "end_date": null,
+    "first_name": "Alexander",
+    "id": 117,
+    "last_name": "Spikes",
+    "start_date": "2022-06-28",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jacelyn Sterling",
+    "end_date": null,
+    "first_name": "Jacelyn",
+    "id": 118,
+    "last_name": "Sterling",
+    "start_date": "2023-06-29",
+    "title": "Legislative Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Marissa Stockton",
+    "end_date": null,
+    "first_name": "Marissa",
+    "id": 119,
+    "last_name": "Stockton",
+    "start_date": "2024-11-01",
+    "title": "Secretary of the Senate"
+  },
+  {
+    "chamber": null,
+    "display_name": "Erin Sullivan",
+    "end_date": null,
+    "first_name": "Erin",
+    "id": 120,
+    "last_name": "Sullivan",
+    "start_date": null,
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Antoinette Tapia",
+    "end_date": null,
+    "first_name": "Antoinette",
+    "id": 121,
+    "last_name": "Tapia",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jeff Thomas",
+    "end_date": null,
+    "first_name": "Jeff",
+    "id": 122,
+    "last_name": "Thomas",
+    "start_date": null,
+    "title": "Network Administrator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Gretchen Tigner",
+    "end_date": null,
+    "first_name": "Gretchen",
+    "id": 123,
+    "last_name": "Tigner",
+    "start_date": "2018-04-20",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Joe Triem",
+    "end_date": null,
+    "first_name": "Joe",
+    "id": 124,
+    "last_name": "Triem",
+    "start_date": null,
+    "title": "Deputy Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jessica Tsias",
+    "end_date": null,
+    "first_name": "Jessica",
+    "id": 125,
+    "last_name": "Tsias",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Pamela Vidales",
+    "end_date": null,
+    "first_name": "Pamela",
+    "id": 126,
+    "last_name": "Vidales",
+    "start_date": null,
+    "title": "Remote Meeting Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jameson Walker",
+    "end_date": null,
+    "first_name": "Jameson",
+    "id": 127,
+    "last_name": "Walker",
+    "start_date": "2014-09-16",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Trace Walker",
+    "end_date": null,
+    "first_name": "Trace",
+    "id": 128,
+    "last_name": "Walker",
+    "start_date": null,
+    "title": "Computer Support Technician"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rachel Weiss",
+    "end_date": null,
+    "first_name": "Rachel",
+    "id": 129,
+    "last_name": "Weiss",
+    "start_date": "2024-11-01",
+    "title": "Research Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jennifer Whitt",
+    "end_date": null,
+    "first_name": "Jennifer",
+    "id": 130,
+    "last_name": "Whitt",
+    "start_date": "2024-03-05",
+    "title": "Executive Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Casey Pallister",
+    "end_date": null,
+    "first_name": "Casey",
+    "id": 131,
+    "last_name": "Pallister",
+    "start_date": "2022-11-30",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Marilyn Miller",
+    "end_date": null,
+    "first_name": "Marilyn",
+    "id": 132,
+    "last_name": "Miller",
+    "start_date": null,
+    "title": "Secretary of the Senate"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Carolyn Tschida",
+    "end_date": null,
+    "first_name": "Carolyn",
+    "id": 133,
+    "last_name": "Tschida",
+    "start_date": "2024-01-01",
+    "title": "Chief Clerk of the House"
+  },
+  {
+    "chamber": null,
+    "display_name": "Nick VanBrown",
+    "end_date": null,
+    "first_name": "Nick",
+    "id": 144,
+    "last_name": "VanBrown",
+    "start_date": "2024-01-01",
+    "title": "Assistant Fiscal Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Molly DelCurto",
+    "end_date": null,
+    "first_name": "Molly",
+    "id": 145,
+    "last_name": "DelCurto",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst II"
+  },
+  {
+    "chamber": null,
+    "display_name": "Katie Guenther",
+    "end_date": null,
+    "first_name": "Katie",
+    "id": 146,
+    "last_name": "Guenther",
+    "start_date": "2024-01-01",
+    "title": "Lead Fiscal Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Julia Pattin",
+    "end_date": null,
+    "first_name": "Julia",
+    "id": 147,
+    "last_name": "Pattin",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst II"
+  },
+  {
+    "chamber": null,
+    "display_name": "Alice Hecht",
+    "end_date": null,
+    "first_name": "Alice",
+    "id": 148,
+    "last_name": "Hecht",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst II"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kurt Swimley",
+    "end_date": null,
+    "first_name": "Kurt",
+    "id": 149,
+    "last_name": "Swimley",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Katelyn Flavin",
+    "end_date": null,
+    "first_name": "Katelyn",
+    "id": 150,
+    "last_name": "Flavin",
+    "start_date": null,
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Walker Hopkins",
+    "end_date": null,
+    "first_name": "Walker",
+    "id": 151,
+    "last_name": "Hopkins",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst II"
+  },
+  {
+    "chamber": null,
+    "display_name": "Joseph Baan",
+    "end_date": null,
+    "first_name": "Joseph",
+    "id": 152,
+    "last_name": "Baan",
+    "start_date": null,
+    "title": "Fiscal Analyst l"
+  },
+  {
+    "chamber": null,
+    "display_name": "Ethan Bergen",
+    "end_date": null,
+    "first_name": "Ethan",
+    "id": 153,
+    "last_name": "Bergen",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Julia Hamilton",
+    "end_date": null,
+    "first_name": "Julia",
+    "id": 154,
+    "last_name": "Hamilton",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst l"
+  },
+  {
+    "chamber": null,
+    "display_name": "Josh Poulette",
+    "end_date": null,
+    "first_name": "Josh",
+    "id": 155,
+    "last_name": "Poulette",
+    "start_date": "2024-01-01",
+    "title": "Senior Fiscal Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Adam Sechrist",
+    "end_date": null,
+    "first_name": "Adam",
+    "id": 156,
+    "last_name": "Sechrist",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kenneth Varns",
+    "end_date": null,
+    "first_name": "Kenneth",
+    "id": 157,
+    "last_name": "Varns",
+    "start_date": "2023-12-11",
+    "title": "Legal Counsel"
+  },
+  {
+    "chamber": null,
+    "display_name": "Candace Radovich",
+    "end_date": null,
+    "first_name": "Candace",
+    "id": 158,
+    "last_name": "Radovich",
+    "start_date": "2016-08-30",
+    "title": "Executive Administrative Assistant"
+  },
+  {
+    "chamber": null,
+    "display_name": "Erica Thomas",
+    "end_date": null,
+    "first_name": "Erica",
+    "id": 159,
+    "last_name": "Thomas",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst II"
+  },
+  {
+    "chamber": null,
+    "display_name": "Tara Thompson",
+    "end_date": null,
+    "first_name": "Tara",
+    "id": 160,
+    "last_name": "Thompson",
+    "start_date": "2024-05-07",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Susie Lindsay",
+    "end_date": null,
+    "first_name": "Susie",
+    "id": 161,
+    "last_name": "Lindsay",
+    "start_date": null,
+    "title": "Lead Fiscal Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kevin Hamlin",
+    "end_date": null,
+    "first_name": "Kevin",
+    "id": 162,
+    "last_name": "Hamlin",
+    "start_date": null,
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kevin Hamlin",
+    "end_date": null,
+    "first_name": "Kevin",
+    "id": 163,
+    "last_name": "Hamlin",
+    "start_date": null,
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Colin Thomas",
+    "end_date": null,
+    "first_name": "Colin",
+    "id": 164,
+    "last_name": "Thomas",
+    "start_date": "2023-07-21",
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Wendel Silva",
+    "end_date": null,
+    "first_name": "Wendel",
+    "id": 165,
+    "last_name": "Silva",
+    "start_date": null,
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jon Arnold",
+    "end_date": null,
+    "first_name": "Jon",
+    "id": 166,
+    "last_name": "Arnold",
+    "start_date": "2024-01-01",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Maddelyn Pennington",
+    "end_date": null,
+    "first_name": "Maddelyn",
+    "id": 167,
+    "last_name": "Pennington",
+    "start_date": "2024-07-02",
+    "title": "Legislative Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Matthew Weaver",
+    "end_date": null,
+    "first_name": "Matthew",
+    "id": 168,
+    "last_name": "Weaver",
+    "start_date": "2024-08-21",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Chanan Brown",
+    "end_date": null,
+    "first_name": "Chanan",
+    "id": 179,
+    "last_name": "Brown",
+    "start_date": null,
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rob Miller",
+    "end_date": null,
+    "first_name": "Rob",
+    "id": 180,
+    "last_name": "Miller",
+    "start_date": "2024-01-01",
+    "title": "Senior Fiscal Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rebecca Brown",
+    "end_date": null,
+    "first_name": "Rebecca",
+    "id": 181,
+    "last_name": "Brown",
+    "start_date": "2024-11-01",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Daniel Kayser",
+    "end_date": null,
+    "first_name": "Daniel",
+    "id": 182,
+    "last_name": "Kayser",
+    "start_date": "2022-02-16",
+    "title": "Data Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Grace Gibney",
+    "end_date": null,
+    "first_name": "Grace",
+    "id": 183,
+    "last_name": "Gibney",
+    "start_date": null,
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Amrusha Katpally",
+    "end_date": null,
+    "first_name": "Amrusha",
+    "id": 184,
+    "last_name": "Katpally",
+    "start_date": null,
+    "title": "Software Engineering Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Sai Shivani Mamindla",
+    "end_date": null,
+    "first_name": "Sai Shivani",
+    "id": 185,
+    "last_name": "Mamindla",
+    "start_date": null,
+    "title": "Software Engineering Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Maxwell Parson",
+    "end_date": null,
+    "first_name": "Maxwell",
+    "id": 186,
+    "last_name": "Parson",
+    "start_date": "2024-12-02",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "George Panek",
+    "end_date": null,
+    "first_name": "George",
+    "id": 187,
+    "last_name": "Panek",
+    "start_date": "2026-12-07",
+    "title": "Senate Bill Status Clerk"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Trudy Burke",
+    "end_date": null,
+    "first_name": "Trudy",
+    "id": 188,
+    "last_name": "Burke",
+    "start_date": "2024-12-09",
+    "title": "Senate Committee Support Supervisor "
+  },
+  {
+    "chamber": null,
+    "display_name": "Faith Johnson",
+    "end_date": null,
+    "first_name": "Faith",
+    "id": 193,
+    "last_name": "Johnson",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Joanne Austin",
+    "end_date": null,
+    "first_name": "Joanne",
+    "id": 228,
+    "last_name": "Austin",
+    "start_date": "2026-12-11",
+    "title": "House Bills Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Nadia Zylawy",
+    "end_date": "2026-02-25",
+    "first_name": "Nadia",
+    "id": 251,
+    "last_name": "Zylawy",
+    "start_date": "2024-01-01",
+    "title": "Deputy Chief Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Debra Polhemus",
+    "end_date": null,
+    "first_name": "Debra",
+    "id": 252,
+    "last_name": "Polhemus",
+    "start_date": null,
+    "title": "Assistant Secretary of the Senate"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Margaret Koenig",
+    "end_date": null,
+    "first_name": "Margaret",
+    "id": 253,
+    "last_name": "Koenig",
+    "start_date": "2024-10-25",
+    "title": "Chief Clerk of the House"
+  },
+  {
+    "chamber": null,
+    "display_name": "Benjamin Barker",
+    "end_date": null,
+    "first_name": "Benjamin",
+    "id": 254,
+    "last_name": "Barker",
+    "start_date": null,
+    "title": "Technical Support Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Joshua George",
+    "end_date": null,
+    "first_name": "Joshua",
+    "id": 255,
+    "last_name": "George",
+    "start_date": null,
+    "title": "Senate Vote Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Joanne Kauzlarich",
+    "end_date": null,
+    "first_name": "Joanne",
+    "id": 256,
+    "last_name": "Kauzlarich",
+    "start_date": null,
+    "title": "House Status Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Caitlin Wagoner",
+    "end_date": "2025-09-11",
+    "first_name": "Caitlin",
+    "id": 257,
+    "last_name": "Wagoner",
+    "start_date": "2024-12-16",
+    "title": "House Journal Clerk "
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Katie Reeves",
+    "end_date": null,
+    "first_name": "Katie",
+    "id": 258,
+    "last_name": "Reeves",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk "
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Brittany Bury",
+    "end_date": null,
+    "first_name": "Brittany",
+    "id": 259,
+    "last_name": "Bury",
+    "start_date": "2026-11-19",
+    "title": "House Committee Clerk "
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Kathlyn Walker",
+    "end_date": null,
+    "first_name": "Kathlyn",
+    "id": 260,
+    "last_name": "Walker",
+    "start_date": "2026-12-14",
+    "title": "House Committee Clerk "
+  },
+  {
+    "chamber": null,
+    "display_name": "Tiffany Olson",
+    "end_date": null,
+    "first_name": "Tiffany",
+    "id": 271,
+    "last_name": "Olson",
+    "start_date": null,
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Penny Hopkins",
+    "end_date": null,
+    "first_name": "Penny",
+    "id": 272,
+    "last_name": "Hopkins",
+    "start_date": "2024-12-30",
+    "title": "Senate Journal Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Aspen Brenna",
+    "end_date": null,
+    "first_name": "Aspen",
+    "id": 273,
+    "last_name": "Brenna",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "John Thomas",
+    "end_date": null,
+    "first_name": "John",
+    "id": 274,
+    "last_name": "Thomas",
+    "start_date": null,
+    "title": "Senate Amendments Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Michael Grimsley",
+    "end_date": null,
+    "first_name": "Michael",
+    "id": 275,
+    "last_name": "Grimsley",
+    "start_date": null,
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Christopher Staunton",
+    "end_date": null,
+    "first_name": "Christopher",
+    "id": 276,
+    "last_name": "Staunton",
+    "start_date": null,
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rylee Brooks",
+    "end_date": "2025-08-25",
+    "first_name": "Rylee",
+    "id": 277,
+    "last_name": "Brooks",
+    "start_date": "2024-12-30",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Emma Bowar",
+    "end_date": null,
+    "first_name": "Emma",
+    "id": 278,
+    "last_name": "Bowar",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Mia Moses",
+    "end_date": null,
+    "first_name": "Mia",
+    "id": 279,
+    "last_name": "Moses",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Sandra O'Hare",
+    "end_date": null,
+    "first_name": "Sandra",
+    "id": 280,
+    "last_name": "O'Hare",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Anita Maddux",
+    "end_date": null,
+    "first_name": "Anita",
+    "id": 281,
+    "last_name": "Maddux",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Macy McCauley",
+    "end_date": null,
+    "first_name": "Macy",
+    "id": 282,
+    "last_name": "McCauley",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Patricia Hartman",
+    "end_date": null,
+    "first_name": "Patricia",
+    "id": 283,
+    "last_name": "Hartman",
+    "start_date": "2024-12-16",
+    "title": "Bill Processing Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Caitlyn Sena",
+    "end_date": null,
+    "first_name": "Caitlyn",
+    "id": 284,
+    "last_name": "Sena",
+    "start_date": "2026-10-27",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rebekah Walker",
+    "end_date": null,
+    "first_name": "Rebekah",
+    "id": 285,
+    "last_name": "Walker",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Lorna Mason",
+    "end_date": "2025-08-18",
+    "first_name": "Lorna",
+    "id": 286,
+    "last_name": "Mason",
+    "start_date": "2024-12-30",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Alexandra Ghosh",
+    "end_date": null,
+    "first_name": "Alexandra",
+    "id": 362,
+    "last_name": "Ghosh",
+    "start_date": "2024-01-01",
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Michelle Russel",
+    "end_date": null,
+    "first_name": "Michelle",
+    "id": 388,
+    "last_name": "Russel",
+    "start_date": null,
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jack Eve",
+    "end_date": null,
+    "first_name": "Jack",
+    "id": 389,
+    "last_name": "Eve",
+    "start_date": null,
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Liszka Bessenyey",
+    "end_date": null,
+    "first_name": "Liszka",
+    "id": 390,
+    "last_name": "Bessenyey",
+    "start_date": null,
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Heidi Dorrington",
+    "end_date": null,
+    "first_name": "Heidi",
+    "id": 391,
+    "last_name": "Dorrington",
+    "start_date": null,
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": null,
+    "display_name": "Sonia Gavin",
+    "end_date": null,
+    "first_name": "Sonia",
+    "id": 392,
+    "last_name": "Gavin",
+    "start_date": null,
+    "title": "Assistant Information Desk Supervisor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jeremy Glatz",
+    "end_date": null,
+    "first_name": "Jeremy",
+    "id": 393,
+    "last_name": "Glatz",
+    "start_date": null,
+    "title": "Session Information Specialist "
+  },
+  {
+    "chamber": null,
+    "display_name": "Christine Mandiloff",
+    "end_date": null,
+    "first_name": "Christine",
+    "id": 394,
+    "last_name": "Mandiloff",
+    "start_date": null,
+    "title": "Session Information Specialist "
+  },
+  {
+    "chamber": null,
+    "display_name": "Clare Jose",
+    "end_date": null,
+    "first_name": "Clare",
+    "id": 395,
+    "last_name": "Jose",
+    "start_date": null,
+    "title": "Session Information Specialist "
+  },
+  {
+    "chamber": null,
+    "display_name": "Barb Wagner",
+    "end_date": null,
+    "first_name": "Barb",
+    "id": 396,
+    "last_name": "Wagner",
+    "start_date": "2025-01-02",
+    "title": "Fiscal Analyst II"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kathy Baird",
+    "end_date": "2026-03-12",
+    "first_name": "Kathy",
+    "id": 447,
+    "last_name": "Baird",
+    "start_date": "2024-12-30",
+    "title": "Senate Bills Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Faith Johnson",
+    "end_date": null,
+    "first_name": "Faith",
+    "id": 902,
+    "last_name": "Johnson",
+    "start_date": null,
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Philip Downer",
+    "end_date": null,
+    "first_name": "Philip",
+    "id": 1119,
+    "last_name": "Downer",
+    "start_date": "2024-09-03",
+    "title": "Sr. Software Engineer"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Lynn Staley",
+    "end_date": null,
+    "first_name": "Lynn",
+    "id": 1150,
+    "last_name": "Staley",
+    "start_date": "2025-05-15",
+    "title": "Senate Bills Coordinator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Eric Seidle",
+    "end_date": null,
+    "first_name": "Eric",
+    "id": 1241,
+    "last_name": "Seidle",
+    "start_date": null,
+    "title": "Digital Content Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Mark Yakubovich",
+    "end_date": null,
+    "first_name": "Mark",
+    "id": 1262,
+    "last_name": "Yakubovich",
+    "start_date": null,
+    "title": "Fiscal Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Abbie Cziok",
+    "end_date": null,
+    "first_name": "Abbie",
+    "id": 1263,
+    "last_name": "Cziok",
+    "start_date": "2025-08-18",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Dan Messerli",
+    "end_date": null,
+    "first_name": "Dan",
+    "id": 1264,
+    "last_name": "Messerli",
+    "start_date": "2021-10-18",
+    "title": "Accounting & Payroll Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Seanna Pieper-Jordan",
+    "end_date": null,
+    "first_name": "Seanna",
+    "id": 1285,
+    "last_name": "Pieper-Jordan",
+    "start_date": "2025-06-20",
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Katharine Johnson",
+    "end_date": null,
+    "first_name": "Katharine",
+    "id": 1286,
+    "last_name": "Johnson",
+    "start_date": "2025-06-11",
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Emily McKay",
+    "end_date": null,
+    "first_name": "Emily",
+    "id": 1287,
+    "last_name": "McKay",
+    "start_date": "2025-09-08",
+    "title": "Legislative Attorney "
+  },
+  {
+    "chamber": null,
+    "display_name": "Kyle Schmauch",
+    "end_date": null,
+    "first_name": "Kyle",
+    "id": 1288,
+    "last_name": "Schmauch",
+    "start_date": "2021-05-26",
+    "title": "Senate Majority Aide"
+  },
+  {
+    "chamber": null,
+    "display_name": "Peder Cannon",
+    "end_date": null,
+    "first_name": "Peder",
+    "id": 1289,
+    "last_name": "Cannon",
+    "start_date": "2025-12-15",
+    "title": "Systems Engineer - Linux"
+  },
+  {
+    "chamber": null,
+    "display_name": "Audrey Hinman",
+    "end_date": null,
+    "first_name": "Audrey",
+    "id": 1290,
+    "last_name": "Hinman",
+    "start_date": "2022-08-31",
+    "title": "Operations Services Manager"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Shibu Arens",
+    "end_date": null,
+    "first_name": "Shibu",
+    "id": 1291,
+    "last_name": "Arens",
+    "start_date": "2026-01-29",
+    "title": "House Minority Communications Director "
+  },
+  {
+    "chamber": null,
+    "display_name": "Jerry Howe",
+    "end_date": null,
+    "first_name": "Jerry",
+    "id": 1292,
+    "last_name": "Howe",
+    "start_date": "2022-06-07",
+    "title": "Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Todd Everts",
+    "end_date": null,
+    "first_name": "Todd",
+    "id": 1293,
+    "last_name": "Everts",
+    "start_date": "2011-11-16",
+    "title": "Legal Services Director/Code Commissioner"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jaret Coles",
+    "end_date": null,
+    "first_name": "Jaret",
+    "id": 1294,
+    "last_name": "Coles",
+    "start_date": "2011-11-16",
+    "title": "Deputy Legal Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Julianne Burkhardt",
+    "end_date": null,
+    "first_name": "Julianne",
+    "id": 1295,
+    "last_name": "Burkhardt",
+    "start_date": "2011-11-16",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Joseph Carroll",
+    "end_date": null,
+    "first_name": "Joseph",
+    "id": 1296,
+    "last_name": "Carroll",
+    "start_date": "2018-10-02",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Andria Hardin",
+    "end_date": null,
+    "first_name": "Andria",
+    "id": 1297,
+    "last_name": "Hardin",
+    "start_date": "2022-11-27",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Maddie Krezowski",
+    "end_date": null,
+    "first_name": "Maddie",
+    "id": 1298,
+    "last_name": "Krezowski",
+    "start_date": "2022-06-30",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Alexis Sandru",
+    "end_date": null,
+    "first_name": "Alexis",
+    "id": 1299,
+    "last_name": "Sandru",
+    "start_date": "2012-01-11",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Laura Sankey Keip",
+    "end_date": null,
+    "first_name": "Laura",
+    "id": 1300,
+    "last_name": "Sankey Keip",
+    "start_date": "2012-08-23",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jameson Walker",
+    "end_date": null,
+    "first_name": "Jameson",
+    "id": 1301,
+    "last_name": "Walker",
+    "start_date": "2014-09-16",
+    "title": "Legislative Attorney"
+  },
+  {
+    "chamber": null,
+    "display_name": "Milly Allen",
+    "end_date": null,
+    "first_name": "Milly",
+    "id": 1302,
+    "last_name": "Allen",
+    "start_date": "2021-09-09",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Griffin Burns",
+    "end_date": null,
+    "first_name": "Griffin",
+    "id": 1303,
+    "last_name": "Burns",
+    "start_date": "2024-02-06",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Toni Henneman",
+    "end_date": null,
+    "first_name": "Toni",
+    "id": 1304,
+    "last_name": "Henneman",
+    "start_date": "2018-07-25",
+    "title": "Deputy Research Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jason Mohr",
+    "end_date": null,
+    "first_name": "Jason",
+    "id": 1305,
+    "last_name": "Mohr",
+    "start_date": "2011-11-16",
+    "title": "Legislative Environmental Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Megan Moore",
+    "end_date": null,
+    "first_name": "Megan",
+    "id": 1306,
+    "last_name": "Moore",
+    "start_date": "2011-11-16",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Casey Pallister",
+    "end_date": null,
+    "first_name": "Casey",
+    "id": 1307,
+    "last_name": "Pallister",
+    "start_date": "2022-11-30",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Rebecca Power",
+    "end_date": null,
+    "first_name": "Rebecca",
+    "id": 1308,
+    "last_name": "Power",
+    "start_date": "2021-05-09",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Matthew Weaver",
+    "end_date": null,
+    "first_name": "Matthew",
+    "id": 1309,
+    "last_name": "Weaver",
+    "start_date": "2024-08-21",
+    "title": "Research Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Pad McCracken",
+    "end_date": null,
+    "first_name": "Pad",
+    "id": 1310,
+    "last_name": "McCracken",
+    "start_date": "2012-07-30",
+    "title": "Deputy Research Director"
+  },
+  {
+    "chamber": null,
+    "display_name": "Katharine Russell",
+    "end_date": null,
+    "first_name": "Katharine",
+    "id": 1311,
+    "last_name": "Russell",
+    "start_date": "2026-07-13",
+    "title": "Legislative Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Eric Dietrich",
+    "end_date": null,
+    "first_name": "Eric",
+    "id": 1312,
+    "last_name": "Dietrich",
+    "start_date": "2026-03-17",
+    "title": "Fiscal Analyst I"
+  },
+  {
+    "chamber": null,
+    "display_name": "Alexander Spikes",
+    "end_date": null,
+    "first_name": "Alexander",
+    "id": 1313,
+    "last_name": "Spikes",
+    "start_date": "2022-06-28",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Heather Basinger",
+    "end_date": null,
+    "first_name": "Heather",
+    "id": 1314,
+    "last_name": "Basinger",
+    "start_date": "2020-09-27",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Shana Harrington",
+    "end_date": null,
+    "first_name": "Shana",
+    "id": 1315,
+    "last_name": "Harrington",
+    "start_date": "2014-07-03",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Karl Krempel",
+    "end_date": null,
+    "first_name": "Karl",
+    "id": 1316,
+    "last_name": "Krempel",
+    "start_date": "2014-07-03",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Tara Thompson",
+    "end_date": null,
+    "first_name": "Tara",
+    "id": 1317,
+    "last_name": "Thompson",
+    "start_date": "2024-05-07",
+    "title": "Technical Editor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Stephen Abson",
+    "end_date": null,
+    "first_name": "Stephen",
+    "id": 1318,
+    "last_name": "Abson",
+    "start_date": "2023-09-25",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Ryan Ball",
+    "end_date": null,
+    "first_name": "Ryan",
+    "id": 1319,
+    "last_name": "Ball",
+    "start_date": "2014-09-29",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Lisa Campbell",
+    "end_date": null,
+    "first_name": "Lisa",
+    "id": 1320,
+    "last_name": "Campbell",
+    "start_date": "2022-01-25",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Thomas Castona",
+    "end_date": null,
+    "first_name": "Thomas",
+    "id": 1321,
+    "last_name": "Castona",
+    "start_date": "2014-12-16",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Colin Thomas",
+    "end_date": null,
+    "first_name": "Colin",
+    "id": 1322,
+    "last_name": "Thomas",
+    "start_date": "2023-07-21",
+    "title": "RWS Contractor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Tony Quirini",
+    "end_date": null,
+    "first_name": "Tony",
+    "id": 1323,
+    "last_name": "Quirini",
+    "start_date": "2023-08-16",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Dan Rawson",
+    "end_date": null,
+    "first_name": "Dan",
+    "id": 1324,
+    "last_name": "Rawson",
+    "start_date": "2023-08-28",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Lesli Amundson",
+    "end_date": null,
+    "first_name": "Lesli",
+    "id": 1325,
+    "last_name": "Amundson",
+    "start_date": "2023-03-15",
+    "title": "Senior Business Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Brian Akashaba",
+    "end_date": null,
+    "first_name": "Brian",
+    "id": 1326,
+    "last_name": "Akashaba",
+    "start_date": "2024-01-04",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Cody Boucher",
+    "end_date": null,
+    "first_name": "Cody",
+    "id": 1327,
+    "last_name": "Boucher",
+    "start_date": "2023-11-06",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Danny Church",
+    "end_date": null,
+    "first_name": "Danny",
+    "id": 1328,
+    "last_name": "Church",
+    "start_date": "2025-11-03",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Suzi Jackson",
+    "end_date": null,
+    "first_name": "Suzi",
+    "id": 1329,
+    "last_name": "Jackson",
+    "start_date": "2022-09-12",
+    "title": "Senior Software Engineer UI/UX"
+  },
+  {
+    "chamber": null,
+    "display_name": "Daniel Simser",
+    "end_date": null,
+    "first_name": "Daniel",
+    "id": 1330,
+    "last_name": "Simser",
+    "start_date": "2022-12-22",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Gretchen Tigner",
+    "end_date": null,
+    "first_name": "Gretchen",
+    "id": 1331,
+    "last_name": "Tigner",
+    "start_date": "2018-04-20",
+    "title": "Senior Software Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Thomas Hazen",
+    "end_date": null,
+    "first_name": "Thomas",
+    "id": 1332,
+    "last_name": "Hazen",
+    "start_date": "2026-07-20",
+    "title": "Public Information Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Daniel Kayser",
+    "end_date": null,
+    "first_name": "Daniel",
+    "id": 1333,
+    "last_name": "Kayser",
+    "start_date": "2022-02-16",
+    "title": "Data Analyst"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Michelle Russel",
+    "end_date": null,
+    "first_name": "Michelle",
+    "id": 1334,
+    "last_name": "Russel",
+    "start_date": "2026-11-12",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Caitlyn Sena",
+    "end_date": null,
+    "first_name": "Caitlyn",
+    "id": 1335,
+    "last_name": "Sena",
+    "start_date": "2026-11-30",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Brittany Bury",
+    "end_date": null,
+    "first_name": "Brittany",
+    "id": 1336,
+    "last_name": "Bury",
+    "start_date": "2024-12-23",
+    "title": "House Committee Clerk "
+  },
+  {
+    "chamber": null,
+    "display_name": "Mary Burkholder",
+    "end_date": null,
+    "first_name": "Mary",
+    "id": 1337,
+    "last_name": "Burkholder",
+    "start_date": "2026-11-09",
+    "title": "Assistant Information Desk Supervisor"
+  },
+  {
+    "chamber": null,
+    "display_name": "George Panek",
+    "end_date": null,
+    "first_name": "George",
+    "id": 1338,
+    "last_name": "Panek",
+    "start_date": "2026-12-07",
+    "title": "Senate Bill Status Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Joanne Austin",
+    "end_date": null,
+    "first_name": "Joanne",
+    "id": 1339,
+    "last_name": "Austin",
+    "start_date": "2026-12-11",
+    "title": "House Bills Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Katie Reeves",
+    "end_date": null,
+    "first_name": "Katie",
+    "id": 1340,
+    "last_name": "Reeves",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk "
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Thomas Whitford",
+    "end_date": null,
+    "first_name": "Thomas",
+    "id": 1341,
+    "last_name": "Whitford",
+    "start_date": "2026-12-08",
+    "title": "House Bill Status Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "DJ Smetana",
+    "end_date": null,
+    "first_name": "DJ",
+    "id": 1342,
+    "last_name": "Smetana",
+    "start_date": "2023-04-13",
+    "title": "Database Administrator"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Kathlyn Walker",
+    "end_date": null,
+    "first_name": "Kathlyn",
+    "id": 1343,
+    "last_name": "Walker",
+    "start_date": "2026-12-14",
+    "title": "House Committee Clerk "
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Carol Strizich",
+    "end_date": null,
+    "first_name": "Carol",
+    "id": 1344,
+    "last_name": "Strizich",
+    "start_date": "2026-12-09",
+    "title": "Senate Bills Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Rebekah Walker",
+    "end_date": null,
+    "first_name": "Rebekah",
+    "id": 1345,
+    "last_name": "Walker",
+    "start_date": "2026-12-10",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Macy McCauley",
+    "end_date": null,
+    "first_name": "Macy",
+    "id": 1346,
+    "last_name": "McCauley",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Nanette Whitman-Holmes",
+    "end_date": null,
+    "first_name": "Nanette",
+    "id": 1347,
+    "last_name": "Whitman-Holmes",
+    "start_date": "2026-12-04",
+    "title": "Bills Distribution"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Lorna Mason",
+    "end_date": null,
+    "first_name": "Lorna",
+    "id": 1348,
+    "last_name": "Mason",
+    "start_date": "2026-12-18",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Madison Yablonski",
+    "end_date": null,
+    "first_name": "Madison",
+    "id": 1349,
+    "last_name": "Yablonski",
+    "start_date": "2024-11-29",
+    "title": "Senate Majority Aide"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "George Wolcott",
+    "end_date": null,
+    "first_name": "George",
+    "id": 1350,
+    "last_name": "Wolcott",
+    "start_date": "2021-01-01",
+    "title": "Senate Communications Director - Minority"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Liane Taylor",
+    "end_date": null,
+    "first_name": "Liane",
+    "id": 1351,
+    "last_name": "Taylor",
+    "start_date": "2026-12-21",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Samuel Rudig",
+    "end_date": null,
+    "first_name": "Samuel",
+    "id": 1352,
+    "last_name": "Rudig",
+    "start_date": "2026-12-21",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Thomas Stockton",
+    "end_date": null,
+    "first_name": "Thomas",
+    "id": 1353,
+    "last_name": "Stockton",
+    "start_date": "2026-11-04",
+    "title": "Senate Assistant Sergeant at Arms"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Karolyne Redding",
+    "end_date": null,
+    "first_name": "Karolyne",
+    "id": 1354,
+    "last_name": "Redding",
+    "start_date": "2026-10-28",
+    "title": "Purchasing Clerk"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Christine Preheim",
+    "end_date": null,
+    "first_name": "Christine",
+    "id": 1355,
+    "last_name": "Preheim",
+    "start_date": "2026-12-22",
+    "title": "Senate Committee Aide Lead"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Darlis Nordhagen",
+    "end_date": null,
+    "first_name": "Darlis",
+    "id": 1356,
+    "last_name": "Nordhagen",
+    "start_date": "2026-11-30",
+    "title": "Page Supervisor"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jo Oblander",
+    "end_date": null,
+    "first_name": "Jo",
+    "id": 1357,
+    "last_name": "Oblander",
+    "start_date": "2026-12-21",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Kevin McSpadden",
+    "end_date": null,
+    "first_name": "Kevin",
+    "id": 1358,
+    "last_name": "McSpadden",
+    "start_date": "2026-12-21",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Lisa Jobe",
+    "end_date": null,
+    "first_name": "Lisa",
+    "id": 1359,
+    "last_name": "Jobe",
+    "start_date": "2026-12-21",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Rhonda Knudsen",
+    "end_date": null,
+    "first_name": "Rhonda",
+    "id": 1360,
+    "last_name": "Knudsen",
+    "start_date": "2026-12-03",
+    "title": "Senate Majority Aide"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Dawn Hagedorn",
+    "end_date": null,
+    "first_name": "Dawn",
+    "id": 1361,
+    "last_name": "Hagedorn",
+    "start_date": "2026-12-21",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Bruce Holmes",
+    "end_date": null,
+    "first_name": "Bruce",
+    "id": 1362,
+    "last_name": "Holmes",
+    "start_date": "2025-05-14",
+    "title": "Senate Sgt at Arms"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Aileen Gleizer",
+    "end_date": null,
+    "first_name": "Aileen",
+    "id": 1363,
+    "last_name": "Gleizer",
+    "start_date": "2026-12-18",
+    "title": "Minority Chief of Staff"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Elisabeth Guinard",
+    "end_date": null,
+    "first_name": "Elisabeth",
+    "id": 1364,
+    "last_name": "Guinard",
+    "start_date": "2026-12-21",
+    "title": "Senate Committee Secretary"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Vitoria Renate",
+    "end_date": null,
+    "first_name": "Vitoria",
+    "id": 1365,
+    "last_name": "Renate",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Michele Cushman",
+    "end_date": null,
+    "first_name": "Michele",
+    "id": 1366,
+    "last_name": "Cushman",
+    "start_date": "2026-12-19",
+    "title": "Senate Amendments Coordinator"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Inara Naranjo",
+    "end_date": null,
+    "first_name": "Inara",
+    "id": 1367,
+    "last_name": "Naranjo",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Danielle O'Malley",
+    "end_date": null,
+    "first_name": "Danielle",
+    "id": 1368,
+    "last_name": "O'Malley",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Connor Munis",
+    "end_date": null,
+    "first_name": "Connor",
+    "id": 1369,
+    "last_name": "Munis",
+    "start_date": "2026-12-03",
+    "title": "House Minority Staff"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Brad Murfitt",
+    "end_date": null,
+    "first_name": "Brad",
+    "id": 1370,
+    "last_name": "Murfitt",
+    "start_date": "2014-12-12",
+    "title": "House Sergeant at Arms"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Terry Myhre",
+    "end_date": null,
+    "first_name": "Terry",
+    "id": 1371,
+    "last_name": "Myhre",
+    "start_date": "2026-10-29",
+    "title": "Assistant Sergeant at Arms"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Joan Krywaruchka",
+    "end_date": null,
+    "first_name": "Joan",
+    "id": 1372,
+    "last_name": "Krywaruchka",
+    "start_date": "2026-12-08",
+    "title": "House Bills Distribution Coordinator"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Teresa Merriman",
+    "end_date": null,
+    "first_name": "Teresa",
+    "id": 1373,
+    "last_name": "Merriman",
+    "start_date": "2026-11-23",
+    "title": "House Page Supervisor"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Savannah Meyers",
+    "end_date": null,
+    "first_name": "Savannah",
+    "id": 1374,
+    "last_name": "Meyers",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Brittany Hash",
+    "end_date": null,
+    "first_name": "Brittany",
+    "id": 1375,
+    "last_name": "Hash",
+    "start_date": "2026-12-10",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Claire Horton",
+    "end_date": null,
+    "first_name": "Claire",
+    "id": 1376,
+    "last_name": "Horton",
+    "start_date": "2026-12-14",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Joey Klein",
+    "end_date": null,
+    "first_name": "Joey",
+    "id": 1377,
+    "last_name": "Klein",
+    "start_date": "2026-10-27",
+    "title": "House Sergeant Staff"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Isaiah Kopczuk",
+    "end_date": null,
+    "first_name": "Isaiah",
+    "id": 1378,
+    "last_name": "Kopczuk",
+    "start_date": "2026-12-03",
+    "title": "House Reading Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Wendy Adamson",
+    "end_date": null,
+    "first_name": "Wendy",
+    "id": 1379,
+    "last_name": "Adamson",
+    "start_date": "2026-12-19",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Scarlett Brandt",
+    "end_date": null,
+    "first_name": "Scarlett",
+    "id": 1380,
+    "last_name": "Brandt",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Bruce Campbell",
+    "end_date": null,
+    "first_name": "Bruce",
+    "id": 1381,
+    "last_name": "Campbell",
+    "start_date": "2026-03-25",
+    "title": "House Assisstant Sgt at Arms"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Logan Colberg",
+    "end_date": null,
+    "first_name": "Logan",
+    "id": 1382,
+    "last_name": "Colberg",
+    "start_date": "2026-12-16",
+    "title": "House Committee Clerk/Bills Coordinator"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Katie Fruits",
+    "end_date": null,
+    "first_name": "Katie",
+    "id": 1383,
+    "last_name": "Fruits",
+    "start_date": "2026-11-24",
+    "title": "Majority Aide"
+  },
+  {
+    "chamber": null,
+    "display_name": "Cyndie Lockett",
+    "end_date": null,
+    "first_name": "Cyndie",
+    "id": 1384,
+    "last_name": "Lockett",
+    "start_date": "2011-11-16",
+    "title": "Technical Support Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Maia Zelenak",
+    "end_date": null,
+    "first_name": "Maia",
+    "id": 1385,
+    "last_name": "Zelenak",
+    "start_date": "2024-10-15",
+    "title": "Budget & Accounting Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kenneth Varns",
+    "end_date": null,
+    "first_name": "Kenneth",
+    "id": 1386,
+    "last_name": "Varns",
+    "start_date": "2023-12-11",
+    "title": "Legal Counsel"
+  },
+  {
+    "chamber": null,
+    "display_name": "Valerie Tummarello",
+    "end_date": null,
+    "first_name": "Valerie",
+    "id": 1387,
+    "last_name": "Tummarello",
+    "start_date": "2025-09-29",
+    "title": "Associate Financial-Compliance Auditor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Peter Schaefer",
+    "end_date": null,
+    "first_name": "Peter",
+    "id": 1388,
+    "last_name": "Schaefer",
+    "start_date": "2026-02-18",
+    "title": "Budget and Accounting Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Michael Schneider",
+    "end_date": null,
+    "first_name": "Michael",
+    "id": 1389,
+    "last_name": "Schneider",
+    "start_date": "2020-12-14",
+    "title": "Technical Support Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Tracey Riley",
+    "end_date": null,
+    "first_name": "Tracey",
+    "id": 1390,
+    "last_name": "Riley",
+    "start_date": "2025-06-17",
+    "title": "Associate Financial-Compliance Auditor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Taylor Plant",
+    "end_date": null,
+    "first_name": "Taylor",
+    "id": 1391,
+    "last_name": "Plant",
+    "start_date": "2020-12-15",
+    "title": "Payroll Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Mark Rabin",
+    "end_date": null,
+    "first_name": "Mark",
+    "id": 1392,
+    "last_name": "Rabin",
+    "start_date": "2026-10-01",
+    "title": "IT Vote Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Mridul Mishra",
+    "end_date": null,
+    "first_name": "Mridul",
+    "id": 1393,
+    "last_name": "Mishra",
+    "start_date": "2025-09-15",
+    "title": "Associate Management & Program Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Daniel Malone",
+    "end_date": null,
+    "first_name": "Daniel",
+    "id": 1394,
+    "last_name": "Malone",
+    "start_date": "2025-08-20",
+    "title": "Associate Management & Program Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kyle Miller",
+    "end_date": null,
+    "first_name": "Kyle",
+    "id": 1395,
+    "last_name": "Miller",
+    "start_date": "2023-06-22",
+    "title": "Data Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Ayden Kron",
+    "end_date": null,
+    "first_name": "Ayden",
+    "id": 1396,
+    "last_name": "Kron",
+    "start_date": "2024-12-13",
+    "title": "Technical Support Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Angus Maciver",
+    "end_date": null,
+    "first_name": "Angus",
+    "id": 1397,
+    "last_name": "Maciver",
+    "start_date": "2011-11-16",
+    "title": "Legislative Auditor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Traven Hoyt",
+    "end_date": null,
+    "first_name": "Traven",
+    "id": 1398,
+    "last_name": "Hoyt",
+    "start_date": "2026-08-17",
+    "title": "Network Administrator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jessica James",
+    "end_date": null,
+    "first_name": "Jessica",
+    "id": 1399,
+    "last_name": "James",
+    "start_date": "2017-10-10",
+    "title": "AV Systems Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Dustin Gerky",
+    "end_date": null,
+    "first_name": "Dustin",
+    "id": 1400,
+    "last_name": "Gerky",
+    "start_date": "2026-09-15",
+    "title": "Network Administrator"
+  },
+  {
+    "chamber": null,
+    "display_name": "Dale Gow",
+    "end_date": null,
+    "first_name": "Dale",
+    "id": 1401,
+    "last_name": "Gow",
+    "start_date": "2011-11-16",
+    "title": "Chief Information Officer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Nolan Harris",
+    "end_date": null,
+    "first_name": "Nolan",
+    "id": 1402,
+    "last_name": "Harris",
+    "start_date": "2026-08-05",
+    "title": "Contract & Procurement Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Sky Foster",
+    "end_date": null,
+    "first_name": "Sky",
+    "id": 1403,
+    "last_name": "Foster",
+    "start_date": "2019-08-08",
+    "title": "Deputy CIO, Enterprise Infrastructure Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Solomon Garza",
+    "end_date": null,
+    "first_name": "Solomon",
+    "id": 1404,
+    "last_name": "Garza",
+    "start_date": "2026-09-01",
+    "title": "Technical Support Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jessica Curtis",
+    "end_date": null,
+    "first_name": "Jessica",
+    "id": 1405,
+    "last_name": "Curtis",
+    "start_date": "2013-07-25",
+    "title": "Financial-Compliance Audit Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Timothy Danforth",
+    "end_date": null,
+    "first_name": "Timothy",
+    "id": 1406,
+    "last_name": "Danforth",
+    "start_date": "2022-12-26",
+    "title": "Systems Engineer - Linux"
+  },
+  {
+    "chamber": null,
+    "display_name": "Weston Decker",
+    "end_date": null,
+    "first_name": "Weston",
+    "id": 1407,
+    "last_name": "Decker",
+    "start_date": "2026-01-06",
+    "title": "Associate Information Technology Auditor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Jennifer Erdahl",
+    "end_date": null,
+    "first_name": "Jennifer",
+    "id": 1408,
+    "last_name": "Erdahl",
+    "start_date": "2011-11-16",
+    "title": "CPA, Financial-Compliance Audit Manager"
+  },
+  {
+    "chamber": null,
+    "display_name": "Joel Beckham",
+    "end_date": null,
+    "first_name": "Joel",
+    "id": 1409,
+    "last_name": "Beckham",
+    "start_date": "2026-05-12",
+    "title": "Associate Financial-Compliance Auditor"
+  },
+  {
+    "chamber": null,
+    "display_name": "Tammy Berkas",
+    "end_date": null,
+    "first_name": "Tammy",
+    "id": 1410,
+    "last_name": "Berkas",
+    "start_date": "2022-11-04",
+    "title": "Accountant"
+  },
+  {
+    "chamber": null,
+    "display_name": "Amy Carlson",
+    "end_date": null,
+    "first_name": "Amy",
+    "id": 1411,
+    "last_name": "Carlson",
+    "start_date": "2011-11-16",
+    "title": "Director, Legislative Fiscal Division"
+  },
+  {
+    "chamber": null,
+    "display_name": "Tiffany Cox",
+    "end_date": null,
+    "first_name": "Tiffany",
+    "id": 1412,
+    "last_name": "Cox",
+    "start_date": "2025-07-15",
+    "title": "Purchasing Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Brady Aldrich",
+    "end_date": null,
+    "first_name": "Brady",
+    "id": 1413,
+    "last_name": "Aldrich",
+    "start_date": "2025-02-18",
+    "title": "AV Engineer"
+  },
+  {
+    "chamber": null,
+    "display_name": "Sara Amish",
+    "end_date": null,
+    "first_name": "Sara",
+    "id": 1414,
+    "last_name": "Amish",
+    "start_date": "2026-08-25",
+    "title": "Associate Management & Program Analyst"
+  },
+  {
+    "chamber": null,
+    "display_name": "Ken Bagg",
+    "end_date": null,
+    "first_name": "Ken",
+    "id": 1415,
+    "last_name": "Bagg",
+    "start_date": "2015-04-22",
+    "title": "Network Administrator"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Nancy Roberson",
+    "end_date": null,
+    "first_name": "Nancy",
+    "id": 1416,
+    "last_name": "Roberson",
+    "start_date": "2026-12-24",
+    "title": "House Committee Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kris Wilkinson",
+    "end_date": null,
+    "first_name": "Kris",
+    "id": 1417,
+    "last_name": "Wilkinson",
+    "start_date": "2026-01-28",
+    "title": "Senior Fiscal Analyst"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Julie Lowry-Sheridan",
+    "end_date": null,
+    "first_name": "Julie",
+    "id": 1418,
+    "last_name": "Lowry-Sheridan",
+    "start_date": "2026-12-23",
+    "title": "IT Vote Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Fig Spady",
+    "end_date": null,
+    "first_name": "Fig",
+    "id": 1419,
+    "last_name": "Spady",
+    "start_date": "2026-12-29",
+    "title": "Information Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Elizabeth Cobb",
+    "end_date": null,
+    "first_name": "Elizabeth",
+    "id": 1420,
+    "last_name": "Cobb",
+    "start_date": "2026-12-28",
+    "title": "Information Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kathleen Robinson-Rybar",
+    "end_date": null,
+    "first_name": "Kathleen",
+    "id": 1421,
+    "last_name": "Robinson-Rybar",
+    "start_date": "2026-12-29",
+    "title": "Information Specialist"
+  },
+  {
+    "chamber": null,
+    "display_name": "Grayson Bonilla",
+    "end_date": null,
+    "first_name": "Grayson",
+    "id": 1422,
+    "last_name": "Bonilla",
+    "start_date": "2026-12-28",
+    "title": "Bill Processing Clerk"
+  },
+  {
+    "chamber": null,
+    "display_name": "Kymberly Fadden",
+    "end_date": null,
+    "first_name": "Kymberly",
+    "id": 1423,
+    "last_name": "Fadden",
+    "start_date": "2026-12-28",
+    "title": "Receptionist"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Tabitha Manriquez",
+    "end_date": null,
+    "first_name": "Tabitha",
+    "id": 1424,
+    "last_name": "Manriquez",
+    "start_date": "2026-12-23",
+    "title": "Secretary to the President"
+  },
+  {
+    "chamber": null,
+    "display_name": "Patricia Hartman",
+    "end_date": null,
+    "first_name": "Patricia",
+    "id": 1425,
+    "last_name": "Hartman",
+    "start_date": "2026-12-21",
+    "title": "Bill Processing Clerk"
+  }
+]

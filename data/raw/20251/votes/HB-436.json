@@ -1,0 +1,281 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 67,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 436",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-02-20T16:35:25",
+    "id": 1663,
+    "motion": "do_pass_as_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 67,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 436",
+    "bill_status_id": 41652,
+    "chamber": "HOUSE",
+    "date": "2025-02-20T16:40:06",
+    "id": 1664,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 67,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 6,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 61,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 158,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 178,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 197,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 226,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 66,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 237,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 227,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 241,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 134,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 84,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 225,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 96,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 140,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 100,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 174,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 71,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 27,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "HB 436",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-02-20T16:33:12",
+    "id": 3713,
+    "motion": "be_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

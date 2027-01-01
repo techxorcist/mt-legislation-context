@@ -1,0 +1,116 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 161,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 91,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 39,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 97,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 17,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 88,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 150,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 128,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 101,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 559",
+    "bill_status_id": null,
+    "chamber": "SENATE",
+    "date": "2025-04-02T18:11:19",
+    "id": 5500,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 39,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 88,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 97,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 150,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 17,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 91,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 101,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 161,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 128,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 559",
+    "bill_status_id": 67556,
+    "chamber": "SENATE",
+    "date": "2025-04-02T18:12:50",
+    "id": 5501,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

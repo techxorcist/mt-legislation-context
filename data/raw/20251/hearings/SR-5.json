@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SR 5",
+    "committee_id": 2,
+    "committee_name": "(S) Rules",
+    "date": "2025-02-20T10:00:00",
+    "id": 1313,
+    "location": "Room 317 B, C",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SR 5",
+    "committee_id": 2,
+    "committee_name": "(S) Rules",
+    "date": "2025-01-18T15:00:00",
+    "id": 1418,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  }
+]

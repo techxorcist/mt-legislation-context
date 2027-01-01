@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SJ 28",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-04-09T07:00:00",
+    "id": 3414,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SJ 28",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-04-24T11:30:00",
+    "id": 3753,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

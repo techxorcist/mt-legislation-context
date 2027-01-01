@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 901",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-04-01T15:00:00",
+    "id": 3048,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 901",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-04-11T15:00:00",
+    "id": 3413,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 76",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-01-13T15:00:00",
+    "id": 191,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 76",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-02-03T15:00:00",
+    "id": 809,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

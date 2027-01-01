@@ -1,0 +1,669 @@
+[
+ {
+  "stratum": "random",
+  "bill_key": "HB 748",
+  "version_label": "1",
+  "text_path": "text/20251/HB-748/bill_text/HB0748_1.md",
+  "amend": [
+   "16-12-515"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 438",
+  "version_label": "1",
+  "text_path": "text/20251/HB-438/bill_text/HB0438_1.md",
+  "amend": [
+   "37-11-101",
+   "37-15-102",
+   "37-24-103",
+   "37-36-101",
+   "37-36-201"
+  ],
+  "repeal": [
+   "2-15-1739",
+   "2-15-1748",
+   "2-15-1749",
+   "2-15-1771",
+   "37-11-201",
+   "37-11-203",
+   "37-11-307",
+   "37-15-201",
+   "37-15-202",
+   "37-15-203",
+   "37-24-102",
+   "37-24-201",
+   "37-24-202",
+   "37-24-203",
+   "37-24-310",
+   "37-36-102",
+   "37-36-202"
+  ]
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 326",
+  "version_label": "1",
+  "text_path": "text/20251/HB-326/bill_text/HB0326_1.md",
+  "amend": [
+   "15-35-103"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 618",
+  "version_label": "1",
+  "text_path": "text/20251/HB-618/bill_text/HB0618_1.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 121",
+  "version_label": "1",
+  "text_path": "text/20251/SB-121/bill_text/SB0121_1.md",
+  "amend": [
+   "2-3-102",
+   "2-3-104",
+   "76-2-310",
+   "76-4-125",
+   "76-4-127",
+   "76-25-104",
+   "76-25-301",
+   "76-25-503"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 92",
+  "version_label": "1",
+  "text_path": "text/20251/HB-92/bill_text/HB0092_1.md",
+  "amend": [
+   "16-1-302",
+   "16-3-233",
+   "16-3-301",
+   "16-4-414",
+   "16-4-801"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 309",
+  "version_label": "2",
+  "text_path": "text/20251/HB-309/bill_text/HB0309_2.md",
+  "amend": [
+   "13-38-202"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 278",
+  "version_label": "2",
+  "text_path": "text/20251/SB-278/bill_text/SB0278_2.md",
+  "amend": [
+   "20-7-1503",
+   "20-7-1506",
+   "20-9-327"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 298",
+  "version_label": "1",
+  "text_path": "text/20251/HB-298/bill_text/HB0298_1.md",
+  "amend": [
+   "16-12-301"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 360",
+  "version_label": "1",
+  "text_path": "text/20251/HB-360/bill_text/HB0360_1.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 490",
+  "version_label": "1",
+  "text_path": "text/20251/HB-490/bill_text/HB0490_1.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 700",
+  "version_label": "1",
+  "text_path": "text/20251/HB-700/bill_text/HB0700_1.md",
+  "amend": [
+   "19-2-409",
+   "19-3-109",
+   "19-5-106",
+   "19-6-107",
+   "19-7-106",
+   "19-8-106",
+   "19-9-109",
+   "19-13-111",
+   "19-17-117",
+   "19-20-111"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 791",
+  "version_label": "2",
+  "text_path": "text/20251/HB-791/bill_text/HB0791_2.md",
+  "amend": [
+   "27-30-101",
+   "27-30-204"
+  ],
+  "repeal": [
+   "27-30-102",
+   "27-30-103",
+   "27-30-104",
+   "27-30-105",
+   "27-30-201",
+   "27-30-202",
+   "27-30-203",
+   "27-30-301",
+   "27-30-302"
+  ]
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 546",
+  "version_label": "1",
+  "text_path": "text/20251/HB-546/bill_text/HB0546_1.md",
+  "amend": [
+   "53-1-216"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 657",
+  "version_label": "1",
+  "text_path": "text/20251/HB-657/bill_text/HB0657_1.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 619",
+  "version_label": "1",
+  "text_path": "text/20251/HB-619/bill_text/HB0619_1.md",
+  "amend": [
+   "15-8-111",
+   "15-8-511",
+   "35-2-525",
+   "70-17-212",
+   "70-17-901",
+   "70-20-501",
+   "76-2-305",
+   "76-3-203",
+   "76-4-111",
+   "76-4-127",
+   "76-25-402"
+  ],
+  "repeal": [
+   "70-23-101",
+   "70-23-102",
+   "70-23-103",
+   "70-23-301",
+   "70-23-302",
+   "70-23-303",
+   "70-23-304",
+   "70-23-305",
+   "70-23-306",
+   "70-23-307",
+   "70-23-308",
+   "70-23-309",
+   "70-23-401",
+   "70-23-402",
+   "70-23-403",
+   "70-23-404",
+   "70-23-405",
+   "70-23-501",
+   "70-23-502",
+   "70-23-503",
+   "70-23-504",
+   "70-23-505",
+   "70-23-506",
+   "70-23-507",
+   "70-23-601",
+   "70-23-602",
+   "70-23-603",
+   "70-23-604",
+   "70-23-605",
+   "70-23-606",
+   "70-23-607",
+   "70-23-608",
+   "70-23-609",
+   "70-23-610",
+   "70-23-611",
+   "70-23-612",
+   "70-23-613",
+   "70-23-801",
+   "70-23-802",
+   "70-23-803",
+   "70-23-804",
+   "70-23-805",
+   "70-23-806",
+   "70-23-901",
+   "70-23-902",
+   "70-23-1101",
+   "70-23-1102",
+   "70-23-1103",
+   "70-23-1104",
+   "70-23-1105"
+  ]
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 509",
+  "version_label": "1",
+  "text_path": "text/20251/HB-509/bill_text/HB0509_1.md",
+  "amend": [
+   "20-4-503",
+   "20-4-504",
+   "20-4-505"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 63",
+  "version_label": "1",
+  "text_path": "text/20251/SB-63/bill_text/SB0063_1.md",
+  "amend": [
+   "87-6-401"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 521",
+  "version_label": "2",
+  "text_path": "text/20251/HB-521/bill_text/HB0521_2.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 371",
+  "version_label": "2",
+  "text_path": "text/20251/HB-371/bill_text/HB0371_2.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 41",
+  "version_label": "2",
+  "text_path": "text/20251/SB-41/bill_text/SB0041_2.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 326",
+  "version_label": "1",
+  "text_path": "text/20251/SB-326/bill_text/SB0326_1.md",
+  "amend": [
+   "15-31-1002",
+   "15-31-1003",
+   "15-31-1004",
+   "15-31-1007",
+   "15-31-1009",
+   "15-31-1010"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 284",
+  "version_label": "X",
+  "text_path": "text/20251/HB-284/bill_text/HB0284_X.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 479",
+  "version_label": "1",
+  "text_path": "text/20251/HB-479/bill_text/HB0479_1.md",
+  "amend": [
+   "13-10-201",
+   "13-10-211",
+   "13-14-112"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 218",
+  "version_label": "1",
+  "text_path": "text/20251/HB-218/bill_text/HB0218_1.md",
+  "amend": [
+   "37-10-101",
+   "37-10-302"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 308",
+  "version_label": "2",
+  "text_path": "text/20251/SB-308/bill_text/SB0308_2.md",
+  "amend": [
+   "39-71-118",
+   "39-71-701",
+   "39-71-702",
+   "39-71-703",
+   "39-71-721"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 78",
+  "version_label": "X",
+  "text_path": "text/20251/SB-78/bill_text/SB0078_X.md",
+  "amend": [
+   "81-9-112"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "SB 184",
+  "version_label": "X",
+  "text_path": "text/20251/SB-184/bill_text/SB0184_X.md",
+  "amend": [
+   "13-38-201"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 547",
+  "version_label": "2",
+  "text_path": "text/20251/HB-547/bill_text/HB0547_2.md",
+  "amend": [
+   "7-3-1345"
+  ],
+  "repeal": [
+   "7-33-2110",
+   "7-33-2316"
+  ]
+ },
+ {
+  "stratum": "random",
+  "bill_key": "HB 395",
+  "version_label": "1",
+  "text_path": "text/20251/HB-395/bill_text/HB0395_1.md",
+  "amend": [
+   "13-1-101",
+   "46-14-312",
+   "53-21-102",
+   "53-21-127",
+   "53-21-181",
+   "53-21-197"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 236",
+  "version_label": "2",
+  "text_path": "text/20251/HB-236/bill_text/HB0236_2.md",
+  "amend": [
+   "46-14-202"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 944",
+  "version_label": "3",
+  "text_path": "text/20251/HB-944/bill_text/HB0944_3.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 863",
+  "version_label": "2",
+  "text_path": "text/20251/HB-863/bill_text/HB0863_2.md",
+  "amend": [
+   "2-15-1808",
+   "15-30-2512",
+   "15-65-121",
+   "17-7-102"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 936",
+  "version_label": "2",
+  "text_path": "text/20251/HB-936/bill_text/HB0936_2.md",
+  "amend": [
+   "50-1-119"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 939",
+  "version_label": "2",
+  "text_path": "text/20251/HB-939/bill_text/HB0939_2.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "SB 409",
+  "version_label": "3",
+  "text_path": "text/20251/SB-409/bill_text/SB0409_3.md",
+  "amend": [
+   "15-65-121",
+   "44-4-1505",
+   "44-4-1506"
+  ],
+  "repeal": [
+   "90-1-122"
+  ]
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "SB 174",
+  "version_label": "3",
+  "text_path": "text/20251/SB-174/bill_text/SB0174_3.md",
+  "amend": [
+   "76-3-103",
+   "76-3-504",
+   "76-3-621",
+   "76-8-101",
+   "76-8-103",
+   "76-8-107"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 876",
+  "version_label": "2",
+  "text_path": "text/20251/HB-876/bill_text/HB0876_2.md",
+  "amend": [],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 155",
+  "version_label": "4",
+  "text_path": "text/20251/HB-155/bill_text/HB0155_4.md",
+  "amend": [
+   "15-6-133",
+   "15-6-134",
+   "15-6-143"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 235",
+  "version_label": "3",
+  "text_path": "text/20251/HB-235/bill_text/HB0235_3.md",
+  "amend": [
+   "61-14-101"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "SB 494",
+  "version_label": "2",
+  "text_path": "text/20251/SB-494/bill_text/SB0494_2.md",
+  "amend": [
+   "13-1-303"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "strike_markup",
+  "bill_key": "HB 406",
+  "version_label": "3",
+  "text_path": "text/20251/HB-406/bill_text/HB0406_3.md",
+  "amend": [
+   "13-10-211",
+   "20-3-305",
+   "20-20-201",
+   "20-20-401"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "HB 611",
+  "version_label": "X",
+  "text_path": "text/20251/HB-611/bill_text/HB0611_X.md",
+  "amend": [
+   "2-16-405"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "HB 504",
+  "version_label": "X",
+  "text_path": "text/20251/HB-504/bill_text/HB0504_X.md",
+  "amend": [
+   "2-15-3112"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "HB 66",
+  "version_label": "X",
+  "text_path": "text/20251/HB-66/bill_text/HB0066_X.md",
+  "amend": [
+   "10-1-104"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "HB 477",
+  "version_label": "X",
+  "text_path": "text/20251/HB-477/bill_text/HB0477_X.md",
+  "amend": [
+   "75-10-117"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "HB 757",
+  "version_label": "X",
+  "text_path": "text/20251/HB-757/bill_text/HB0757_X.md",
+  "amend": [
+   "22-2-302"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "HB 620",
+  "version_label": "X",
+  "text_path": "text/20251/HB-620/bill_text/HB0620_X.md",
+  "amend": [
+   "28-2-724"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "SB 560",
+  "version_label": "2",
+  "text_path": "text/20251/SB-560/bill_text/SB0560_2.md",
+  "amend": [
+   "50-5-101",
+   "50-5-121"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "SB 209",
+  "version_label": "1",
+  "text_path": "text/20251/SB-209/bill_text/SB0209_1.md",
+  "amend": [
+   "76-6-103",
+   "76-6-104",
+   "76-6-202",
+   "76-6-203",
+   "76-6-208"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "SB 535",
+  "version_label": "3",
+  "text_path": "text/20251/SB-535/bill_text/SB0535_3.md",
+  "amend": [
+   "33-1-102",
+   "50-5-101",
+   "50-12-102",
+   "50-12-103",
+   "50-12-104",
+   "50-12-105",
+   "50-12-106",
+   "50-12-107",
+   "50-12-108",
+   "50-12-109"
+  ],
+  "repeal": []
+ },
+ {
+  "stratum": "title_silent",
+  "bill_key": "SB 564",
+  "version_label": "2",
+  "text_path": "text/20251/SB-564/bill_text/SB0564_2.md",
+  "amend": [
+   "18-4-126"
+  ],
+  "repeal": []
+ }
+]

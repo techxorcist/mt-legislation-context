@@ -1,0 +1,3028 @@
+[
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "1",
+  "id": 5,
+  "name": "(LC) Drafter Assigned",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "4",
+  "id": 8,
+  "name": "(LC) Draft Taken Off Hold",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "8",
+  "id": 12,
+  "name": "(LC) Draft On Hold",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "12",
+  "id": 14,
+  "name": "(LC) Draft in Legal Review",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "13",
+  "id": 15,
+  "name": "(LC) Draft in Edit",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "17",
+  "id": 19,
+  "name": "(LC) Draft in Input/Proofing",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "18",
+  "id": 20,
+  "name": "(LC) Draft in Final Drafter Review",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "22",
+  "id": 24,
+  "name": "(LC) Draft Ready for Delivery",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "23",
+  "id": 25,
+  "name": "(LC) Draft Delivered to Requester",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 10,
+   "description": "Drafting",
+   "id": 2,
+   "sortOrder": 1
+  },
+  "chamber": "HOUSE",
+  "code": "24",
+  "id": 26,
+  "name": "(LC) Draft in Assembly",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "30",
+  "id": 32,
+  "name": "(LC) Draft Canceled",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "40",
+  "id": 42,
+  "name": "(LC) Draft Died in Process",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "48",
+  "id": 49,
+  "name": "(S) Fiscal Note Unsigned",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "49",
+  "id": 50,
+  "name": "(S) Fiscal Impact Unchanged",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 20,
+   "description": "In First House--Introduced",
+   "id": 3,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "100",
+  "id": 52,
+  "name": "(S) Introduced",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 20,
+   "description": "In First House--Introduced",
+   "id": 3,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "101",
+  "id": 53,
+  "name": "(S) 1st Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "102",
+  "id": 54,
+  "name": "(S) Referred to Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "105",
+  "id": 57,
+  "name": "(S) Fiscal Note Requested",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "106",
+  "id": 58,
+  "name": "(S) Fiscal Note Received",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "107",
+  "id": 59,
+  "name": "(S) Fiscal Note Printed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "108",
+  "id": 60,
+  "name": "(S) Sponsor Rebuttal to Fiscal Note Requested",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "109",
+  "id": 61,
+  "name": "(S) Sponsor Rebuttal to Fiscal Note Received",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "110",
+  "id": 62,
+  "name": "(S) Sponsor Rebuttal to Fiscal Note Printed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "112",
+  "id": 64,
+  "name": "(S) Hearing",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "114",
+  "id": 66,
+  "name": "(S) Hearing Canceled",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "116",
+  "id": 68,
+  "name": "(S) Committee Executive Action",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 25,
+   "description": "In First House Committee--Tabled",
+   "id": 4,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "124",
+  "id": 76,
+  "name": "(S) Tabled in Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "126",
+  "id": 78,
+  "name": "(S) Taken from Table in Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "128",
+  "id": 80,
+  "name": "(S) Rereferred to Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 40,
+   "description": "In First House--Out of Committee",
+   "id": 6,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "130",
+  "id": 82,
+  "name": "(S) Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "139",
+  "id": 91,
+  "name": "(S) Adverse Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 40,
+   "description": "In First House--Out of Committee",
+   "id": 6,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "149",
+  "id": 100,
+  "name": "(S) Take from Committee; Place on 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "151",
+  "id": 102,
+  "name": "(S) Reconsidered Previous Action",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "153",
+  "id": 104,
+  "name": "(S) Scheduled for 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "155",
+  "id": 106,
+  "name": "(S) 2nd Reading Pass Consideration",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 50,
+   "description": "First Chamber 2nd Reading Process",
+   "id": 7,
+   "sortOrder": 3
+  },
+  "chamber": "SENATE",
+  "code": "156",
+  "id": 107,
+  "name": "(S) 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "174",
+  "id": 125,
+  "name": "(S) 2nd Reading Indefinitely Postponed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "SENATE",
+  "code": "186",
+  "id": 136,
+  "name": "(S) Taken from 2nd Reading; Rereferred to Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "194",
+  "id": 144,
+  "name": "(S) Scheduled for 3rd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "195",
+  "id": 145,
+  "name": "(S) 3rd Reading Pass Consideration",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 60,
+   "description": "First Chamber 3rd Reading Process",
+   "id": 8,
+   "sortOrder": 4
+  },
+  "chamber": "SENATE",
+  "code": "196",
+  "id": 146,
+  "name": "(S) 3rd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 40,
+   "description": "In First House--Out of Committee",
+   "id": 6,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "200",
+  "id": 149,
+  "name": "(S) Taken from 3rd Reading; Placed on 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 70,
+   "description": "Transmitted to Second House",
+   "id": 9,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "205",
+  "id": 154,
+  "name": "(S) Transmitted to House",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "SENATE",
+  "code": "206",
+  "id": 155,
+  "name": "(S) Returned to House",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 120,
+   "description": "Returned to First House with Second House Amendments",
+   "id": 15,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "208",
+  "id": 157,
+  "name": "(S) Returned to House with Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 130,
+   "description": "In Process to Consider Second House Amendments",
+   "id": 16,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "210",
+  "id": 159,
+  "name": "(S) 2nd Reading House Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 130,
+   "description": "In Process to Consider Second House Amendments",
+   "id": 16,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "214",
+  "id": 163,
+  "name": "(S) 3rd Reading House Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "SENATE",
+  "code": "217",
+  "id": 166,
+  "name": "(S) Conference Committee Appointed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "SENATE",
+  "code": "219",
+  "id": 168,
+  "name": "(S) 2nd Reading Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "SENATE",
+  "code": "223",
+  "id": 172,
+  "name": "(S) 3rd Reading Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "SENATE",
+  "code": "227",
+  "id": 176,
+  "name": "(S) Free Conference Committee Appointed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "SENATE",
+  "code": "229",
+  "id": 178,
+  "name": "(S) 2nd Reading Free Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "SENATE",
+  "code": "233",
+  "id": 182,
+  "name": "(S) 3rd Reading Free Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 145,
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto",
+   "id": 18,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "237",
+  "id": 186,
+  "name": "(S) Returned with Governor's Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 145,
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto",
+   "id": 18,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "238",
+  "id": 187,
+  "name": "(S) Returned with Governor's Line-item Veto",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 150,
+   "description": "Governor's Amendment Process",
+   "id": 19,
+   "sortOrder": 9
+  },
+  "chamber": "SENATE",
+  "code": "239",
+  "id": 188,
+  "name": "(S) 2nd Reading Governor's Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 150,
+   "description": "Governor's Amendment Process",
+   "id": 19,
+   "sortOrder": 9
+  },
+  "chamber": "SENATE",
+  "code": "243",
+  "id": 192,
+  "name": "(S) 3rd Reading Governor's Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "246",
+  "id": 195,
+  "name": "(S) Vetoed by Governor",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "SENATE",
+  "code": "249",
+  "id": 198,
+  "name": "(S) Veto Override",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "SENATE",
+  "code": "252",
+  "id": 201,
+  "name": "(S) Sent to Enrolling",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "SENATE",
+  "code": "253",
+  "id": 202,
+  "name": "(S) Returned from Enrolling",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "SENATE",
+  "code": "254",
+  "id": 203,
+  "name": "(S) Signed by President",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 180,
+   "description": "Transmitted to Governor",
+   "id": 22,
+   "sortOrder": null
+  },
+  "chamber": "SENATE",
+  "code": "255",
+  "id": 204,
+  "name": "(S) Transmitted to Governor",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "SENATE",
+  "code": "256",
+  "id": 205,
+  "name": "(S) Signed by Governor",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "SENATE",
+  "code": "257",
+  "id": 206,
+  "name": "(S) Filed with Secretary of State",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "SENATE",
+  "code": "258",
+  "id": 207,
+  "name": "Chapter Number Assigned",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "261",
+  "id": 210,
+  "name": "(S) Rules Suspended",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "263",
+  "id": 212,
+  "name": "(S) Motion",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "266",
+  "id": 215,
+  "name": "(S) Bill Withdrawn",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "267",
+  "id": 216,
+  "name": "(S) Missed Deadline for General Bill Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "268",
+  "id": 217,
+  "name": "(S) Missed Deadline for Appropriation Bill Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "269",
+  "id": 218,
+  "name": "(S) Missed Deadline for Revenue Bill Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "270",
+  "id": 219,
+  "name": "(S) Missed Deadline for Interim Study Resolution Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "271",
+  "id": 220,
+  "name": "(S) Missed Deadline for Return of Amendments to General Bills",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "272",
+  "id": 221,
+  "name": "(S) Missed Deadline for Return of Amendments to Appropriation Bills",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "273",
+  "id": 222,
+  "name": "(S) Missed Deadline for Return of Amendments to Revenue Bills",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "274",
+  "id": 223,
+  "name": "(S) Died in Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "275",
+  "id": 224,
+  "name": "(S) Died in Process",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "281",
+  "id": 230,
+  "name": "(S) Fiscal Note Signed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "282",
+  "id": 231,
+  "name": "(S) Sponsor Rebuttal to Fiscal Note Signed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "283",
+  "id": 232,
+  "name": "(S) Revised Fiscal Note Requested",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "284",
+  "id": 233,
+  "name": "(S) Revised Fiscal Note Received",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "285",
+  "id": 234,
+  "name": "(S) Revised Fiscal Note Signed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "286",
+  "id": 235,
+  "name": "(S) Revised Fiscal Note Printed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 60,
+   "description": "First Chamber 3rd Reading Process",
+   "id": 8,
+   "sortOrder": 4
+  },
+  "chamber": "SENATE",
+  "code": "296",
+  "id": 245,
+  "name": "(S) 3rd Reading; 2nd Chamber Vote Required",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 160,
+   "description": "Governor's Veto Process",
+   "id": 20,
+   "sortOrder": 10
+  },
+  "chamber": "SENATE",
+  "code": "304",
+  "id": 253,
+  "name": "(S) Veto Override Vote in Progress",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "SENATE",
+  "code": "313",
+  "id": 262,
+  "name": "(S) Veto Override of Line-item",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "314",
+  "id": 263,
+  "name": "(S) 2nd Reading Motion to Amend",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "330",
+  "id": 275,
+  "name": "(S) Missed Deadline for Referendum Proposal Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "331",
+  "id": 276,
+  "name": "(S) Missed Deadline for Return of Amendments to Referendum Proposals",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "448",
+  "id": 282,
+  "name": "(H) Fiscal Note Unsigned",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "449",
+  "id": 283,
+  "name": "(H) Fiscal Impact Unchanged",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 20,
+   "description": "In First House--Introduced",
+   "id": 3,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "500",
+  "id": 284,
+  "name": "(H) Introduced",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 20,
+   "description": "In First House--Introduced",
+   "id": 3,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "501",
+  "id": 285,
+  "name": "(H) 1st Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "502",
+  "id": 286,
+  "name": "(H) Referred to Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "505",
+  "id": 289,
+  "name": "(H) Fiscal Note Requested",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "506",
+  "id": 290,
+  "name": "(H) Fiscal Note Received",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "507",
+  "id": 291,
+  "name": "(H) Fiscal Note Printed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "508",
+  "id": 292,
+  "name": "(H) Sponsor Rebuttal to Fiscal Note Requested",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "509",
+  "id": 293,
+  "name": "(H) Sponsor Rebuttal to Fiscal Note Received",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "510",
+  "id": 294,
+  "name": "(H) Sponsor Rebuttal to Fiscal Note Printed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "512",
+  "id": 295,
+  "name": "(H) Hearing",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "514",
+  "id": 297,
+  "name": "(H) Hearing Canceled",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "516",
+  "id": 299,
+  "name": "(H) Committee Executive Action",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 25,
+   "description": "In First House Committee--Tabled",
+   "id": 4,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "524",
+  "id": 307,
+  "name": "(H) Tabled in Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "526",
+  "id": 309,
+  "name": "(H) Taken from Table in Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "528",
+  "id": 311,
+  "name": "(H) Rereferred to Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 40,
+   "description": "In First House--Out of Committee",
+   "id": 6,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "530",
+  "id": 313,
+  "name": "(H) Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "539",
+  "id": 322,
+  "name": "(H) Adverse Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 40,
+   "description": "In First House--Out of Committee",
+   "id": 6,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "549",
+  "id": 331,
+  "name": "(H) Take from Committee; Place on 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "551",
+  "id": 333,
+  "name": "(H) Reconsidered Previous Action",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "553",
+  "id": 335,
+  "name": "(H) Scheduled for 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "555",
+  "id": 336,
+  "name": "(H) 2nd Reading Pass Consideration",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 50,
+   "description": "First Chamber 2nd Reading Process",
+   "id": 7,
+   "sortOrder": 3
+  },
+  "chamber": "HOUSE",
+  "code": "556",
+  "id": 337,
+  "name": "(H) 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "574",
+  "id": 355,
+  "name": "(H) 2nd Reading Indefinitely Postponed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 30,
+   "description": "First Chamber Committee Process",
+   "id": 5,
+   "sortOrder": 2
+  },
+  "chamber": "HOUSE",
+  "code": "586",
+  "id": 366,
+  "name": "(H) Taken from 2nd Reading; Rereferred to Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "594",
+  "id": 374,
+  "name": "(H) Scheduled for 3rd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "595",
+  "id": 375,
+  "name": "(H) 3rd Reading Pass Consideration",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 60,
+   "description": "First Chamber 3rd Reading Process",
+   "id": 8,
+   "sortOrder": 4
+  },
+  "chamber": "HOUSE",
+  "code": "596",
+  "id": 376,
+  "name": "(H) 3rd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 40,
+   "description": "In First House--Out of Committee",
+   "id": 6,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "600",
+  "id": 379,
+  "name": "(H) Taken from 3rd Reading; Placed on 2nd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 70,
+   "description": "Transmitted to Second House",
+   "id": 9,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "605",
+  "id": 384,
+  "name": "(H) Transmitted to Senate",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "HOUSE",
+  "code": "606",
+  "id": 385,
+  "name": "(H) Returned to Senate",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 120,
+   "description": "Returned to First House with Second House Amendments",
+   "id": 15,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "608",
+  "id": 387,
+  "name": "(H) Returned to Senate with Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 130,
+   "description": "In Process to Consider Second House Amendments",
+   "id": 16,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "610",
+  "id": 389,
+  "name": "(H) 2nd Reading Senate Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 130,
+   "description": "In Process to Consider Second House Amendments",
+   "id": 16,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "614",
+  "id": 393,
+  "name": "(H) 3rd Reading Senate Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "HOUSE",
+  "code": "617",
+  "id": 396,
+  "name": "(H) Conference Committee Appointed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "HOUSE",
+  "code": "619",
+  "id": 398,
+  "name": "(H) 2nd Reading Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "HOUSE",
+  "code": "623",
+  "id": 402,
+  "name": "(H) 3rd Reading Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "HOUSE",
+  "code": "627",
+  "id": 406,
+  "name": "(H) Free Conference Committee Appointed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "HOUSE",
+  "code": "629",
+  "id": 408,
+  "name": "(H) 2nd Reading Free Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 140,
+   "description": "Conference or Free Conference Committee Process",
+   "id": 17,
+   "sortOrder": 8
+  },
+  "chamber": "HOUSE",
+  "code": "633",
+  "id": 412,
+  "name": "(H) 3rd Reading Free Conference Committee Report",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 145,
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto",
+   "id": 18,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "637",
+  "id": 416,
+  "name": "(H) Returned with Governor's Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 145,
+   "description": "Returned With Governor's Proposed Amendments or Line Item Veto",
+   "id": 18,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "638",
+  "id": 417,
+  "name": "(H) Returned with Governor's Line-item Veto",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 150,
+   "description": "Governor's Amendment Process",
+   "id": 19,
+   "sortOrder": 9
+  },
+  "chamber": "HOUSE",
+  "code": "639",
+  "id": 418,
+  "name": "(H) 2nd Reading Governor's Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 150,
+   "description": "Governor's Amendment Process",
+   "id": 19,
+   "sortOrder": 9
+  },
+  "chamber": "HOUSE",
+  "code": "643",
+  "id": 422,
+  "name": "(H) 3rd Reading Governor's Amendments",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "646",
+  "id": 425,
+  "name": "(H) Vetoed by Governor",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "HOUSE",
+  "code": "649",
+  "id": 428,
+  "name": "(H) Veto Override",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "HOUSE",
+  "code": "652",
+  "id": 431,
+  "name": "(H) Sent to Enrolling",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "HOUSE",
+  "code": "653",
+  "id": 432,
+  "name": "(H) Returned from Enrolling",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 170,
+   "description": "Law Finalization Process",
+   "id": 21,
+   "sortOrder": 11
+  },
+  "chamber": "HOUSE",
+  "code": "654",
+  "id": 433,
+  "name": "(H) Signed by Speaker",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 180,
+   "description": "Transmitted to Governor",
+   "id": 22,
+   "sortOrder": null
+  },
+  "chamber": "HOUSE",
+  "code": "655",
+  "id": 434,
+  "name": "(H) Transmitted to Governor",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "HOUSE",
+  "code": "656",
+  "id": 435,
+  "name": "(H) Signed by Governor",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "HOUSE",
+  "code": "657",
+  "id": 436,
+  "name": "(H) Filed with Secretary of State",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "HOUSE",
+  "code": "658",
+  "id": 437,
+  "name": "Chapter Number Assigned",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "661",
+  "id": 440,
+  "name": "(H) Rules Suspended",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "663",
+  "id": 442,
+  "name": "(H) Motion",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "666",
+  "id": 445,
+  "name": "(H) Bill Withdrawn",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "667",
+  "id": 446,
+  "name": "(H) Missed Deadline for General Bill Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "668",
+  "id": 447,
+  "name": "(H) Missed Deadline for Appropriation Bill Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "669",
+  "id": 448,
+  "name": "(H) Missed Deadline for Revenue Bill Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "670",
+  "id": 449,
+  "name": "(H) Missed Deadline for Interim Study Resolution Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "671",
+  "id": 450,
+  "name": "(H) Missed Deadline for Return of Amendments to General Bills",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "672",
+  "id": 451,
+  "name": "(H) Missed Deadline for Return of Amendments to Appropriation Bills",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "673",
+  "id": 452,
+  "name": "(H) Missed Deadline for Return of Amendments to Revenue Bills",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "674",
+  "id": 453,
+  "name": "(H) Died in Committee",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "675",
+  "id": 454,
+  "name": "(H) Died in Process",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "681",
+  "id": 460,
+  "name": "(H) Fiscal Note Signed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "682",
+  "id": 461,
+  "name": "(H) Sponsor Rebuttal to Fiscal Note Signed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "683",
+  "id": 462,
+  "name": "(H) Revised Fiscal Note Requested",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "684",
+  "id": 463,
+  "name": "(H) Revised Fiscal Note Received",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "685",
+  "id": 464,
+  "name": "(H) Revised Fiscal Note Signed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "686",
+  "id": 465,
+  "name": "(H) Revised Fiscal Note Printed",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 60,
+   "description": "First Chamber 3rd Reading Process",
+   "id": 8,
+   "sortOrder": 4
+  },
+  "chamber": "HOUSE",
+  "code": "696",
+  "id": 475,
+  "name": "(H) 3rd Reading; 2nd Chamber Vote Required",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 160,
+   "description": "Governor's Veto Process",
+   "id": 20,
+   "sortOrder": 10
+  },
+  "chamber": "HOUSE",
+  "code": "704",
+  "id": 483,
+  "name": "(H) Veto Override Vote in Progress",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 190,
+   "description": "Became Law",
+   "id": 23,
+   "sortOrder": 12
+  },
+  "chamber": "HOUSE",
+  "code": "713",
+  "id": 484,
+  "name": "(H) Veto Override of Line-item",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "SOFT",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "714",
+  "id": 485,
+  "name": "(H) 2nd Reading Motion to Amend",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "730",
+  "id": 488,
+  "name": "(H) Missed Deadline for Referendum Proposal Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "731",
+  "id": 489,
+  "name": "(H) Missed Deadline for Return of Amendments to Referendum Proposals",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "732",
+  "id": 490,
+  "name": "(H) Missed Deadline for Revenue Estimating Resolution Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "733",
+  "id": 491,
+  "name": "(H) Missed Deadline for Return of Amendments to Revenue Estimating Resolution",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "332",
+  "id": 504,
+  "name": "(S) Missed Deadline for Revenue Estimating Resolution Transmittal",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "333",
+  "id": 505,
+  "name": "(S) Missed Deadline for Return of Amendments to Revenue Estimating Resolution",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "335",
+  "id": 506,
+  "name": "(S) Take from Committee; Place on 3rd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "336",
+  "id": 507,
+  "name": "(S) Became Law Without Governor's Signature",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "SENATE",
+  "code": "337",
+  "id": 508,
+  "name": "(S) Delivered to Secretary of State",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "735",
+  "id": 509,
+  "name": "(H) Take from Committee; Place on 3rd Reading",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "736",
+  "id": 510,
+  "name": "(H) Became Law Without Governor's Signature",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ },
+ {
+  "actionWeight": "HARD",
+  "billProgressCategory": {
+   "code": 5,
+   "description": "Progress Stopped",
+   "id": 1,
+   "sortOrder": 13
+  },
+  "chamber": "HOUSE",
+  "code": "737",
+  "id": 511,
+  "name": "(H) Delivered to Secretary of State",
+  "standingCommitteeStatusGrouping": {
+   "id": 1,
+   "name": "test_name"
+  }
+ }
+]

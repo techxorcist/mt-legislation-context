@@ -1,0 +1,245 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 159,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 56,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "HB 887",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-04-01T18:52:25",
+    "id": 5364,
+    "motion": "be_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 43,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 138,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 56,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES_BY_PROXY"
+      }
+    ],
+    "bill_key": "HB 887",
+    "bill_status_id": null,
+    "chamber": "HOUSE",
+    "date": "2025-04-01T18:53:03",
+    "id": 5365,
+    "motion": "do_pass_as_amended",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 138,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 109,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 43,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 228,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 159,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 223,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 142,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 104,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 56,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 179,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 60,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 202,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 50,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 103,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 184,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 304,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 16,
+        "vote": "YES_BY_PROXY"
+      }
+    ],
+    "bill_key": "HB 887",
+    "bill_status_id": 66923,
+    "chamber": "HOUSE",
+    "date": "2025-04-01T18:57:28",
+    "id": 5366,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

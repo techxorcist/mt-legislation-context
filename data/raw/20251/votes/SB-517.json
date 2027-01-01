@@ -1,0 +1,59 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 97,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 122,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 135,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 91,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 22,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 9,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 90,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 125,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 229,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 155,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 110,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 517",
+    "bill_status_id": 51697,
+    "chamber": "SENATE",
+    "date": "2025-03-04T17:04:21",
+    "id": 3237,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

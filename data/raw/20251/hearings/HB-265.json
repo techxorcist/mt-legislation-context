@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 265",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-01-31T15:00:00",
+    "id": 571,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 265",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-02-05T15:00:00",
+    "id": 821,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

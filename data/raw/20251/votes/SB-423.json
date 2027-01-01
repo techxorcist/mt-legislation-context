@@ -1,0 +1,47 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 87,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 126,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 135,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 22,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 23,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 32,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 423",
+    "bill_status_id": 49104,
+    "chamber": "SENATE",
+    "date": "2025-02-28T18:58:20",
+    "id": 2618,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

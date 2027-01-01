@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 576",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-02-26T15:00:00",
+    "id": 1368,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 576",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-03-21T15:00:00",
+    "id": 2441,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

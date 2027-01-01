@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 504",
+    "committee_id": 3,
+    "committee_name": "(H) Agriculture",
+    "date": "2025-02-25T15:00:00",
+    "id": 1402,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 504",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-03-20T15:00:00",
+    "id": 2365,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 504",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-03-18T15:00:00",
+    "id": 2368,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

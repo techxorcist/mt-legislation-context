@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 341",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-02-03T15:00:00",
+    "id": 753,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 341",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-02-05T15:00:00",
+    "id": 800,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 341",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-24T14:00:00",
+    "id": 1564,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 341",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-03-17T15:00:00",
+    "id": 2245,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 341",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-14T08:00:00",
+    "id": 3617,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

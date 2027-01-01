@@ -1,0 +1,12 @@
+# Example annotation. The `.disabled` suffix means the build IGNORES this file.
+# Copy to `<something>.yml` (drop `.disabled`) and edit to enable. See README.md.
+session: 20251
+identifier: HB 2
+explanation: >
+  The general appropriations act — the state's primary budget bill, funding
+  most of state government for the biennium.
+tags:
+  - budget
+  - appropriations
+is_key_bill: true
+category: appropriations

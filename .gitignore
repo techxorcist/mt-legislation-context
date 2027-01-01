@@ -1,0 +1,44 @@
+# Local secrets -- never commit. .envrc in particular holds MCP_AUTH_TOKENS
+# for direnv, so an unguarded `git add -A` would publish live bearer tokens.
+# This repo is slated to go public (RUNBOOK-2027 section 3) and a committed
+# secret survives in history even after it is deleted.
+.envrc
+.env
+.env.*
+*.secret
+*.pem
+*.key
+*credentials*
+
+.venv/
+__pycache__/
+*.pyc
+data/db/
+# Historical text corpora (pre-2023) are distributed as checksummed release
+# assets, not committed -- see data/text-packs.json and pipeline/jobs/pack_text.py.
+# 20231/20251 text stays committed (predates the pack scheme).
+data/text/19991/
+data/text/20011/
+data/text/20031/
+data/text/20051/
+data/text/20052/
+data/text/20071/
+data/text/20072/
+data/text/20091/
+data/text/20111/
+data/text/20131/
+data/text/20151/
+data/text/20171/
+data/text/20172/
+data/text/20191/
+data/text/20211/
+# Local install markers written by pipeline/jobs/fetch_text_packs.py: which
+# pack sha256 is currently unpacked. Machine-local state, never committed.
+data/text/.pack-*.json
+data/text/.pack-*.json.tmp-*
+dist/
+downloads/
+*.pdf
+.superpowers/
+.pytest_cache/
+.claude/

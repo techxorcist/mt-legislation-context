@@ -1,0 +1,63 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 28,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 91,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 162,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 239,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 42,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 23,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 92,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 97,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 45,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 17,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 202",
+    "bill_status_id": 49537,
+    "chamber": "SENATE",
+    "date": "2025-03-01T13:06:40",
+    "id": 2934,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

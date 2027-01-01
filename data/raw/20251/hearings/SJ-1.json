@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SJ 1",
+    "committee_id": 2,
+    "committee_name": "(S) Rules",
+    "date": "2025-01-09T13:30:00",
+    "id": 163,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SJ 1",
+    "committee_id": 10,
+    "committee_name": "(H) Rules",
+    "date": "2025-04-16T12:00:00",
+    "id": 3671,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

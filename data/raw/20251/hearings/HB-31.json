@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 31",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-01-08T15:00:00",
+    "id": 17,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 31",
+    "committee_id": 25,
+    "committee_name": "(S) Energy, Technology & Federal Relations",
+    "date": "2025-02-11T15:00:00",
+    "id": 874,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

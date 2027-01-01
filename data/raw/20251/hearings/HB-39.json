@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 39",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-01-08T09:00:00",
+    "id": 40,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 39",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-02-05T08:30:00",
+    "id": 717,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

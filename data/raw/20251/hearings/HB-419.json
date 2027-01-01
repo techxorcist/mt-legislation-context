@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 419",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-02-18T15:00:00",
+    "id": 1003,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 419",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-19T09:30:00",
+    "id": 2570,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 419",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-04-07T15:00:00",
+    "id": 2823,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 419",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-18T08:00:00",
+    "id": 3692,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

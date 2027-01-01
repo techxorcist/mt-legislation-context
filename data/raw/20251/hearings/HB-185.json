@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 185",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-01-17T15:00:00",
+    "id": 313,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 185",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-03T14:00:00",
+    "id": 731,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 185",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-04T14:00:00",
+    "id": 748,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 185",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-04-14T15:00:00",
+    "id": 3600,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

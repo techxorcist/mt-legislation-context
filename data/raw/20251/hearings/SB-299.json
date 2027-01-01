@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 299",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-02-20T15:00:00",
+    "id": 1116,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 299",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-04-04T15:00:00",
+    "id": 3329,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

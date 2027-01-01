@@ -1,0 +1,62 @@
+[
+  {
+    "bill_key": "HB 11",
+    "committee_id": 38,
+    "committee_name": "Joint Appropriations Subcommittee on Long Range Planning (F)",
+    "date": "2025-01-17T08:30:00",
+    "id": 269,
+    "location": "Room 317 B",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 11",
+    "committee_id": 38,
+    "committee_name": "Joint Appropriations Subcommittee on Long Range Planning (F)",
+    "date": "2025-01-20T08:30:00",
+    "id": 270,
+    "location": "Room 317 B",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 11",
+    "committee_id": 38,
+    "committee_name": "Joint Appropriations Subcommittee on Long Range Planning (F)",
+    "date": "2025-01-21T09:00:00",
+    "id": 271,
+    "location": "Room 317 B",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 11",
+    "committee_id": 38,
+    "committee_name": "Joint Appropriations Subcommittee on Long Range Planning (F)",
+    "date": "2025-01-22T08:30:00",
+    "id": 540,
+    "location": "Room 317 B",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 11",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-27T09:00:00",
+    "id": 1829,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 11",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-28T08:00:00",
+    "id": 2824,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 869",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-03-31T15:00:00",
+    "id": 2941,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 869",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-17T15:00:00",
+    "id": 3581,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 869",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-15T15:00:00",
+    "id": 3657,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HJ 34",
+    "committee_id": 3,
+    "committee_name": "(H) Agriculture",
+    "date": "2025-04-01T15:00:00",
+    "id": 3004,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HJ 34",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-04-15T15:00:00",
+    "id": 3496,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 65",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-01-15T08:00:00",
+    "id": 28,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 65",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-02-11T08:00:00",
+    "id": 837,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 65",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-21T08:00:00",
+    "id": 2444,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

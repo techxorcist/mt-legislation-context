@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 654",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-03-17T15:00:00",
+    "id": 2372,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 654",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-03-21T15:00:00",
+    "id": 2423,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

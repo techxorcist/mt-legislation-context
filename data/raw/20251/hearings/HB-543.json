@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 543",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-03-01T07:00:00",
+    "id": 1759,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 543",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-03-03T08:00:00",
+    "id": 2004,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 543",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-03-31T15:00:00",
+    "id": 2428,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 756",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-26T14:00:00",
+    "id": 1736,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 756",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-28T08:00:00",
+    "id": 2826,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

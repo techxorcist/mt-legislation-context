@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 480",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-18T08:00:00",
+    "id": 1145,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 480",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-20T08:00:00",
+    "id": 1269,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 480",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-26T08:00:00",
+    "id": 2510,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

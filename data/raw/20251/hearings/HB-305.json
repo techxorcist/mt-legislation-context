@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 305",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-05T08:30:00",
+    "id": 740,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 305",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-12T08:00:00",
+    "id": 861,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 592",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-25T09:00:00",
+    "id": 1456,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 592",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-02-25T07:00:00",
+    "id": 1588,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 592",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-03-25T08:30:00",
+    "id": 2607,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

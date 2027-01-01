@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 250",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-02-17T15:00:00",
+    "id": 914,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 250",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-02-27T08:00:00",
+    "id": 1826,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

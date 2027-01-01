@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 783",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-03-01T08:00:00",
+    "id": 1904,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 783",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-03T14:00:00",
+    "id": 3295,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

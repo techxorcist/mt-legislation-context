@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 21",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-01-10T09:00:00",
+    "id": 73,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 21",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-01-20T14:00:00",
+    "id": 411,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

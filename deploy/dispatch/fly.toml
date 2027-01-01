@@ -1,0 +1,35 @@
+# The clock for the repository's scheduled workflows (RUNBOOK-2027 section 12).
+#
+# A separate app from mt-legislation-mcp on purpose: Fly secrets are
+# app-wide, and the GitHub token that can start workflows must not be present
+# on the public MCP server's Machine. No volume, no HTTP service, no
+# autostop: the process must be running every minute of the day.
+#
+# Secret (set from a terminal, never from a file):
+#   fly secrets set GH_DISPATCH_TOKEN=<fine-grained PAT> -a mt-legislation-dispatch
+#
+# Deploy from the repository root (the Dockerfile copies pipeline/ files):
+#   fly deploy --config deploy/dispatch/fly.toml --ha=false
+app = "mt-legislation-dispatch"
+primary_region = "sjc"
+
+# flyctl resolves this path relative to this file, not the working
+# directory; the build context is still the directory `fly deploy` runs in.
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  GH_DISPATCH_REPO = "techxorcist/mt-legislation-context"
+  GH_DISPATCH_REF = "main"
+
+# A config error (token expired or revoked, workflow renamed) exits 78. Retry
+# a bounded number of times, then leave the Machine stopped. Nothing in this
+# repository runs then, so the symptom is silence: no uptime run for over an hour
+# (RUNBOOK-2027 section 12.4).
+[[restart]]
+  policy = "on-failure"
+  retries = 10
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

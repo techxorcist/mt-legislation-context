@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 555",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-04-03T08:30:00",
+    "id": 3143,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 555",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-04-15T10:00:00",
+    "id": 3484,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

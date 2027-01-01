@@ -1,0 +1,2900 @@
+[
+  {
+    "id": 309,
+    "motion": "Do Pass",
+    "orderOfBusinessId": 25,
+    "dateTime": "2025-01-27T13:15:59",
+    "sessionId": 2,
+    "amendmentNumber": null,
+    "voteMotion": null,
+    "bill": {
+      "id": 8,
+      "deadlineCodeId": 3,
+      "billNumber": 163,
+      "sponsorId": 89,
+      "carrierId": null,
+      "drafterStaffMemberId": 25,
+      "billType": {
+        "id": 4,
+        "description": "Senate Bill",
+        "code": "SB",
+        "sortOrder": 3,
+        "chamber": "SENATE"
+      },
+      "enrolled": null,
+      "versionNumber": 3,
+      "sessionLawChapter": {
+        "number": 345,
+        "assignedDate": null
+      },
+      "sessionId": 2,
+      "sessionLawChapterNumber": 345
+    },
+    "legislatorVotes": [
+      {
+        "id": 21675,
+        "legislatorId": 8,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21700,
+        "legislatorId": 9,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21660,
+        "legislatorId": 15,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21687,
+        "legislatorId": 17,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21686,
+        "legislatorId": 18,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21670,
+        "legislatorId": 22,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21652,
+        "legislatorId": 23,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21679,
+        "legislatorId": 24,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21669,
+        "legislatorId": 26,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21693,
+        "legislatorId": 28,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21694,
+        "legislatorId": 29,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21658,
+        "legislatorId": 31,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21699,
+        "legislatorId": 32,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21695,
+        "legislatorId": 33,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21688,
+        "legislatorId": 34,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21665,
+        "legislatorId": 37,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21677,
+        "legislatorId": 39,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21681,
+        "legislatorId": 42,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21655,
+        "legislatorId": 44,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21653,
+        "legislatorId": 45,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21696,
+        "legislatorId": 48,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21682,
+        "legislatorId": 76,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21674,
+        "legislatorId": 87,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21651,
+        "legislatorId": 88,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21697,
+        "legislatorId": 89,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21685,
+        "legislatorId": 90,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21689,
+        "legislatorId": 91,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21656,
+        "legislatorId": 92,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21683,
+        "legislatorId": 94,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21654,
+        "legislatorId": 97,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21676,
+        "legislatorId": 101,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21684,
+        "legislatorId": 110,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21664,
+        "legislatorId": 113,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21657,
+        "legislatorId": 118,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21667,
+        "legislatorId": 122,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21671,
+        "legislatorId": 124,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21663,
+        "legislatorId": 125,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21678,
+        "legislatorId": 126,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21691,
+        "legislatorId": 128,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21661,
+        "legislatorId": 135,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21666,
+        "legislatorId": 145,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21690,
+        "legislatorId": 150,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21673,
+        "legislatorId": 152,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21692,
+        "legislatorId": 154,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21662,
+        "legislatorId": 155,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21672,
+        "legislatorId": 160,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21698,
+        "legislatorId": 161,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21668,
+        "legislatorId": 162,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21659,
+        "legislatorId": 229,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 21680,
+        "legislatorId": 239,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      }
+    ],
+    "billStatus": {
+      "id": 27058,
+      "timeStamp": "2025-01-27T13:32:00",
+      "standingCommitteeId": null,
+      "billStatusCode": {
+        "id": 107,
+        "code": "156",
+        "name": "(S) 2nd Reading",
+        "actionWeight": "HARD",
+        "chamber": "SENATE",
+        "billProgressCategory": {
+          "id": 7,
+          "code": 50,
+          "description": "First Chamber 2nd Reading Process",
+          "sortOrder": 3
+        },
+        "standingCommitteeStatusGrouping": {
+          "id": 1,
+          "name": "test_name"
+        }
+      },
+      "vote": {
+        "id": 309,
+        "motion": "Do Pass",
+        "orderOfBusinessId": 25,
+        "dateTime": "2025-01-27T13:15:59",
+        "sessionId": 2,
+        "amendmentNumber": null,
+        "voteMotion": null,
+        "systemId": {
+          "chamber": "SENATE",
+          "sequence": 71
+        }
+      },
+      "scheduledBillHearingId": null,
+      "executiveActionId": null,
+      "propylonUuid": null,
+      "result": "BILL_PASSED",
+      "billProgressCategory": {
+        "id": 7,
+        "code": 50,
+        "description": "First Chamber 2nd Reading Process",
+        "sortOrder": 3
+      }
+    },
+    "systemId": {
+      "chamber": "SENATE",
+      "sequence": 71
+    }
+  },
+  {
+    "id": 381,
+    "motion": "Do Pass",
+    "orderOfBusinessId": 27,
+    "dateTime": "2025-01-28T14:50:48",
+    "sessionId": 2,
+    "amendmentNumber": null,
+    "voteMotion": null,
+    "bill": {
+      "id": 8,
+      "deadlineCodeId": 3,
+      "billNumber": 163,
+      "sponsorId": 89,
+      "carrierId": null,
+      "drafterStaffMemberId": 25,
+      "billType": {
+        "id": 4,
+        "description": "Senate Bill",
+        "code": "SB",
+        "sortOrder": 3,
+        "chamber": "SENATE"
+      },
+      "enrolled": null,
+      "versionNumber": 3,
+      "sessionLawChapter": {
+        "number": 345,
+        "assignedDate": null
+      },
+      "sessionId": 2,
+      "sessionLawChapterNumber": 345
+    },
+    "legislatorVotes": [
+      {
+        "id": 28075,
+        "legislatorId": 8,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28095,
+        "legislatorId": 9,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28060,
+        "legislatorId": 15,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28087,
+        "legislatorId": 17,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28086,
+        "legislatorId": 18,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28070,
+        "legislatorId": 22,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28052,
+        "legislatorId": 23,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28079,
+        "legislatorId": 24,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28069,
+        "legislatorId": 26,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28093,
+        "legislatorId": 28,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28094,
+        "legislatorId": 29,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28058,
+        "legislatorId": 31,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28099,
+        "legislatorId": 32,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28100,
+        "legislatorId": 33,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28088,
+        "legislatorId": 34,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28065,
+        "legislatorId": 37,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28077,
+        "legislatorId": 39,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28081,
+        "legislatorId": 42,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28055,
+        "legislatorId": 44,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28053,
+        "legislatorId": 45,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28096,
+        "legislatorId": 48,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28082,
+        "legislatorId": 76,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28074,
+        "legislatorId": 87,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28051,
+        "legislatorId": 88,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28097,
+        "legislatorId": 89,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28085,
+        "legislatorId": 90,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28089,
+        "legislatorId": 91,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28056,
+        "legislatorId": 92,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28083,
+        "legislatorId": 94,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28054,
+        "legislatorId": 97,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28076,
+        "legislatorId": 101,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28084,
+        "legislatorId": 110,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28064,
+        "legislatorId": 113,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28057,
+        "legislatorId": 118,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28067,
+        "legislatorId": 122,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28071,
+        "legislatorId": 124,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28063,
+        "legislatorId": 125,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28078,
+        "legislatorId": 126,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28091,
+        "legislatorId": 128,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28061,
+        "legislatorId": 135,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28066,
+        "legislatorId": 145,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28090,
+        "legislatorId": 150,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28073,
+        "legislatorId": 152,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28092,
+        "legislatorId": 154,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28062,
+        "legislatorId": 155,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28072,
+        "legislatorId": 160,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28098,
+        "legislatorId": 161,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28068,
+        "legislatorId": 162,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28059,
+        "legislatorId": 229,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 28080,
+        "legislatorId": 239,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      }
+    ],
+    "billStatus": {
+      "id": 28070,
+      "timeStamp": "2025-01-28T14:59:00",
+      "standingCommitteeId": null,
+      "billStatusCode": {
+        "id": 146,
+        "code": "196",
+        "name": "(S) 3rd Reading",
+        "actionWeight": "HARD",
+        "chamber": "SENATE",
+        "billProgressCategory": {
+          "id": 8,
+          "code": 60,
+          "description": "First Chamber 3rd Reading Process",
+          "sortOrder": 4
+        },
+        "standingCommitteeStatusGrouping": {
+          "id": 1,
+          "name": "test_name"
+        }
+      },
+      "vote": {
+        "id": 381,
+        "motion": "Do Pass",
+        "orderOfBusinessId": 27,
+        "dateTime": "2025-01-28T14:50:48",
+        "sessionId": 2,
+        "amendmentNumber": null,
+        "voteMotion": null,
+        "systemId": {
+          "chamber": "SENATE",
+          "sequence": 91
+        }
+      },
+      "scheduledBillHearingId": null,
+      "executiveActionId": null,
+      "propylonUuid": null,
+      "result": "BILL_PASSED",
+      "billProgressCategory": {
+        "id": 8,
+        "code": 60,
+        "description": "First Chamber 3rd Reading Process",
+        "sortOrder": 4
+      }
+    },
+    "systemId": {
+      "chamber": "SENATE",
+      "sequence": 91
+    }
+  },
+  {
+    "id": 2537,
+    "motion": "Do Concur",
+    "orderOfBusinessId": 7,
+    "dateTime": "2025-03-25T14:55:17",
+    "sessionId": 2,
+    "amendmentNumber": null,
+    "voteMotion": null,
+    "bill": {
+      "id": 8,
+      "deadlineCodeId": 3,
+      "billNumber": 163,
+      "sponsorId": 89,
+      "carrierId": null,
+      "drafterStaffMemberId": 25,
+      "billType": {
+        "id": 4,
+        "description": "Senate Bill",
+        "code": "SB",
+        "sortOrder": 3,
+        "chamber": "SENATE"
+      },
+      "enrolled": null,
+      "versionNumber": 3,
+      "sessionLawChapter": {
+        "number": 345,
+        "assignedDate": null
+      },
+      "sessionId": 2,
+      "sessionLawChapterNumber": 345
+    },
+    "legislatorVotes": [
+      {
+        "id": 193568,
+        "legislatorId": 4,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193625,
+        "legislatorId": 6,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193577,
+        "legislatorId": 10,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193562,
+        "legislatorId": 16,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193596,
+        "legislatorId": 27,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193631,
+        "legislatorId": 38,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193613,
+        "legislatorId": 43,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193618,
+        "legislatorId": 47,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193619,
+        "legislatorId": 49,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193642,
+        "legislatorId": 50,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193626,
+        "legislatorId": 51,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193576,
+        "legislatorId": 53,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193644,
+        "legislatorId": 56,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193588,
+        "legislatorId": 57,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193601,
+        "legislatorId": 59,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193564,
+        "legislatorId": 60,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193572,
+        "legislatorId": 61,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193645,
+        "legislatorId": 63,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193598,
+        "legislatorId": 66,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193615,
+        "legislatorId": 67,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193610,
+        "legislatorId": 68,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193648,
+        "legislatorId": 69,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193612,
+        "legislatorId": 71,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193579,
+        "legislatorId": 72,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193629,
+        "legislatorId": 73,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193630,
+        "legislatorId": 75,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193647,
+        "legislatorId": 77,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193632,
+        "legislatorId": 79,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193567,
+        "legislatorId": 82,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193633,
+        "legislatorId": 83,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193589,
+        "legislatorId": 84,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193570,
+        "legislatorId": 86,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193620,
+        "legislatorId": 96,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193614,
+        "legislatorId": 98,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193621,
+        "legislatorId": 99,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193638,
+        "legislatorId": 100,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193575,
+        "legislatorId": 102,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193617,
+        "legislatorId": 103,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193569,
+        "legislatorId": 104,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193556,
+        "legislatorId": 105,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193554,
+        "legislatorId": 106,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193559,
+        "legislatorId": 109,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193584,
+        "legislatorId": 111,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193600,
+        "legislatorId": 112,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193602,
+        "legislatorId": 115,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193649,
+        "legislatorId": 116,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193563,
+        "legislatorId": 117,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193609,
+        "legislatorId": 119,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193608,
+        "legislatorId": 121,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193636,
+        "legislatorId": 134,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193582,
+        "legislatorId": 136,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193583,
+        "legislatorId": 138,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193581,
+        "legislatorId": 140,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193561,
+        "legislatorId": 142,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193616,
+        "legislatorId": 143,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193650,
+        "legislatorId": 144,
+        "voteType": "YES_EXCUSED",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193628,
+        "legislatorId": 146,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193639,
+        "legislatorId": 147,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193595,
+        "legislatorId": 148,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193624,
+        "legislatorId": 156,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193587,
+        "legislatorId": 157,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193646,
+        "legislatorId": 158,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193560,
+        "legislatorId": 159,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193551,
+        "legislatorId": 163,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193571,
+        "legislatorId": 174,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193578,
+        "legislatorId": 175,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193604,
+        "legislatorId": 176,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193553,
+        "legislatorId": 177,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193566,
+        "legislatorId": 178,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193641,
+        "legislatorId": 179,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193599,
+        "legislatorId": 180,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193623,
+        "legislatorId": 181,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193622,
+        "legislatorId": 182,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193634,
+        "legislatorId": 183,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193552,
+        "legislatorId": 184,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193594,
+        "legislatorId": 185,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193558,
+        "legislatorId": 186,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193637,
+        "legislatorId": 197,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193606,
+        "legislatorId": 199,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193635,
+        "legislatorId": 200,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193640,
+        "legislatorId": 201,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193586,
+        "legislatorId": 202,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193603,
+        "legislatorId": 223,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193557,
+        "legislatorId": 225,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193585,
+        "legislatorId": 226,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193574,
+        "legislatorId": 227,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193627,
+        "legislatorId": 228,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193643,
+        "legislatorId": 230,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193590,
+        "legislatorId": 231,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193597,
+        "legislatorId": 232,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193565,
+        "legislatorId": 233,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193592,
+        "legislatorId": 234,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193591,
+        "legislatorId": 236,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193593,
+        "legislatorId": 237,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193555,
+        "legislatorId": 240,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193573,
+        "legislatorId": 241,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193611,
+        "legislatorId": 272,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193605,
+        "legislatorId": 293,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193580,
+        "legislatorId": 304,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 193607,
+        "legislatorId": 307,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      }
+    ],
+    "billStatus": {
+      "id": 60934,
+      "timeStamp": "2025-03-25T14:55:00",
+      "standingCommitteeId": null,
+      "billStatusCode": {
+        "id": 337,
+        "code": "556",
+        "name": "(H) 2nd Reading",
+        "actionWeight": "HARD",
+        "chamber": "HOUSE",
+        "billProgressCategory": {
+          "id": 7,
+          "code": 50,
+          "description": "First Chamber 2nd Reading Process",
+          "sortOrder": 3
+        },
+        "standingCommitteeStatusGrouping": {
+          "id": 1,
+          "name": "test_name"
+        }
+      },
+      "vote": {
+        "id": 2537,
+        "motion": "Do Concur",
+        "orderOfBusinessId": 7,
+        "dateTime": "2025-03-25T14:55:17",
+        "sessionId": 2,
+        "amendmentNumber": null,
+        "voteMotion": null,
+        "systemId": {
+          "chamber": "HOUSE",
+          "sequence": 1520
+        }
+      },
+      "scheduledBillHearingId": null,
+      "executiveActionId": null,
+      "propylonUuid": null,
+      "result": "BILL_CONCURRED",
+      "billProgressCategory": {
+        "id": 13,
+        "code": 100,
+        "description": "Second Chamber 2nd Reading Process",
+        "sortOrder": 6
+      }
+    },
+    "systemId": {
+      "chamber": "HOUSE",
+      "sequence": 1520
+    }
+  },
+  {
+    "id": 2556,
+    "motion": "Do Concur",
+    "orderOfBusinessId": 9,
+    "dateTime": "2025-03-26T13:17:01",
+    "sessionId": 2,
+    "amendmentNumber": null,
+    "voteMotion": null,
+    "bill": {
+      "id": 8,
+      "deadlineCodeId": 3,
+      "billNumber": 163,
+      "sponsorId": 89,
+      "carrierId": null,
+      "drafterStaffMemberId": 25,
+      "billType": {
+        "id": 4,
+        "description": "Senate Bill",
+        "code": "SB",
+        "sortOrder": 3,
+        "chamber": "SENATE"
+      },
+      "enrolled": null,
+      "versionNumber": 3,
+      "sessionLawChapter": {
+        "number": 345,
+        "assignedDate": null
+      },
+      "sessionId": 2,
+      "sessionLawChapterNumber": 345
+    },
+    "legislatorVotes": [
+      {
+        "id": 195382,
+        "legislatorId": 4,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195439,
+        "legislatorId": 6,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195391,
+        "legislatorId": 10,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195376,
+        "legislatorId": 16,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195410,
+        "legislatorId": 27,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195445,
+        "legislatorId": 38,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195427,
+        "legislatorId": 43,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195432,
+        "legislatorId": 47,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195388,
+        "legislatorId": 49,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195356,
+        "legislatorId": 50,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195440,
+        "legislatorId": 51,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195390,
+        "legislatorId": 53,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195358,
+        "legislatorId": 56,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195402,
+        "legislatorId": 57,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195415,
+        "legislatorId": 59,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195378,
+        "legislatorId": 60,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195386,
+        "legislatorId": 61,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195359,
+        "legislatorId": 63,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195412,
+        "legislatorId": 66,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195429,
+        "legislatorId": 67,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195424,
+        "legislatorId": 68,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195362,
+        "legislatorId": 69,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195426,
+        "legislatorId": 71,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195393,
+        "legislatorId": 72,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195443,
+        "legislatorId": 73,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195444,
+        "legislatorId": 75,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195361,
+        "legislatorId": 77,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195446,
+        "legislatorId": 79,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195381,
+        "legislatorId": 82,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195447,
+        "legislatorId": 83,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195403,
+        "legislatorId": 84,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195384,
+        "legislatorId": 86,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195434,
+        "legislatorId": 96,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195428,
+        "legislatorId": 98,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195435,
+        "legislatorId": 99,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195352,
+        "legislatorId": 100,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195433,
+        "legislatorId": 102,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195431,
+        "legislatorId": 103,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195383,
+        "legislatorId": 104,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195370,
+        "legislatorId": 105,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195368,
+        "legislatorId": 106,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195373,
+        "legislatorId": 109,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195398,
+        "legislatorId": 111,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195414,
+        "legislatorId": 112,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195416,
+        "legislatorId": 115,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195363,
+        "legislatorId": 116,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195377,
+        "legislatorId": 117,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195423,
+        "legislatorId": 119,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195422,
+        "legislatorId": 121,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195450,
+        "legislatorId": 134,
+        "voteType": "EXCUSED",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195396,
+        "legislatorId": 136,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195397,
+        "legislatorId": 138,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195395,
+        "legislatorId": 140,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195375,
+        "legislatorId": 142,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195430,
+        "legislatorId": 143,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195364,
+        "legislatorId": 144,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195442,
+        "legislatorId": 146,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195353,
+        "legislatorId": 147,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195409,
+        "legislatorId": 148,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195438,
+        "legislatorId": 156,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195401,
+        "legislatorId": 157,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195360,
+        "legislatorId": 158,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195374,
+        "legislatorId": 159,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195365,
+        "legislatorId": 163,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195385,
+        "legislatorId": 174,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195392,
+        "legislatorId": 175,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195418,
+        "legislatorId": 176,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195367,
+        "legislatorId": 177,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195380,
+        "legislatorId": 178,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195355,
+        "legislatorId": 179,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195413,
+        "legislatorId": 180,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195437,
+        "legislatorId": 181,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195436,
+        "legislatorId": 182,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195448,
+        "legislatorId": 183,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195366,
+        "legislatorId": 184,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195408,
+        "legislatorId": 185,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195372,
+        "legislatorId": 186,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195351,
+        "legislatorId": 197,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195420,
+        "legislatorId": 199,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195449,
+        "legislatorId": 200,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195354,
+        "legislatorId": 201,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195400,
+        "legislatorId": 202,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195417,
+        "legislatorId": 223,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195371,
+        "legislatorId": 225,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195399,
+        "legislatorId": 226,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195389,
+        "legislatorId": 227,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195441,
+        "legislatorId": 228,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195357,
+        "legislatorId": 230,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195404,
+        "legislatorId": 231,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195411,
+        "legislatorId": 232,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195379,
+        "legislatorId": 233,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195406,
+        "legislatorId": 234,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195405,
+        "legislatorId": 236,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195407,
+        "legislatorId": 237,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195369,
+        "legislatorId": 240,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195387,
+        "legislatorId": 241,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195425,
+        "legislatorId": 272,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195419,
+        "legislatorId": 293,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195394,
+        "legislatorId": 304,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 195421,
+        "legislatorId": 307,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      }
+    ],
+    "billStatus": {
+      "id": 61689,
+      "timeStamp": "2025-03-26T13:44:00",
+      "standingCommitteeId": null,
+      "billStatusCode": {
+        "id": 376,
+        "code": "596",
+        "name": "(H) 3rd Reading",
+        "actionWeight": "HARD",
+        "chamber": "HOUSE",
+        "billProgressCategory": {
+          "id": 8,
+          "code": 60,
+          "description": "First Chamber 3rd Reading Process",
+          "sortOrder": 4
+        },
+        "standingCommitteeStatusGrouping": {
+          "id": 1,
+          "name": "test_name"
+        }
+      },
+      "vote": {
+        "id": 2556,
+        "motion": "Do Concur",
+        "orderOfBusinessId": 9,
+        "dateTime": "2025-03-26T13:17:01",
+        "sessionId": 2,
+        "amendmentNumber": null,
+        "voteMotion": null,
+        "systemId": {
+          "chamber": "HOUSE",
+          "sequence": 1538
+        }
+      },
+      "scheduledBillHearingId": null,
+      "executiveActionId": null,
+      "propylonUuid": null,
+      "result": "BILL_CONCURRED",
+      "billProgressCategory": {
+        "id": 14,
+        "code": 110,
+        "description": "Second Chamber 3rd Reading Process",
+        "sortOrder": 7
+      }
+    },
+    "systemId": {
+      "chamber": "HOUSE",
+      "sequence": 1538
+    }
+  },
+  {
+    "id": 2924,
+    "motion": "Do Pass",
+    "orderOfBusinessId": 25,
+    "dateTime": "2025-04-02T13:18:54",
+    "sessionId": 2,
+    "amendmentNumber": null,
+    "voteMotion": null,
+    "bill": {
+      "id": 8,
+      "deadlineCodeId": 3,
+      "billNumber": 163,
+      "sponsorId": 89,
+      "carrierId": null,
+      "drafterStaffMemberId": 25,
+      "billType": {
+        "id": 4,
+        "description": "Senate Bill",
+        "code": "SB",
+        "sortOrder": 3,
+        "chamber": "SENATE"
+      },
+      "enrolled": null,
+      "versionNumber": 3,
+      "sessionLawChapter": {
+        "number": 345,
+        "assignedDate": null
+      },
+      "sessionId": 2,
+      "sessionLawChapterNumber": 345
+    },
+    "legislatorVotes": [
+      {
+        "id": 224425,
+        "legislatorId": 8,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224444,
+        "legislatorId": 9,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224410,
+        "legislatorId": 15,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224436,
+        "legislatorId": 17,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224435,
+        "legislatorId": 18,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224420,
+        "legislatorId": 22,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224402,
+        "legislatorId": 23,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224428,
+        "legislatorId": 24,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224419,
+        "legislatorId": 26,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224442,
+        "legislatorId": 28,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224443,
+        "legislatorId": 29,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224408,
+        "legislatorId": 31,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224449,
+        "legislatorId": 32,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224445,
+        "legislatorId": 33,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224437,
+        "legislatorId": 34,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224415,
+        "legislatorId": 37,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224450,
+        "legislatorId": 39,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224430,
+        "legislatorId": 42,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224405,
+        "legislatorId": 44,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224403,
+        "legislatorId": 45,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224446,
+        "legislatorId": 48,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224431,
+        "legislatorId": 76,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224424,
+        "legislatorId": 87,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224401,
+        "legislatorId": 88,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224447,
+        "legislatorId": 89,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224434,
+        "legislatorId": 90,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224438,
+        "legislatorId": 91,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224406,
+        "legislatorId": 92,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224432,
+        "legislatorId": 94,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224404,
+        "legislatorId": 97,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224426,
+        "legislatorId": 101,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224433,
+        "legislatorId": 110,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224414,
+        "legislatorId": 113,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224407,
+        "legislatorId": 118,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224417,
+        "legislatorId": 122,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224421,
+        "legislatorId": 124,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224413,
+        "legislatorId": 125,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224427,
+        "legislatorId": 126,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224440,
+        "legislatorId": 128,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224411,
+        "legislatorId": 135,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224416,
+        "legislatorId": 145,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224439,
+        "legislatorId": 150,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224423,
+        "legislatorId": 152,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224441,
+        "legislatorId": 154,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224412,
+        "legislatorId": 155,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224422,
+        "legislatorId": 160,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224448,
+        "legislatorId": 161,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224418,
+        "legislatorId": 162,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224409,
+        "legislatorId": 229,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 224429,
+        "legislatorId": 239,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      }
+    ],
+    "billStatus": {
+      "id": 67167,
+      "timeStamp": "2025-04-02T13:19:00",
+      "standingCommitteeId": null,
+      "billStatusCode": {
+        "id": 159,
+        "code": "210",
+        "name": "(S) 2nd Reading House Amendments",
+        "actionWeight": "HARD",
+        "chamber": "SENATE",
+        "billProgressCategory": {
+          "id": 16,
+          "code": 130,
+          "description": "In Process to Consider Second House Amendments",
+          "sortOrder": null
+        },
+        "standingCommitteeStatusGrouping": {
+          "id": 1,
+          "name": "test_name"
+        }
+      },
+      "vote": {
+        "id": 2924,
+        "motion": "Do Pass",
+        "orderOfBusinessId": 25,
+        "dateTime": "2025-04-02T13:18:54",
+        "sessionId": 2,
+        "amendmentNumber": null,
+        "voteMotion": null,
+        "systemId": {
+          "chamber": "SENATE",
+          "sequence": 1415
+        }
+      },
+      "scheduledBillHearingId": null,
+      "executiveActionId": null,
+      "propylonUuid": null,
+      "result": "BILL_CONCURRED_AS_AMENDED",
+      "billProgressCategory": {
+        "id": 7,
+        "code": 50,
+        "description": "First Chamber 2nd Reading Process",
+        "sortOrder": 3
+      }
+    },
+    "systemId": {
+      "chamber": "SENATE",
+      "sequence": 1415
+    }
+  },
+  {
+    "id": 2993,
+    "motion": "Do Pass",
+    "orderOfBusinessId": 27,
+    "dateTime": "2025-04-03T13:14:24",
+    "sessionId": 2,
+    "amendmentNumber": null,
+    "voteMotion": null,
+    "bill": {
+      "id": 8,
+      "deadlineCodeId": 3,
+      "billNumber": 163,
+      "sponsorId": 89,
+      "carrierId": null,
+      "drafterStaffMemberId": 25,
+      "billType": {
+        "id": 4,
+        "description": "Senate Bill",
+        "code": "SB",
+        "sortOrder": 3,
+        "chamber": "SENATE"
+      },
+      "enrolled": null,
+      "versionNumber": 3,
+      "sessionLawChapter": {
+        "number": 345,
+        "assignedDate": null
+      },
+      "sessionId": 2,
+      "sessionLawChapterNumber": 345
+    },
+    "legislatorVotes": [
+      {
+        "id": 229574,
+        "legislatorId": 8,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229594,
+        "legislatorId": 9,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229560,
+        "legislatorId": 15,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229586,
+        "legislatorId": 17,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229585,
+        "legislatorId": 18,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229569,
+        "legislatorId": 22,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229552,
+        "legislatorId": 23,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229578,
+        "legislatorId": 24,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229600,
+        "legislatorId": 26,
+        "voteType": "NO",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229592,
+        "legislatorId": 28,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229593,
+        "legislatorId": 29,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229558,
+        "legislatorId": 31,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229598,
+        "legislatorId": 32,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229599,
+        "legislatorId": 33,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229587,
+        "legislatorId": 34,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229565,
+        "legislatorId": 37,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229576,
+        "legislatorId": 39,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229580,
+        "legislatorId": 42,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229555,
+        "legislatorId": 44,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229553,
+        "legislatorId": 45,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229595,
+        "legislatorId": 48,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229581,
+        "legislatorId": 76,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229573,
+        "legislatorId": 87,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229551,
+        "legislatorId": 88,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229596,
+        "legislatorId": 89,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229584,
+        "legislatorId": 90,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229588,
+        "legislatorId": 91,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229556,
+        "legislatorId": 92,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229582,
+        "legislatorId": 94,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229554,
+        "legislatorId": 97,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229575,
+        "legislatorId": 101,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229583,
+        "legislatorId": 110,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229564,
+        "legislatorId": 113,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229557,
+        "legislatorId": 118,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229567,
+        "legislatorId": 122,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229570,
+        "legislatorId": 124,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229563,
+        "legislatorId": 125,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229577,
+        "legislatorId": 126,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229590,
+        "legislatorId": 128,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229561,
+        "legislatorId": 135,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229566,
+        "legislatorId": 145,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229589,
+        "legislatorId": 150,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229572,
+        "legislatorId": 152,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229591,
+        "legislatorId": 154,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229562,
+        "legislatorId": 155,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229571,
+        "legislatorId": 160,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229597,
+        "legislatorId": 161,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229568,
+        "legislatorId": 162,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229559,
+        "legislatorId": 229,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      },
+      {
+        "id": 229579,
+        "legislatorId": 239,
+        "voteType": "YES",
+        "votingMemberStatus": null
+      }
+    ],
+    "billStatus": {
+      "id": 68093,
+      "timeStamp": "2025-04-03T13:20:00",
+      "standingCommitteeId": null,
+      "billStatusCode": {
+        "id": 163,
+        "code": "214",
+        "name": "(S) 3rd Reading House Amendments",
+        "actionWeight": "HARD",
+        "chamber": "SENATE",
+        "billProgressCategory": {
+          "id": 16,
+          "code": 130,
+          "description": "In Process to Consider Second House Amendments",
+          "sortOrder": null
+        },
+        "standingCommitteeStatusGrouping": {
+          "id": 1,
+          "name": "test_name"
+        }
+      },
+      "vote": {
+        "id": 2993,
+        "motion": "Do Pass",
+        "orderOfBusinessId": 27,
+        "dateTime": "2025-04-03T13:14:24",
+        "sessionId": 2,
+        "amendmentNumber": null,
+        "voteMotion": null,
+        "systemId": {
+          "chamber": "SENATE",
+          "sequence": 1453
+        }
+      },
+      "scheduledBillHearingId": null,
+      "executiveActionId": null,
+      "propylonUuid": null,
+      "result": "BILL_CONCURRED_AS_AMENDED",
+      "billProgressCategory": {
+        "id": 8,
+        "code": 60,
+        "description": "First Chamber 3rd Reading Process",
+        "sortOrder": 4
+      }
+    },
+    "systemId": {
+      "chamber": "SENATE",
+      "sequence": 1453
+    }
+  }
+]

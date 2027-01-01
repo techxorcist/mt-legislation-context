@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 381",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-02-12T15:00:00",
+    "id": 881,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 381",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-03T15:00:00",
+    "id": 3139,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

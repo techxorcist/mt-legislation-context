@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 159",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-01-28T15:00:00",
+    "id": 507,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 159",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-02-11T14:00:00",
+    "id": 972,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

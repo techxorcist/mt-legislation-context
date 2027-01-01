@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 832",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-03-25T08:00:00",
+    "id": 2464,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 832",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-31T14:00:00",
+    "id": 3150,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 832",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-04-11T07:00:00",
+    "id": 3465,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 832",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-04-16T08:30:00",
+    "id": 3537,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

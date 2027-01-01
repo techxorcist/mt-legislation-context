@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 738",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-02-27T14:00:00",
+    "id": 1810,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 738",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-04-02T15:00:00",
+    "id": 2672,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

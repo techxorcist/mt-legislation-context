@@ -1,0 +1,76 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 160,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 26,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 22,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 68",
+    "bill_status_id": 26066,
+    "chamber": "SENATE",
+    "date": "2025-01-24T12:27:50",
+    "id": 404,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 160,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 26,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 22,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "SB 68",
+    "bill_status_id": null,
+    "chamber": "SENATE",
+    "date": "2025-01-24T12:22:25",
+    "id": 3508,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

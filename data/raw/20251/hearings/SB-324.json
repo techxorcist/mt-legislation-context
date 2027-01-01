@@ -1,0 +1,62 @@
+[
+  {
+    "bill_key": "SB 324",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-02-21T15:00:00",
+    "id": 1339,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 324",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-02-26T15:00:00",
+    "id": 1541,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 324",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-03T09:00:00",
+    "id": 3306,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 324",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-04-16T08:00:00",
+    "id": 3523,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 324",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-22T11:30:00",
+    "id": 3728,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 324",
+    "committee_id": 73,
+    "committee_name": "Conference Committee on SB 324",
+    "date": "2025-04-29T14:00:00",
+    "id": 3819,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

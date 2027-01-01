@@ -1,0 +1,132 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 128,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 161,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 88,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 34,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 39,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 48,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 33,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 26,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 31,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 152,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 24,
+        "vote": "ABSTAINED"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "ABSTAINED"
+      }
+    ],
+    "bill_key": "SJ 14",
+    "bill_status_id": null,
+    "chamber": "SENATE",
+    "date": "2025-04-01T18:03:53",
+    "id": 5328,
+    "motion": "resolution_adopted",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  },
+  {
+    "ballots": [
+      {
+        "legislator_id": 88,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 128,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 154,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 161,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 34,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 39,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 33,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 48,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 152,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 24,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 26,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 31,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SJ 14",
+    "bill_status_id": 66725,
+    "chamber": "SENATE",
+    "date": "2025-04-01T18:07:54",
+    "id": 5329,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

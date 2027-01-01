@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 230",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-01-22T14:00:00",
+    "id": 438,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 230",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-01-29T14:00:00",
+    "id": 1386,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  }
+]

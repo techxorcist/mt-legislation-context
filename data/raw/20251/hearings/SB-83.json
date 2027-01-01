@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 83",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-01-23T08:00:00",
+    "id": 336,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 83",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-03-18T15:00:00",
+    "id": 2207,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

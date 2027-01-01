@@ -1,0 +1,39 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 160,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 26,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 22,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 89,
+        "vote": "YES_BY_PROXY"
+      }
+    ],
+    "bill_key": "SB 506",
+    "bill_status_id": 49611,
+    "chamber": "SENATE",
+    "date": "2025-03-01T13:51:39",
+    "id": 2941,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

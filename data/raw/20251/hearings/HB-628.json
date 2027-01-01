@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 628",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-02-26T15:00:00",
+    "id": 1616,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 628",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-04T08:00:00",
+    "id": 2087,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 628",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-03-20T15:00:00",
+    "id": 2251,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 628",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-09T08:00:00",
+    "id": 3434,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

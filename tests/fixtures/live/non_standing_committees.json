@@ -1,0 +1,904 @@
+[
+  {
+    "id": 1,
+    "committeeDetails": {
+      "defaultRoom": null,
+      "defaultDays": null,
+      "defaultTime": null,
+      "comEmail": null,
+      "zoomEmail": null,
+      "committeeCode": {
+        "id": 39,
+        "code": "CJOC",
+        "name": "Criminal Justice Oversight Council",
+        "committeeType": {
+          "id": 8,
+          "code": "IC",
+          "description": "Interim Committee"
+        }
+      }
+    },
+    "legislatureId": 2,
+    "propylonUuid": "2b62cdae-17ae-4667-8347-d2c4a5c2f403",
+    "memberships": [
+      {
+        "id": 1325,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "46151d3f-7d45-45c2-85ee-606d94feb978",
+        "legislatorId": 145,
+        "startDate": "2023-01-02",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1326,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "2786f156-dcd5-467d-b5ca-238cf46ac9de",
+        "legislatorId": 59,
+        "startDate": "2023-01-02",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1327,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "fc8e226d-0666-4cba-a744-cb6b5b122b31",
+        "legislatorId": 117,
+        "startDate": "2025-04-29",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1328,
+        "type": {
+          "id": 2,
+          "code": "CH",
+          "name": "Chair"
+        },
+        "propylonUuid": "a5cb76a4-928d-4845-9edb-5fb751b0afb0",
+        "legislatorId": 128,
+        "startDate": "2025-04-29",
+        "endDate": "2026-12-31"
+      }
+    ],
+    "staffMemberships": [
+      {
+        "id": 183,
+        "staffMembershipType": {
+          "id": 5,
+          "code": "SE",
+          "name": "Secretary"
+        },
+        "propylonUuid": "e4ceaa6c-1be4-47a9-9788-bbcd03056906",
+        "staffId": 15,
+        "startDate": "2023-01-02",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 184,
+        "staffMembershipType": {
+          "id": 4,
+          "code": "RA",
+          "name": "Research Analyst"
+        },
+        "propylonUuid": "7bedecf0-ad3b-47da-823f-09e6f78bddb8",
+        "staffId": 112,
+        "startDate": "2023-01-02",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 280,
+        "staffMembershipType": {
+          "id": 8,
+          "code": "AT",
+          "name": "Attorney"
+        },
+        "propylonUuid": "3184380d-dc25-4396-b2c1-ce88caf28bfc",
+        "staffId": 1263,
+        "startDate": "2025-09-08",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "committeeDetails": {
+      "defaultRoom": null,
+      "defaultDays": null,
+      "defaultTime": null,
+      "comEmail": null,
+      "zoomEmail": null,
+      "committeeCode": {
+        "id": 102,
+        "code": "LJIC",
+        "name": "Law and Justice Interim Committee",
+        "committeeType": {
+          "id": 8,
+          "code": "IC",
+          "description": "Interim Committee"
+        }
+      }
+    },
+    "legislatureId": 2,
+    "propylonUuid": "56548047-0e50-44e9-881f-24ffbf668f91",
+    "memberships": [
+      {
+        "id": 1456,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "bbff374c-7679-4ff2-80c5-111b60f7bac6",
+        "legislatorId": 182,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1457,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "ccd509fb-9449-4336-af70-51b03a691637",
+        "legislatorId": 49,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1458,
+        "type": {
+          "id": 9,
+          "code": "VC",
+          "name": "Vice Chair"
+        },
+        "propylonUuid": "033ee0ac-2257-4deb-b171-028d7496c305",
+        "legislatorId": 147,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1459,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "00a5f7c7-5d57-4ef5-a375-655c27cdb258",
+        "legislatorId": 104,
+        "startDate": "2025-05-12",
+        "endDate": "2025-11-01"
+      },
+      {
+        "id": 1460,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "65e29a45-daeb-4c42-8035-bb8778d1deab",
+        "legislatorId": 160,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1462,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "0f0d06b4-9051-4f56-805d-d647bc302c9d",
+        "legislatorId": 37,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1463,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "e3924fa9-05ea-40b4-8c68-9a7ad1709cb2",
+        "legislatorId": 150,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1544,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "446b9ec3-61a8-4026-a09f-1e35a0ba7023",
+        "legislatorId": 128,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1566,
+        "type": {
+          "id": 2,
+          "code": "CH",
+          "name": "Chair"
+        },
+        "propylonUuid": "cfafa86e-e4c1-4157-bfd1-37fce48003b2",
+        "legislatorId": 59,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1602,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "4a81ef40-0d67-449d-a139-d841fa4f8624",
+        "legislatorId": 1841,
+        "startDate": "2025-12-19",
+        "endDate": "2026-12-31"
+      }
+    ],
+    "staffMemberships": [
+      {
+        "id": 209,
+        "staffMembershipType": {
+          "id": 8,
+          "code": "AT",
+          "name": "Attorney"
+        },
+        "propylonUuid": "ab3cdde1-f41a-4c9f-a7bd-c348b2419291",
+        "staffId": 24,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 211,
+        "staffMembershipType": {
+          "id": 5,
+          "code": "SE",
+          "name": "Secretary"
+        },
+        "propylonUuid": "7cf8c371-0ef4-4576-aab4-fc9d172b8556",
+        "staffId": 15,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 236,
+        "staffMembershipType": {
+          "id": 4,
+          "code": "RA",
+          "name": "Research Analyst"
+        },
+        "propylonUuid": "0bc77db5-0543-423c-8227-9a59a1a2d6b7",
+        "staffId": 112,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "committeeDetails": {
+      "defaultRoom": null,
+      "defaultDays": null,
+      "defaultTime": null,
+      "comEmail": null,
+      "zoomEmail": null,
+      "committeeCode": {
+        "id": 115,
+        "code": "SAVA",
+        "name": "State Administration and Veterans' Affairs Interim Committee",
+        "committeeType": {
+          "id": 8,
+          "code": "IC",
+          "description": "Interim Committee"
+        }
+      }
+    },
+    "legislatureId": 2,
+    "propylonUuid": "ceecd55f-0def-43a5-ad73-2b2e82e138ad",
+    "memberships": [
+      {
+        "id": 1420,
+        "type": {
+          "id": 2,
+          "code": "CH",
+          "name": "Chair"
+        },
+        "propylonUuid": "8ddcdd92-d0d4-40a1-a157-f99661ccddac",
+        "legislatorId": 124,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1422,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "97cd10db-2795-4e29-8140-a2ceabf65b7e",
+        "legislatorId": 239,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1424,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "d4134a53-1b93-4275-943e-8b21a55a502a",
+        "legislatorId": 199,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1425,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "0712dea5-8664-4a23-b7b8-06cb2bf7d9e5",
+        "legislatorId": 174,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1426,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "574fd289-2b2a-41d3-b0e1-8c88763ed9ed",
+        "legislatorId": 272,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1427,
+        "type": {
+          "id": 9,
+          "code": "VC",
+          "name": "Vice Chair"
+        },
+        "propylonUuid": "0712144b-4d06-4bfe-bc89-8436086927df",
+        "legislatorId": 179,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1429,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "f39b6ebf-367b-404e-bc09-c2c6f4b6c88e",
+        "legislatorId": 184,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1533,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "5cfa4e10-8738-4311-b585-10a72b0068f9",
+        "legislatorId": 125,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1534,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "586dcb35-98ab-4f5a-bc37-aa55e53cf228",
+        "legislatorId": 88,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1535,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "43c04cfd-22cc-49ea-91cc-71ed386526f3",
+        "legislatorId": 138,
+        "startDate": "2025-05-12",
+        "endDate": "2025-06-16"
+      },
+      {
+        "id": 1536,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "55d70102-d315-4fa8-9e24-e7f1953c0209",
+        "legislatorId": 60,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1598,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "a87bf263-cdf3-42eb-b9c1-8b75cb8ae47d",
+        "legislatorId": 1829,
+        "startDate": "2025-07-22",
+        "endDate": "2026-12-31"
+      }
+    ],
+    "staffMemberships": [
+      {
+        "id": 201,
+        "staffMembershipType": {
+          "id": 8,
+          "code": "AT",
+          "name": "Attorney"
+        },
+        "propylonUuid": "fd355e76-dfbe-4f09-a87c-3ab35d8939d5",
+        "staffId": 47,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 202,
+        "staffMembershipType": {
+          "id": 4,
+          "code": "RA",
+          "name": "Research Analyst"
+        },
+        "propylonUuid": "fbabd024-9223-42f7-b856-6da4d4127c6f",
+        "staffId": 80,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 203,
+        "staffMembershipType": {
+          "id": 5,
+          "code": "SE",
+          "name": "Secretary"
+        },
+        "propylonUuid": "77cac582-d241-426b-91b2-a2ab0e34c85a",
+        "staffId": 15,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "committeeDetails": {
+      "defaultRoom": null,
+      "defaultDays": null,
+      "defaultTime": null,
+      "comEmail": null,
+      "zoomEmail": null,
+      "committeeCode": {
+        "id": 47,
+        "code": "EDIC",
+        "name": "Education Interim Committee",
+        "committeeType": {
+          "id": 8,
+          "code": "IC",
+          "description": "Interim Committee"
+        }
+      }
+    },
+    "legislatureId": 2,
+    "propylonUuid": "ac303d49-d827-414b-9cb1-e31dbbed8d47",
+    "memberships": [
+      {
+        "id": 1402,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "c3df9127-8db4-4a3d-afea-2428d68dfba6",
+        "legislatorId": 33,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1404,
+        "type": {
+          "id": 9,
+          "code": "VC",
+          "name": "Vice Chair"
+        },
+        "propylonUuid": "bc9d8c0c-cf4a-4161-8128-a992693874cc",
+        "legislatorId": 162,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1405,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "b7b77d23-d30b-42e2-ad58-1361ff0671b0",
+        "legislatorId": 71,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1406,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "913450c5-3483-4fb6-b9c8-77a59eedef25",
+        "legislatorId": 227,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1409,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "77029d89-2740-4048-bbf1-7293ccb2bf10",
+        "legislatorId": 228,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1549,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "c927253a-4b85-4624-9ae2-195f2e01070b",
+        "legislatorId": 76,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1550,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "2fe14945-c8cd-4a64-9412-8a5746aea8f8",
+        "legislatorId": 37,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1551,
+        "type": {
+          "id": 2,
+          "code": "CH",
+          "name": "Chair"
+        },
+        "propylonUuid": "8a9154ff-a3b8-41b0-8236-75eceab12009",
+        "legislatorId": 50,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1552,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "15f208ca-3506-4311-864c-c36155fb39f0",
+        "legislatorId": 116,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      }
+    ],
+    "staffMemberships": [
+      {
+        "id": 195,
+        "staffMembershipType": {
+          "id": 8,
+          "code": "AT",
+          "name": "Attorney"
+        },
+        "propylonUuid": "43d9175e-2f12-4352-aa3c-d02f79b6d56b",
+        "staffId": 108,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 196,
+        "staffMembershipType": {
+          "id": 26,
+          "code": "DRD",
+          "name": "Deputy Research Director"
+        },
+        "propylonUuid": "8d39c011-8b26-4c89-accf-a7810001aae0",
+        "staffId": 67,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 197,
+        "staffMembershipType": {
+          "id": 5,
+          "code": "SE",
+          "name": "Secretary"
+        },
+        "propylonUuid": "9e49d80d-8017-4bd3-ba02-0d4e8e8b9d40",
+        "staffId": 15,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 291,
+        "staffMembershipType": {
+          "id": 4,
+          "code": "RA",
+          "name": "Research Analyst"
+        },
+        "propylonUuid": "e5021c51-bdfc-4947-86a3-1b66101694a7",
+        "staffId": 181,
+        "startDate": "2025-11-11",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "committeeDetails": {
+      "defaultRoom": null,
+      "defaultDays": null,
+      "defaultTime": null,
+      "comEmail": null,
+      "zoomEmail": null,
+      "committeeCode": {
+        "id": 50,
+        "code": "EQC",
+        "name": "Environmental Quality Council",
+        "committeeType": {
+          "id": 8,
+          "code": "IC",
+          "description": "Interim Committee"
+        }
+      }
+    },
+    "legislatureId": 2,
+    "propylonUuid": "234a5f9b-c7be-4319-89df-565a8fb1730e",
+    "memberships": [
+      {
+        "id": 1449,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "3851b252-08c8-4d09-88bb-10048c2c6230",
+        "legislatorId": 56,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1451,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "275a2f7e-7086-4e0e-8fb6-e0854e0a79e1",
+        "legislatorId": 158,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1453,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "b0147d60-95b8-49a3-afef-871f6b878203",
+        "legislatorId": 197,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1454,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "0b0d9712-d5b9-44e2-ae9f-156edd9641be",
+        "legislatorId": 140,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1464,
+        "type": {
+          "id": 2,
+          "code": "CH",
+          "name": "Chair"
+        },
+        "propylonUuid": "55474616-2c4b-4ab8-973e-92d38f9776b1",
+        "legislatorId": 61,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1466,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "d525f1cd-98f0-433d-8a3c-5d54d62656dd",
+        "legislatorId": 27,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1514,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "87a4ee6d-587a-45ce-adcf-a14307565217",
+        "legislatorId": 29,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1515,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "24955330-4406-415d-9df3-8ebe2f19a44c",
+        "legislatorId": 155,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1516,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "f3ab31d2-2c83-4acd-ab6f-f88bd4ce1f53",
+        "legislatorId": 161,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1517,
+        "type": {
+          "id": 9,
+          "code": "VC",
+          "name": "Vice Chair"
+        },
+        "propylonUuid": "6e535185-3ec3-48c2-bb35-ffe7846ff40f",
+        "legislatorId": 91,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1518,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "774d9398-c9e2-435c-8278-90f28b58b8f5",
+        "legislatorId": 87,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      },
+      {
+        "id": 1519,
+        "type": {
+          "id": 4,
+          "code": "ME",
+          "name": "Member"
+        },
+        "propylonUuid": "a79742f9-a97e-4bce-a71c-f3039bc15c0b",
+        "legislatorId": 101,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31"
+      }
+    ],
+    "staffMemberships": [
+      {
+        "id": 208,
+        "staffMembershipType": {
+          "id": 8,
+          "code": "AT",
+          "name": "Attorney"
+        },
+        "propylonUuid": "f14cdaa7-5dab-4fe5-88e9-b1e97738db1f",
+        "staffId": 30,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 235,
+        "staffMembershipType": {
+          "id": 5,
+          "code": "SE",
+          "name": "Secretary"
+        },
+        "propylonUuid": "2398e71c-21da-4fa1-ab3d-a862a5cac603",
+        "staffId": 118,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": false
+      },
+      {
+        "id": 260,
+        "staffMembershipType": {
+          "id": 11,
+          "code": "LEA",
+          "name": "Legislative Environmental Analyst"
+        },
+        "propylonUuid": "219f7401-f47c-4dc9-9aa9-222b68551ae5",
+        "staffId": 70,
+        "startDate": "2025-05-12",
+        "endDate": "2026-12-31",
+        "votingMember": null
+      }
+    ]
+  }
+]

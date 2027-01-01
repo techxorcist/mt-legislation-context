@@ -1,0 +1,62 @@
+[
+  {
+    "bill_key": "HB 372",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-02-06T15:00:00",
+    "id": 883,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 372",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-02-11T15:00:00",
+    "id": 922,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 372",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-02-13T15:00:00",
+    "id": 967,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 372",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-24T14:00:00",
+    "id": 2662,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 372",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-25T14:00:00",
+    "id": 2819,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 372",
+    "committee_id": 29,
+    "committee_name": "(S) Fish and Game",
+    "date": "2025-04-08T15:00:00",
+    "id": 3208,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

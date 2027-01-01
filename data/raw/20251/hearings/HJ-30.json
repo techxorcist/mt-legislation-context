@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HJ 30",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-04-08T15:00:00",
+    "id": 3324,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HJ 30",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-04-23T15:00:00",
+    "id": 3695,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

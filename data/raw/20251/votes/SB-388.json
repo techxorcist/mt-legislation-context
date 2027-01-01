@@ -1,0 +1,47 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 160,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 15,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 124,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 229,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 145,
+        "vote": "NO_BY_PROXY"
+      },
+      {
+        "legislator_id": 37,
+        "vote": "NO"
+      },
+      {
+        "legislator_id": 128,
+        "vote": "NO"
+      }
+    ],
+    "bill_key": "SB 388",
+    "bill_status_id": 48695,
+    "chamber": "SENATE",
+    "date": "2025-02-28T12:09:54",
+    "id": 2494,
+    "motion": "do_pass",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

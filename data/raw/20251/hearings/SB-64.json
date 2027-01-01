@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 64",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-01-24T12:00:00",
+    "id": 433,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 64",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-02-10T12:00:00",
+    "id": 977,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

@@ -1,0 +1,3793 @@
+{
+ "components": {
+  "schemas": {
+   "ActiveSession": {
+    "properties": {
+     "id": {
+      "description": "Active Session Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sessionId": {
+      "description": "Session Id",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "sessionId"
+    ],
+    "type": "object"
+   },
+   "AffectedMcaBillSection": {
+    "properties": {
+     "amendOrRepeal": {
+      "deprecated": true,
+      "description": "Amend Or Repeal - deprecated, use purpose instead",
+      "enum": [
+       "AMEND",
+       "REPEAL"
+      ],
+      "type": "string"
+     },
+     "bill": {
+      "$ref": "#/components/schemas/Bill"
+     },
+     "billSection": {
+      "description": "Bill Section",
+      "format": "int32",
+      "type": "integer"
+     },
+     "chapterNumber": {
+      "description": "Chapter Number",
+      "maxLength": 30,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Affected MCA Bill Section Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "purpose": {
+      "description": "Purpose - replaces amend or repeal",
+      "enum": [
+       "AMEND",
+       "REPEAL",
+       "NEW"
+      ],
+      "type": "string"
+     },
+     "sectionNumber": {
+      "description": "Section Number",
+      "maxLength": 30,
+      "minLength": 0,
+      "type": "string"
+     },
+     "title": {
+      "description": "Title",
+      "maxLength": 30,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill"
+    ],
+    "type": "object"
+   },
+   "Amendment": {
+    "properties": {
+     "bill": {
+      "$ref": "#/components/schemas/Bill"
+     },
+     "billVersion": {
+      "description": "Bill Version",
+      "format": "int32",
+      "type": "integer"
+     },
+     "combo": {
+      "description": "Combo Indicator",
+      "type": "boolean"
+     },
+     "drafterStaffMemberId": {
+      "description": "Staff member Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "id": {
+      "description": "Amendment id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "number": {
+      "description": "number",
+      "format": "int32",
+      "type": "integer"
+     },
+     "requestorId": {
+      "description": "Requestor Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "section": {
+      "description": "Amendment section letter",
+      "maxLength": 50,
+      "minLength": 0,
+      "type": "string"
+     },
+     "type": {
+      "description": "Type",
+      "enum": [
+       "COMMITTEE",
+       "FLOOR",
+       "GOVERNOR"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill",
+     "billVersion",
+     "number"
+    ],
+    "type": "object"
+   },
+   "AmendmentFilterCriteria": {
+    "description": "Filtering criteria for searching amendments",
+    "properties": {
+     "amendmentIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "billIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "Bill": {
+    "properties": {
+     "billNumber": {
+      "description": "Bill number - can be null if bill remains a draft.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "billType": {
+      "$ref": "#/components/schemas/BillType"
+     },
+     "carrierId": {
+      "description": "Carrier Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "deadlineCodeId": {
+      "description": "Deadline Code Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "drafterStaffMemberId": {
+      "description": "Drafter Staff Member Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "enrolled": {
+      "description": "Enrolled Indicator",
+      "type": "boolean"
+     },
+     "id": {
+      "description": "Bill Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sessionId": {
+      "deprecated": true,
+      "description": "Session ID draft - deprecated, use sessionID of draft property instead",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sessionLawChapter": {
+      "$ref": "#/components/schemas/BillSessionLawChapter"
+     },
+     "sessionLawChapterNumber": {
+      "deprecated": true,
+      "description": "Session Law chapter Number - deprecated, use number of sessionLawChapter property instead",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sponsorId": {
+      "description": "ID of sponsor - can be null as bill will not get a sponsor if it is not introduced.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "versionNumber": {
+      "description": "Version Number",
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "BillContent": {
+    "properties": {
+     "bill": {
+      "$ref": "#/components/schemas/Bill"
+     },
+     "content": {
+      "description": "Text of bill",
+      "type": "string"
+     },
+     "id": {
+      "description": "ID of bill content",
+      "format": "int64",
+      "type": "integer"
+     },
+     "longTitle": {
+      "description": "Long title of bill",
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill"
+    ],
+    "type": "object"
+   },
+   "BillCosponsor": {
+    "properties": {
+     "bill": {
+      "$ref": "#/components/schemas/Bill"
+     },
+     "cosponsorId": {
+      "description": "ID of legislator that cosponsored the bill",
+      "format": "int64",
+      "type": "integer"
+     },
+     "id": {
+      "description": "Cosponsor Id",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "bill",
+     "cosponsorId"
+    ],
+    "type": "object"
+   },
+   "BillCosponsorFilterCriteria": {
+    "description": "Filtering criteria for searching billCosponsors",
+    "properties": {
+     "billIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "BillFilterCriteria": {
+    "description": "Criteria to filter bills",
+    "properties": {
+     "billIds": {
+      "description": "Collection of IDs by which to search bills",
+      "example": [
+       14,
+       15,
+       16
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "billNumbers": {
+      "description": "Collection of bill numbers",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "billProgressCategoryIds": {
+      "description": "Collection of IDs of bill progress categories",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "billStatusCodeIds": {
+      "description": "Filter By Bills Status Code Ids",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "billTypeIds": {
+      "description": "Collection of bill type IDs - cannot be used with billTypeIsNull",
+      "example": [
+       1,
+       2,
+       3,
+       3,
+       4,
+       5
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "billTypeIsNull": {
+      "description": "Whether bill type is null - cannot be used with billTypeIds",
+      "example": true,
+      "type": "boolean"
+     },
+     "byRequestOfFields": {
+      "$ref": "#/components/schemas/ByRequestOfFields"
+     },
+     "carrierIds": {
+      "description": "Collection of IDs of carrier",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "chambers": {
+      "description": "Collection of Chamber types",
+      "example": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "items": {
+       "enum": [
+        "HOUSE",
+        "SENATE"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "contentParts": {
+      "description": "Collection of Parts of Content",
+      "example": [
+       "collection",
+       "of string",
+       "parts",
+       "to search"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "cosponsorIds": {
+      "description": "Collection of IDs of cosponsors",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "deadlineCodeIds": {
+      "description": "Collection of deadline Code Ids",
+      "example": [
+       1,
+       2,
+       3,
+       3,
+       4,
+       5
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "draftNumbers": {
+      "description": "Collection of draft numbers",
+      "example": [
+       "LC1002",
+       "LC3201"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "drafterIds": {
+      "description": "Collection of IDs of drafters. Drafters are staff members.",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "enrolled": {
+      "description": "Whether bill is enrolled",
+      "example": true,
+      "type": "boolean"
+     },
+     "fiscalNote": {
+      "description": "If Fiscal Note Indicator is true or false",
+      "example": false,
+      "type": "boolean"
+     },
+     "hasAmendments": {
+      "description": "Whether bill has amendments",
+      "example": false,
+      "type": "boolean"
+     },
+     "latestBillStatusCodeProgressCategoryIds": {
+      "description": "IDs progress categories by which to limit latest status of bill by",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "latestBillStatusEffectivePeriod": {
+      "$ref": "#/components/schemas/BillStatusEffectivePeriod",
+      "description": "Period within which latest bills status by bill status code must fall"
+     },
+     "latestBillStatusProgressCategoryEffectivePeriod": {
+      "$ref": "#/components/schemas/ProgressCategoryEffectivePeriod",
+      "description": "Period within which latest bill status by progress category ID for bill must fall"
+     },
+     "legalNote": {
+      "description": "If Legal Note Indicator is true or false",
+      "example": true,
+      "type": "boolean"
+     },
+     "longTitleParts": {
+      "description": "Collection of Parts of Long Title",
+      "example": [
+       "collection",
+       "of string",
+       "parts",
+       "to search"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "optionalFields": {
+      "$ref": "#/components/schemas/OptionalFields"
+     },
+     "preIntroRequired": {
+      "description": "Whether pre-introduction is required",
+      "example": false,
+      "type": "boolean"
+     },
+     "requesterFields": {
+      "$ref": "#/components/schemas/RequesterFields"
+     },
+     "requesterLegislatorIds": {
+      "description": "Collection of IDs of the legislators that requested the bill",
+      "example": [
+       16,
+       32,
+       48
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "requesterOrganizationIds": {
+      "description": "Collection of IDs of the organizations (including agency) that requested the bill",
+      "example": [
+       16,
+       32,
+       48
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "sessionIds": {
+      "description": "Collection of session IDs",
+      "example": [
+       2
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "sessionLawChapterNumbers": {
+      "description": "Session LAW chapter numbers to filter by",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "shortTitleParts": {
+      "description": "Collection of Parts of Short Title",
+      "example": [
+       "Revise",
+       "tax"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "sponsorIds": {
+      "description": "Collection of legislator IDs that must be sponsor of bills (must match sponsorId of bills)",
+      "example": [
+       76,
+       77,
+       78
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "standingCommitteeIds": {
+      "description": "Collection of IDs of standing committees of bill draft statuses",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "subjectIds": {
+      "description": "Collection of subject IDs",
+      "example": [
+       1,
+       2,
+       3,
+       3,
+       4,
+       5
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "BillProgressCategory": {
+    "properties": {
+     "code": {
+      "description": "Bill Progess Type Code",
+      "format": "int64",
+      "type": "integer"
+     },
+     "description": {
+      "description": "Bill Progres Type Description",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Bill Progress Category Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sortOrder": {
+      "description": "Bill Progess Sort Order",
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "description"
+    ],
+    "type": "object"
+   },
+   "BillSessionLawChapter": {
+    "properties": {
+     "assignedDate": {
+      "description": "Session law chapter number Assigned Date",
+      "format": "date-time",
+      "type": "string"
+     },
+     "number": {
+      "description": "Session law chapter number - can be null if bill remains a draft.",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "BillStatus": {
+    "properties": {
+     "billProgressCategory": {
+      "$ref": "#/components/schemas/BillProgressCategory",
+      "description": "Bill progress category"
+     },
+     "billStatusCode": {
+      "$ref": "#/components/schemas/BillStatusCode",
+      "description": "Code of bill status"
+     },
+     "executiveActionId": {
+      "description": "ID of executive action",
+      "format": "int64",
+      "type": "integer"
+     },
+     "id": {
+      "description": "Bill Status Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "result": {
+      "description": "Bill status result",
+      "enum": [
+       "BILL_CONCURRED",
+       "BILL_NOT_CONCURRED",
+       "BILL_CONCURRED_AS_AMENDED",
+       "BILL_NOT_CONCURRED_AS_AMENDED",
+       "BILL_PASSED",
+       "BILL_NOT_PASSED",
+       "BILL_PASSED_AS_AMENDED",
+       "BILL_NOT_PASSED_AS_AMENDED",
+       "BILL_NOT_TABLED",
+       "BILL_REMOVED_FROM_TABLE",
+       "BILL_TABLED",
+       "MOTION_CARRIED",
+       "MOTION_FAILED",
+       "NO_REVOTE_ON_PREVIOUS_ACTION",
+       "REPORT_ADOPTED",
+       "REPORT_REJECTED",
+       "RESOLUTION_ADOPTED",
+       "RESOLUTION_ADOPTED_AS_AMENDED",
+       "RESOLUTION_FAILED",
+       "RESOLUTION_FAILED_AS_AMENDED",
+       "REVOTE_ON_PREVIOUS_ACTION",
+       "VETO_NOT_OVERRIDDEN",
+       "VETO_OVERRIDDEN"
+      ],
+      "type": "string"
+     },
+     "scheduledBillHearingId": {
+      "description": "Scheduled bill hearing ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "standingCommitteeId": {
+      "description": "ID of standing committee - can be null, for example, if bill is vetoed",
+      "format": "int64",
+      "type": "integer"
+     },
+     "timeStamp": {
+      "description": "Time Stamp",
+      "format": "date-time",
+      "type": "string"
+     },
+     "vote": {
+      "$ref": "#/components/schemas/Vote",
+      "description": "Associated vote for this bill status"
+     }
+    },
+    "required": [
+     "billStatusCode",
+     "timeStamp"
+    ],
+    "type": "object"
+   },
+   "BillStatusCode": {
+    "properties": {
+     "actionWeight": {
+      "description": "Action weight",
+      "enum": [
+       "HARD",
+       "SOFT"
+      ],
+      "type": "string"
+     },
+     "billProgressCategory": {
+      "$ref": "#/components/schemas/BillProgressCategory",
+      "deprecated": true,
+      "description": "Deprecated - use billProgressCategory attribute of BillStatus entity"
+     },
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "type": "string"
+     },
+     "code": {
+      "description": "Status code",
+      "maxLength": 30,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "ID of bill status code",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Status name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "standingCommitteeStatusGrouping": {
+      "$ref": "#/components/schemas/StandingCommitteeStatusGrouping"
+     }
+    },
+    "required": [
+     "billProgressCategory",
+     "chamber",
+     "standingCommitteeStatusGrouping"
+    ],
+    "type": "object"
+   },
+   "BillStatusEffectivePeriod": {
+    "properties": {
+     "billStatusCodeId": {
+      "deprecated": true,
+      "description": "Deprecated - use billStatusCodeIds instead",
+      "format": "int64",
+      "type": "integer"
+     },
+     "billStatusCodeIds": {
+      "description": "Collection of bill status code IDs by which to limit bills by status",
+      "example": [
+       5,
+       295,
+       299,
+       313,
+       335
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "endDate": {
+      "description": "End date of effective period by which to return bills by status",
+      "example": "2025-05-27T06:00:00",
+      "format": "date-time",
+      "type": "string"
+     },
+     "startDate": {
+      "description": "Start date of effective period by which to return bills by status",
+      "example": "2024-12-22T06:00:00",
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "BillType": {
+    "properties": {
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "type": "string"
+     },
+     "code": {
+      "description": "Bill Type Code",
+      "maxLength": 2,
+      "minLength": 0,
+      "type": "string"
+     },
+     "description": {
+      "description": "Bill Type Description",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Bill Type Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sortOrder": {
+      "description": "Bill Type Sort Order ",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "chamber",
+     "code",
+     "sortOrder"
+    ],
+    "type": "object"
+   },
+   "ByRequestOfFields": {
+    "properties": {
+     "id": {
+      "description": "ID of committee or organization that bill was requested on behalf of",
+      "example": 1,
+      "format": "int64",
+      "type": "integer"
+     },
+     "requestType": {
+      "description": "Indicates the type of entity that the ID references (legislator, committee, etc.)",
+      "enum": [
+       "STANDING_COMMITTEE",
+       "NON_STANDING_COMMITTEE",
+       "ORGANIZATION"
+      ],
+      "example": "STANDING_COMMITTEE",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ExceptionResponse": {
+    "properties": {
+     "className": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "GovernorBillVeto": {
+    "properties": {
+     "bill": {
+      "$ref": "#/components/schemas/Bill",
+      "description": "Bill"
+     },
+     "id": {
+      "description": "Id of Governor Bill Veto",
+      "format": "int64",
+      "type": "integer"
+     },
+     "overrideVotes": {
+      "description": "Override Votes",
+      "items": {
+       "$ref": "#/components/schemas/GovernorBillVetoOverrideVote"
+      },
+      "type": "array"
+     },
+     "pollReturnedDate": {
+      "description": "Poll Returned Date",
+      "format": "date",
+      "type": "string"
+     },
+     "section": {
+      "description": "Section",
+      "maxLength": 160,
+      "minLength": 0,
+      "type": "string"
+     },
+     "status": {
+      "description": "Whether governor bill veto passed or failed",
+      "enum": [
+       "PASSED",
+       "FAILED"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill"
+    ],
+    "type": "object"
+   },
+   "GovernorBillVetoOverrideVote": {
+    "properties": {
+     "id": {
+      "description": "Governor Bill Veto Override Vote",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatorId": {
+      "description": "ID of Legislator",
+      "format": "int64",
+      "type": "integer"
+     },
+     "voteType": {
+      "description": "Vote Override Vote Type (Yes, No, No_reply)",
+      "enum": [
+       "YES",
+       "NO",
+       "NO_REPLY"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "legislatorId",
+     "voteType"
+    ],
+    "type": "object"
+   },
+   "LegislatorVote": {
+    "properties": {
+     "id": {
+      "description": "Legislator Vote Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatorId": {
+      "description": "Legislator Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "vote": {
+      "$ref": "#/components/schemas/Vote"
+     },
+     "voteType": {
+      "description": "Vote Type",
+      "enum": [
+       "YES",
+       "NO",
+       "YES_EXCUSED",
+       "NO_EXCUSED",
+       "EXCUSED",
+       "ABSENT",
+       "NOT_VOTING"
+      ],
+      "type": "string"
+     },
+     "votingMemberStatus": {
+      "description": "Voting member status",
+      "enum": [
+       "PRESENT",
+       "EXCUSED",
+       "ABSENT",
+       "NOT_VOTING"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "legislatorId",
+     "vote"
+    ],
+    "type": "object"
+   },
+   "LegislatorVoteFilterCriteria": {
+    "description": "Criteria to Legislator Vote",
+    "properties": {
+     "billIds": {
+      "description": "Collection of IDs by which to search bills",
+      "example": [
+       1,
+       2
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "billStatusCodeIds": {
+      "description": "Collection of IDs by which to search status Codes",
+      "example": [
+       1,
+       2
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "legislatorIds": {
+      "description": "Collection of Legislator Ids",
+      "example": [
+       16,
+       32,
+       48
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "sessionIds": {
+      "description": "Collection of session IDs",
+      "example": [
+       1,
+       2
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "voteDates": {
+      "description": "Collection of vote datses in the format YYYY-MM-DD",
+      "example": [
+       "2025-01-08",
+       "2024-01-08"
+      ],
+      "items": {
+       "format": "date",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "voteTypes": {
+      "description": "Collection of Vote Types",
+      "example": [
+       "YES",
+       "NO"
+      ],
+      "items": {
+       "enum": [
+        "YES",
+        "NO",
+        "YES_EXCUSED",
+        "NO_EXCUSED",
+        "EXCUSED",
+        "ABSENT",
+        "NOT_VOTING"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "OptionalFields": {
+    "description": "Criteria to be applied optionally (logical OR conditions)",
+    "properties": {
+     "billNumber": {
+      "description": "Number of the Bill",
+      "example": 137,
+      "format": "int64",
+      "type": "integer"
+     },
+     "carrierIds": {
+      "description": "Collection of IDs of carrier - can be null",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "draftNumber": {
+      "description": "Draft number of the Bill",
+      "example": "LC0012",
+      "type": "string"
+     },
+     "requesterLegislatorIds": {
+      "description": "Collection of Requester Ids (legislator, agency, etc. based off type",
+      "example": [
+       16,
+       32,
+       48
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "requesterOrganizationIds": {
+      "description": "Collection of Requester Ids (legislator, agency, etc. based off type",
+      "example": [
+       16,
+       32,
+       48
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "sessionLawChapterNumber": {
+      "description": "Session law chapter number - can be null if bill remains a draft",
+      "example": 1,
+      "format": "int64",
+      "type": "integer"
+     },
+     "shortTitle": {
+      "description": "short Title of the Bill",
+      "example": "Generally revise subdivision laws",
+      "type": "string"
+     },
+     "shortTitleParts": {
+      "description": "Collection of Parts of Short Title",
+      "example": [
+       "Revise",
+       "tax"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "sponsorIds": {
+      "description": "Collection of IDs of sponsor - can be null as bill will not get a sponsor if it is not introduced.",
+      "example": [
+       39,
+       76,
+       84
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "ProgressCategoryEffectivePeriod": {
+    "properties": {
+     "endDate": {
+      "description": "End date of effective period by which to return bills by progress category",
+      "format": "date-time",
+      "type": "string"
+     },
+     "progressCategoryIds": {
+      "description": "Collection of IDs of Bill Progress Category by which to limit results",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "startDate": {
+      "description": "Start date of effective period by which to return bills by progress category",
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "RequesterFields": {
+    "properties": {
+     "id": {
+      "description": "ID of requester",
+      "example": 12,
+      "format": "int64",
+      "type": "integer"
+     },
+     "type": {
+      "description": "Indicates the type of requester that the ID references (legislator, committee, etc.)",
+      "enum": [
+       "LEGISLATOR",
+       "NON_STANDING_COMMITTEE",
+       "STANDING_COMMITTEE",
+       "AGENCY_ON_BEHALF_OF_NON_STANDING_COMMITTEE",
+       "AGENCY_ON_BEHALF_OF_STANDING_COMMITTEE",
+       "ELECTED_OFFICIAL_POSITION",
+       "AGENCY"
+      ],
+      "example": "LEGISLATOR",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "SessionLawEffectiveDate": {
+    "properties": {
+     "bill": {
+      "$ref": "#/components/schemas/Bill"
+     },
+     "effectiveDate": {
+      "description": "Effective Date",
+      "format": "date",
+      "type": "string"
+     },
+     "effectiveDateQualifier": {
+      "description": "Effective Date Qualifier",
+      "type": "string"
+     },
+     "id": {
+      "description": "Session Law Effective Date Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "order": {
+      "description": "Order",
+      "format": "int32",
+      "type": "integer"
+     },
+     "sectionDescription": {
+      "description": "Section Description",
+      "maxLength": 200,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeStatusGrouping": {
+    "properties": {
+     "id": {
+      "description": "Standing Committee Status Group Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Standing Committee Status Group Name",
+      "maxLength": 50,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "SubjectCode": {
+    "properties": {
+     "code": {
+      "description": "Code",
+      "maxLength": 30,
+      "minLength": 0,
+      "type": "string"
+     },
+     "description": {
+      "description": "Description",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Subject Code Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "primary": {
+      "description": "Whether Subject Code is Primary",
+      "type": "boolean"
+     },
+     "revenueAndAprops": {
+      "description": "Revenue And Approps",
+      "enum": [
+       "REVENUE",
+       "APPROPRIATION"
+      ],
+      "type": "string"
+     },
+     "voteMajorityType": {
+      "description": "Vote majority type",
+      "enum": [
+       "THREE_FIFTHS",
+       "TWO_THIRDS",
+       "THREE_FOURTHS",
+       "TWO_THIRDS_LEGISLATURE",
+       "SIMPLE"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "primary"
+    ],
+    "type": "object"
+   },
+   "Vote": {
+    "properties": {
+     "amendmentNumber": {
+      "description": "Amendment Number",
+      "maxLength": 30,
+      "minLength": 0,
+      "type": "string"
+     },
+     "bill": {
+      "$ref": "#/components/schemas/Bill"
+     },
+     "billStatus": {
+      "$ref": "#/components/schemas/BillStatus",
+      "deprecated": true,
+      "description": "Deprecated - use the 'vote' property of associated 'BillStatus' instead"
+     },
+     "dateTime": {
+      "description": "Date Time",
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "description": "ID of vote",
+      "format": "int64",
+      "type": "integer"
+     },
+     "motion": {
+      "description": "Motion",
+      "maxLength": 75,
+      "minLength": 0,
+      "type": "string"
+     },
+     "orderOfBusinessId": {
+      "description": "Order Of Business Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sessionId": {
+      "description": "Session Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "systemId": {
+      "$ref": "#/components/schemas/VoteSystemId"
+     },
+     "voteMotion": {
+      "description": "VoteMotion",
+      "enum": [
+       "DO_PASS",
+       "DO_NOT_PASS",
+       "DO_PASS_AS_AMEND",
+       "DO_NOT_PASS_AS_AMEND",
+       "DO_ADOPT",
+       "DO_NOT_ADOPT",
+       "DO_ADOPT_AS_AMEND",
+       "DO_NOT_ADOPT_AS_AMEND",
+       "DO_CONCUR",
+       "DO_NOT_CONCUR",
+       "DO_CONCUR_AS_AMEND",
+       "DO_NOT_CONCUR_AS_AMEND",
+       "BE_AMENDED",
+       "SECOND_READING_BLAST",
+       "THIRD_READING_BLAST",
+       "GENERAL_MOTION",
+       "RECONSIDER_ACTION",
+       "INDEFINITE_POSTPONE"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "bill",
+     "sessionId"
+    ],
+    "type": "object"
+   },
+   "VoteFilterCriteria": {
+    "description": "Filtering criteria for searching votes",
+    "properties": {
+     "billIds": {
+      "description": "Collection of IDs by which to search by bill Ids",
+      "example": [
+       1,
+       2
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "VoteSystemId": {
+    "properties": {
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "type": "string"
+     },
+     "sequence": {
+      "description": "Sequence",
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "chamber",
+     "sequence"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Bounded context for bills",
+  "title": "Bills Service",
+  "version": "0.291.2"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/v1/activeSessions/getActiveSession": {
+   "get": {
+    "operationId": "getActiveSession",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ActiveSession"
+        }
+       }
+      },
+      "description": "Active session found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ActiveSession"
+        }
+       }
+      },
+      "description": "Active session is not yet set"
+     }
+    },
+    "tags": [
+     "Active Sessions"
+    ]
+   }
+  },
+  "/v1/activeSessions/setActiveSession": {
+   "post": {
+    "operationId": "updateSession",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ActiveSession"
+        }
+       }
+      },
+      "description": "Active session set and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ActiveSession"
+        }
+       }
+      },
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ActiveSession"
+        }
+       }
+      },
+      "description": "Caller does not have required permissions"
+     }
+    },
+    "tags": [
+     "Active Sessions"
+    ]
+   }
+  },
+  "/v1/affectedMcaBillSections": {
+   "post": {
+    "description": "creates a Affected Mca Bill Section for an authenticated user",
+    "operationId": "create_2",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AffectedMcaBillSection"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Affected Mca Bill Section successfully created"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Caller does not have required permissions"
+     },
+     "409": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Affected Mca Bill Section exists"
+     }
+    },
+    "summary": "Create an Affected Mca Bill Section ",
+    "tags": [
+     "Affected MCA Bill Sections"
+    ]
+   }
+  },
+  "/v1/affectedMcaBillSections/findByBillId": {
+   "get": {
+    "operationId": "findByBillId_6",
+    "parameters": [
+     {
+      "description": "Finds MCA sections by bill ID",
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AffectedMcaBillSection"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all affected MCA Sections by bill id or an empty collection if no affected sections exist",
+    "tags": [
+     "Affected MCA Bill Sections"
+    ]
+   }
+  },
+  "/v1/affectedMcaBillSections/{id}": {
+   "delete": {
+    "operationId": "delete_2",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Affected Mca Bill Section with supplied ID successfully deleted"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "description": "Caller does not have required permissions"
+     },
+     "404": {
+      "description": "Affected Mca Bill Section with supplied ID not found"
+     }
+    },
+    "summary": "Deletes the Affected Mca Bill Section with the supplied ID",
+    "tags": [
+     "Affected MCA Bill Sections"
+    ]
+   },
+   "get": {
+    "operationId": "findById_1",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Affected Mca Bill Section found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Affected Mca Bill Section with supplied ID not found"
+     }
+    },
+    "summary": "Find Affected Mca Bill Section with supplied id",
+    "tags": [
+     "Affected MCA Bill Sections"
+    ]
+   },
+   "put": {
+    "operationId": "update_1",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AffectedMcaBillSection"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Updated an Affected Mca Bill Section with the supplied ID "
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Caller does not have required permissions"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AffectedMcaBillSection"
+        }
+       }
+      },
+      "description": "Affected Mca Bill Section with supplied ID not found"
+     }
+    },
+    "summary": "Update an existing Affected Mca Bill Section with supplied id",
+    "tags": [
+     "Affected MCA Bill Sections"
+    ]
+   }
+  },
+  "/v1/amendments/findByBillId": {
+   "get": {
+    "operationId": "findByBillId_5",
+    "parameters": [
+     {
+      "description": "Bill ID",
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Amendment"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all bill amendments by bill ID or an empty collection if no amendments exist",
+    "tags": [
+     "Amendments"
+    ]
+   }
+  },
+  "/v1/amendments/search": {
+   "post": {
+    "description": "Performs a search for amendments based on supplied criteria. Supports pagination",
+    "operationId": "search_4",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AmendmentFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response with the list of filtered amendments"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search amendments based on filter criteria",
+    "tags": [
+     "Amendments"
+    ]
+   }
+  },
+  "/v1/amendments/{id}": {
+   "get": {
+    "description": "Returns amendments associated with id",
+    "operationId": "findById_4",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Amendment"
+        }
+       }
+      },
+      "description": "Amendments associated with id found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Amendment"
+        }
+       }
+      },
+      "description": "Amendments not found with id"
+     }
+    },
+    "summary": "Finds amendments by Id",
+    "tags": [
+     "Amendments"
+    ]
+   }
+  },
+  "/v1/billContents/findByBillId": {
+   "get": {
+    "operationId": "findByBillId_4",
+    "parameters": [
+     {
+      "description": "ID of bill to return content of",
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BillContent"
+        }
+       }
+      },
+      "description": "Bill with ID has content and content is returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BillContent"
+        }
+       }
+      },
+      "description": "Bill with ID does not have content"
+     }
+    },
+    "summary": "Returns content of bill with supplied ID",
+    "tags": [
+     "Bill Contents"
+    ]
+   }
+  },
+  "/v1/billCosponsors/findByBillId": {
+   "get": {
+    "operationId": "findByBillId_3",
+    "parameters": [
+     {
+      "description": "ID of bill to return content of",
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BillCosponsor"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all Bill Cosponsors with the supplied BillId or an empty collection if none match",
+    "tags": [
+     "Bill Cosponsors"
+    ]
+   }
+  },
+  "/v1/billCosponsors/search": {
+   "post": {
+    "description": "Performs a search for billCosponsors based on supplied criteria. Supports pagination",
+    "operationId": "search_3",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BillCosponsorFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response with the list of filtered billCosponsors"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search billCosponsors based on filter criteria",
+    "tags": [
+     "Bill Cosponsors"
+    ]
+   }
+  },
+  "/v1/billProgressCategories": {
+   "get": {
+    "operationId": "findAll_4",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BillProgressCategory"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get All Bill Progress Categories",
+    "tags": [
+     "Bill Progress Categories"
+    ]
+   }
+  },
+  "/v1/billStatusCodes": {
+   "get": {
+    "description": "Returns all bill status codes or an empty list if none exist",
+    "operationId": "findAll_3",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BillStatusCode"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Bill status codes successfully returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Finds all bill status codes",
+    "tags": [
+     "Bill Status Codes"
+    ]
+   }
+  },
+  "/v1/billTypes": {
+   "get": {
+    "description": "Returns all bill types or an empty list if none exist",
+    "operationId": "findAll_2",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BillType"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Bill types successfully returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Find all bill types",
+    "tags": [
+     "Bill Types"
+    ]
+   }
+  },
+  "/v1/billTypes/{id}": {
+   "get": {
+    "description": "Returns bill type with ID",
+    "operationId": "findById_3",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BillType"
+        }
+       }
+      },
+      "description": "Bill type with ID successfully returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BillType"
+        }
+       }
+      },
+      "description": "Bill type with ID not found"
+     }
+    },
+    "summary": "Returns bill type with ID",
+    "tags": [
+     "Bill Types"
+    ]
+   }
+  },
+  "/v1/bills": {
+   "get": {
+    "deprecated": true,
+    "operationId": "findAll_1",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Bill"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all bills or an empty collection if no bills exist",
+    "tags": [
+     "Bills"
+    ]
+   }
+  },
+  "/v1/bills/filter": {
+   "post": {
+    "description": "Performs a search for bills filtered on multiple supplied criterion",
+    "operationId": "filter",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "countProperty",
+      "in": "query",
+      "name": "countProperty",
+      "required": false,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     },
+     {
+      "description": "Properties to sort by",
+      "example": "billType.sortOrder,desc",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "items": {
+         "$ref": "#/components/schemas/BillFilterCriteria"
+        },
+        "type": "array"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response of bills filtered by multiple criterion"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Filters bills based on multiple filter criteria",
+    "tags": [
+     "Bills Search"
+    ]
+   }
+  },
+  "/v1/bills/findByBillTypeCodeAndBillNumberAndDraftSessionId": {
+   "get": {
+    "operationId": "findByBillTypeCodeAndBillNumberAndDraftSessionId",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "billTypeCode",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "billNumber",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Bill with supplied bill type code, number, and session ID found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Bill does not exist with supplied bill type code, number, and session ID"
+     }
+    },
+    "summary": "Find bill with bill type code, number, and session ID",
+    "tags": [
+     "Bills"
+    ]
+   }
+  },
+  "/v1/bills/findBySessionId": {
+   "get": {
+    "operationId": "findBySessionId",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Bill"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Bills By Session Id",
+    "tags": [
+     "Bills"
+    ]
+   }
+  },
+  "/v1/bills/findBySessionIdAndDraftNumber": {
+   "get": {
+    "operationId": "findBySessionIdAndDraftNumber",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Draft number",
+      "in": "query",
+      "name": "draftNumber",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Bill with supplied session ID and draft number found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Bill does not exist with supplied session ID and draft number"
+     }
+    },
+    "summary": "Find bill with session ID and draft number",
+    "tags": [
+     "Bills"
+    ]
+   }
+  },
+  "/v1/bills/findBySessionIdAndSponsorIdOrCarrierId": {
+   "get": {
+    "operationId": "findBySessionIdAndSponsorIdOrCarrierId",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Sponsor Id",
+      "in": "query",
+      "name": "sponsorId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Carrier Id",
+      "in": "query",
+      "name": "carrierId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Bill"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all bills if a legislator is either a sponsor or carrier or an empty collection if none match",
+    "tags": [
+     "Bills"
+    ]
+   }
+  },
+  "/v1/bills/search": {
+   "post": {
+    "description": "Performs a search for bills based on supplied criteria. Supports pagination.",
+    "operationId": "search_2",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "deprecated": true,
+      "description": "Whether to include counts of bill properties - deprecated, use countProperty",
+      "example": true,
+      "in": "query",
+      "name": "includeCounts",
+      "required": false,
+      "schema": {
+       "default": false,
+       "type": "boolean"
+      }
+     },
+     {
+      "description": "Properties by which to count",
+      "example": "billType.chamber",
+      "in": "query",
+      "name": "countProperty",
+      "required": false,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     },
+     {
+      "description": "Properties to sort by",
+      "example": "billType.sortOrder,desc",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BillFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response with the list of filtered bills"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search bills based on filter criteria",
+    "tags": [
+     "Bills Search"
+    ]
+   }
+  },
+  "/v1/bills/{id}": {
+   "get": {
+    "operationId": "findById_2",
+    "parameters": [
+     {
+      "description": "Bill ID",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Bill with supplied ID was not found"
+     }
+    },
+    "summary": "Get Bill Details by Bill ID",
+    "tags": [
+     "Bills"
+    ]
+   }
+  },
+  "/v1/bills/{id}/sessionLawChapter": {
+   "patch": {
+    "operationId": "updateSessionLawChapter",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BillSessionLawChapter"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Bill"
+        }
+       }
+      },
+      "description": "Session Law Chapter for the Bill with supplied bill ID for authenticated user found and updated"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Update Session Law Chapter for the Bill for authenticated User with supplied bill ID",
+    "tags": [
+     "Bills"
+    ]
+   }
+  },
+  "/v1/governorBillVetoes": {
+   "post": {
+    "description": "Creates a new governor Bill Veto from the supplied governor Bill Veto name.",
+    "operationId": "create_1",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GovernorBillVeto"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/GovernorBillVeto"
+        }
+       }
+      },
+      "description": "New governor Bill Vetoes returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Create a new governor Bill Veto",
+    "tags": [
+     "Governor Bill Vetoes"
+    ]
+   }
+  },
+  "/v1/governorBillVetoes/findByBillId": {
+   "get": {
+    "operationId": "findByBillId_2",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/GovernorBillVeto"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Governor Bill Vetoes found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "tags": [
+     "Governor Bill Vetoes"
+    ]
+   }
+  },
+  "/v1/legislatorVotes/search": {
+   "post": {
+    "description": "Performs a search for Legislator Votes based on supplied criteria. Supports pagination.",
+    "operationId": "search_1",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 150,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Properties to sort by",
+      "example": "vote.dateTime",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Whether to include counts of legislator vote properties",
+      "example": true,
+      "in": "query",
+      "name": "includeCounts",
+      "required": false,
+      "schema": {
+       "default": false,
+       "type": "boolean"
+      }
+     },
+     {
+      "description": "Whether to reduce results (remove complex associations) - experimental",
+      "example": false,
+      "in": "query",
+      "name": "reduce",
+      "required": false,
+      "schema": {
+       "default": false,
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegislatorVoteFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LegislatorVote"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered Legislator Votes"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search Legislator Votes based on filter criteria",
+    "tags": [
+     "Legislator Votes Search"
+    ]
+   }
+  },
+  "/v1/sessionLawEffectiveDates": {
+   "post": {
+    "description": "creates a Session Law Effective Date for an authenticated user",
+    "operationId": "create",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionLawEffectiveDate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Session Law Effective Date successfully created"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Caller does not have required permissions"
+     },
+     "409": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Session Law Effective Date exists"
+     }
+    },
+    "summary": "Create a Session Law Effective Date ",
+    "tags": [
+     "Session Law Effective Dates"
+    ]
+   }
+  },
+  "/v1/sessionLawEffectiveDates/findByBillId": {
+   "get": {
+    "operationId": "findByBillId_1",
+    "parameters": [
+     {
+      "description": "Bill ID",
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SessionLawEffectiveDate"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all Session Law Effective Dates with the supplied Bill Id or an empty collection if none match",
+    "tags": [
+     "Session Law Effective Dates"
+    ]
+   }
+  },
+  "/v1/sessionLawEffectiveDates/{id}": {
+   "delete": {
+    "operationId": "delete_1",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Session Law Effective Date with supplied ID successfully deleted"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "description": "Caller does not have required permissions"
+     },
+     "404": {
+      "description": "Session Law Effective Date with supplied ID not found"
+     }
+    },
+    "summary": "Deletes the Session Law Effective Date with the supplied ID",
+    "tags": [
+     "Session Law Effective Dates"
+    ]
+   },
+   "get": {
+    "operationId": "findById",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Session Law Effective Date found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Session Law Effective Date with supplied ID not found"
+     }
+    },
+    "summary": "Find Session Law Effective Date with supplied id",
+    "tags": [
+     "Session Law Effective Dates"
+    ]
+   },
+   "put": {
+    "operationId": "update",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionLawEffectiveDate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Updated an Session Law Effective Date with the supplied ID "
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Caller does not have required permissions"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionLawEffectiveDate"
+        }
+       }
+      },
+      "description": "Session Law Effective Date with supplied ID not found"
+     }
+    },
+    "summary": "Update an existing Session Law Effective Date with supplied id",
+    "tags": [
+     "Session Law Effective Dates"
+    ]
+   }
+  },
+  "/v1/subjectCodes": {
+   "get": {
+    "operationId": "findAll",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SubjectCode"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Bill subject codes returned successfully"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all bill subject codes",
+    "tags": [
+     "Subject Codes"
+    ]
+   },
+   "post": {
+    "operationId": "createSubjectCode",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SubjectCode"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SubjectCode"
+        }
+       }
+      },
+      "description": "New bill subject code created"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Creates a new bill subject code",
+    "tags": [
+     "Subject Codes"
+    ]
+   }
+  },
+  "/v1/subjectCodes/{id}": {
+   "delete": {
+    "operationId": "delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Subject Code with supplied ID successfully deleted"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "description": "Caller does not have required permissions"
+     },
+     "404": {
+      "description": "Subject Code with supplied ID not found"
+     }
+    },
+    "summary": "Deletes the Subject Code with the supplied ID",
+    "tags": [
+     "Subject Codes"
+    ]
+   },
+   "put": {
+    "operationId": "updateSubjectCode",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SubjectCode"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SubjectCode"
+        }
+       }
+      },
+      "description": "Update bill subject code with given ID with request body content"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Updates a bill subject code",
+    "tags": [
+     "Subject Codes"
+    ]
+   }
+  },
+  "/v1/votes/findByBillId": {
+   "get": {
+    "operationId": "findByBillId",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Vote"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Votes successfully returned by bill ID"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Finds votes by bill ID",
+    "tags": [
+     "Votes"
+    ]
+   }
+  },
+  "/v1/votes/findByBillStatusId": {
+   "get": {
+    "operationId": "findByBillStatusId",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "billStatusId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Vote"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Votes successfully returned by bill status ID"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Find votes by bill status ID",
+    "tags": [
+     "Votes"
+    ]
+   }
+  },
+  "/v1/votes/search": {
+   "post": {
+    "description": "Performs a search for votes based on supplied criteria. Supports pagination",
+    "operationId": "search",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 50,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VoteFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response with the list of filtered votes"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search votes based on filter criteria",
+    "tags": [
+     "Votes"
+    ]
+   }
+  }
+ },
+ "servers": [
+  {
+   "description": "Generated server url",
+   "url": "https://api.legmt.gov/bills"
+  }
+ ],
+ "tags": [
+  {
+   "description": "Endpoints for searching bills",
+   "name": "Bills"
+  },
+  {
+   "description": "Endpoints for searching amendments",
+   "name": "Amendments"
+  },
+  {
+   "description": "Endpoints for searching bill contents",
+   "name": "Bill Contents"
+  },
+  {
+   "description": "Endpoints for searching and managing subject codes",
+   "name": "Subject Codes"
+  },
+  {
+   "description": "Endpoint for searching bills using filter criteria",
+   "name": "Bills Search"
+  },
+  {
+   "description": "Endpoints to search session law effective dates",
+   "name": "Session Law Effective Dates"
+  },
+  {
+   "description": "Endpoints for searching bill Cosponsors",
+   "name": "Bill Cosponsors"
+  },
+  {
+   "description": "Endpoint for searching Legislator Votes using filter criteria",
+   "name": "Legislator Votes Search"
+  },
+  {
+   "description": "Endpoints for searching bill progress categories",
+   "name": "Bill Progress Categories"
+  },
+  {
+   "description": "Endpoint for searching bill status codes",
+   "name": "Bill Status Codes"
+  },
+  {
+   "description": "Endpoints for searching and managing Governor Bill Vetoes",
+   "name": "Governor Bill Vetoes"
+  },
+  {
+   "description": "Endpoint to search and manage votes",
+   "name": "Votes"
+  },
+  {
+   "description": "Endpoints for searching MCA sections affected",
+   "name": "Affected MCA Bill Sections"
+  },
+  {
+   "description": "Endpoints for searching and managing active sessions",
+   "name": "Active Sessions"
+  },
+  {
+   "description": "Endpoints for searching bill types",
+   "name": "Bill Types"
+  }
+ ]
+}

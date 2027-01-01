@@ -1,0 +1,5009 @@
+{
+ "components": {
+  "schemas": {
+   "Agenda": {
+    "properties": {
+     "agendaBills": {
+      "description": "Agenda bills",
+      "items": {
+       "$ref": "#/components/schemas/AgendaBill"
+      },
+      "type": "array"
+     },
+     "agendaDate": {
+      "description": "Agenda Date",
+      "format": "date-time",
+      "type": "string"
+     },
+     "agendaNumber": {
+      "description": "Agenda Number",
+      "format": "int64",
+      "type": "integer"
+     },
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE",
+       "JOINT"
+      ],
+      "type": "string"
+     },
+     "conveneTime": {
+      "description": "Convene time",
+      "format": "date-time",
+      "type": "string"
+     },
+     "finalIndicator": {
+      "description": "Final Indicator",
+      "type": "boolean"
+     },
+     "id": {
+      "description": "Agenda Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislativeCalendarDayId": {
+      "description": "Legislative Calendar Day Id",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "agendaDate",
+     "agendaNumber",
+     "chamber",
+     "conveneTime",
+     "finalIndicator",
+     "legislativeCalendarDayId"
+    ],
+    "type": "object"
+   },
+   "AgendaBill": {
+    "description": "Agenda bill",
+    "properties": {
+     "agendaItemType": {
+      "$ref": "#/components/schemas/AgendaItemType"
+     },
+     "billId": {
+      "description": "Bill ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "billOrderNumber": {
+      "description": "Bill Order Number",
+      "format": "int64",
+      "type": "integer"
+     },
+     "comment": {
+      "description": "comments",
+      "maxLength": 2000,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Agenda Bill Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatorId": {
+      "description": "Legislator ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "orderOfBusiness": {
+      "$ref": "#/components/schemas/OrderOfBusiness"
+     }
+    },
+    "required": [
+     "billId",
+     "billOrderNumber",
+     "legislatorId",
+     "orderOfBusiness"
+    ],
+    "type": "object"
+   },
+   "AgendaFilterCriteria": {
+    "description": "Filtering criteria for searching agendas",
+    "properties": {
+     "billIds": {
+      "description": "Bill Ids",
+      "example": [
+       12,
+       13,
+       140
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "chambers": {
+      "description": "Chambers",
+      "example": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "items": {
+       "enum": [
+        "HOUSE",
+        "SENATE",
+        "JOINT"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "earliestConveneTime": {
+      "description": "Earliest Convene Time",
+      "example": "2025-01-31T03:26:34",
+      "format": "date-time",
+      "type": "string"
+     },
+     "latestConveneTime": {
+      "description": "Latest Convene Time",
+      "example": "2025-01-31T03:26:34",
+      "format": "date-time",
+      "type": "string"
+     },
+     "legislativeCalendarDayIds": {
+      "description": "Legislative Calendar Day Ids",
+      "example": [
+       93,
+       107,
+       176
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "numbers": {
+      "description": "Agenda Numbers",
+      "example": [
+       1,
+       2,
+       3
+      ],
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "AgendaItemType": {
+    "properties": {
+     "description": {
+      "description": "Agenda Bill Suffix Description",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Agenda Item Type Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "suffix": {
+      "description": "Agenda Bill Suffix",
+      "maxLength": 2,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "suffix"
+    ],
+    "type": "object"
+   },
+   "BillActionOrderOfBusiness": {
+    "properties": {
+     "actionCodeId": {
+      "description": "Bill Action Order Of Business Code",
+      "format": "int64",
+      "type": "integer"
+     },
+     "id": {
+      "description": "Bill Action Order Of Business Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "type": {
+      "$ref": "#/components/schemas/BillActionOrderOfBusinessType"
+     }
+    },
+    "required": [
+     "actionCodeId",
+     "type"
+    ],
+    "type": "object"
+   },
+   "BillActionOrderOfBusinessType": {
+    "properties": {
+     "code": {
+      "description": "Bill Action Order Of Business Type Code",
+      "maxLength": 2,
+      "minLength": 0,
+      "type": "string"
+     },
+     "description": {
+      "description": "Bill Action Order Of Business Type Description",
+      "maxLength": 20,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Bill Action Order Of Business Type Id",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "description"
+    ],
+    "type": "object"
+   },
+   "CommitteeCode": {
+    "properties": {
+     "code": {
+      "description": "Committee Code",
+      "maxLength": 6,
+      "minLength": 0,
+      "type": "string"
+     },
+     "committeeType": {
+      "$ref": "#/components/schemas/CommitteeType"
+     },
+     "id": {
+      "description": "Committee Code Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Committee Name",
+      "maxLength": 120,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "committeeType"
+    ],
+    "type": "object"
+   },
+   "CommitteeDetails": {
+    "properties": {
+     "comEmail": {
+      "description": "Committee Email",
+      "maxLength": 50,
+      "minLength": 0,
+      "type": "string"
+     },
+     "committeeCode": {
+      "$ref": "#/components/schemas/CommitteeCode"
+     },
+     "defaultDays": {
+      "description": "Default Days",
+      "maxLength": 10,
+      "minLength": 0,
+      "type": "string"
+     },
+     "defaultRoom": {
+      "description": "Default Room",
+      "maxLength": 200,
+      "minLength": 0,
+      "type": "string"
+     },
+     "defaultTime": {
+      "description": "Default Time",
+      "maxLength": 200,
+      "minLength": 0,
+      "type": "string"
+     },
+     "zoomEmail": {
+      "description": "Zoom Email",
+      "maxLength": 50,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "committeeCode"
+    ],
+    "type": "object"
+   },
+   "CommitteeType": {
+    "properties": {
+     "code": {
+      "description": "Committee Type Code",
+      "maxLength": 3,
+      "minLength": 0,
+      "type": "string"
+     },
+     "description": {
+      "description": "Committee Type Description",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Committee Type Id",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "description"
+    ],
+    "type": "object"
+   },
+   "EffectiveMeetingTimeRange": {
+    "properties": {
+     "endTime": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "startTime": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ExceptionResponse": {
+    "properties": {
+     "className": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ExecutiveAction": {
+    "properties": {
+     "amendmentId": {
+      "deprecated": true,
+      "description": "ID of single amendment or null if there are zero or more than one amendments; deprecated: use amendments instead",
+      "format": "int64",
+      "type": "integer"
+     },
+     "amendments": {
+      "description": "amendments",
+      "items": {
+       "$ref": "#/components/schemas/ExecutiveActionAmendment"
+      },
+      "type": "array"
+     },
+     "billId": {
+      "description": "Bill Id of Bill entity",
+      "format": "int64",
+      "type": "integer"
+     },
+     "billStatusId": {
+      "description": "ID of bill status",
+      "format": "int64",
+      "type": "integer"
+     },
+     "freeConferenceCommitteeReports": {
+      "description": "Free conference committee reports",
+      "items": {
+       "$ref": "#/components/schemas/FreeConferenceCommitteeReport"
+      },
+      "type": "array"
+     },
+     "id": {
+      "description": "Executive Action Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatorVotes": {
+      "description": "Legislator votes",
+      "items": {
+       "$ref": "#/components/schemas/LegislatorVote"
+      },
+      "type": "array"
+     },
+     "motion": {
+      "description": "Motion",
+      "type": "string"
+     },
+     "standingCommitteeMeeting": {
+      "$ref": "#/components/schemas/StandingCommitteeMeeting"
+     },
+     "voteTime": {
+      "description": "Time of vote",
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "required": [
+     "billId",
+     "standingCommitteeMeeting"
+    ],
+    "type": "object"
+   },
+   "ExecutiveActionAmendment": {
+    "properties": {
+     "amendmentId": {
+      "description": "Amendment Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "id": {
+      "description": "Executive Action Amendment Id",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "amendmentId"
+    ],
+    "type": "object"
+   },
+   "ExecutiveActionFilterCriteria": {
+    "description": "Filtering criteria for searching executiveActions",
+    "properties": {
+     "billIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "sessionIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "ExternalMembership": {
+    "description": "Membership of a External Person in a standing or non-standing committee",
+    "properties": {
+     "endDate": {
+      "description": "End Date",
+      "format": "date",
+      "type": "string"
+     },
+     "externalPersonId": {
+      "description": "ID of external Person",
+      "format": "int64",
+      "type": "integer"
+     },
+     "id": {
+      "description": "ID of external membership",
+      "format": "int64",
+      "type": "integer"
+     },
+     "nonStandingCommittee": {
+      "$ref": "#/components/schemas/NonStandingCommittee",
+      "description": "Non standing committee of which external person is a member"
+     },
+     "standingCommittee": {
+      "$ref": "#/components/schemas/StandingCommittee",
+      "description": "Standing committee of which external person is a member"
+     },
+     "startDate": {
+      "description": "Start Date",
+      "format": "date",
+      "type": "string"
+     }
+    },
+    "required": [
+     "externalPersonId"
+    ],
+    "type": "object"
+   },
+   "FreeConferenceCommitteeReport": {
+    "properties": {
+     "amendment": {
+      "description": "Free Conference Committee Report amendment",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Free Conference Committee Report Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "presidingOfficerMembership": {
+      "$ref": "#/components/schemas/Membership",
+      "description": "Presiding Officer Membership"
+     },
+     "signatures": {
+      "description": "Free conference committee report signatures",
+      "items": {
+       "$ref": "#/components/schemas/FreeConferenceCommitteeReportSignature"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "amendment",
+     "presidingOfficerMembership"
+    ],
+    "type": "object"
+   },
+   "FreeConferenceCommitteeReportSignature": {
+    "properties": {
+     "id": {
+      "description": "Free Conference Committee Report Signature Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "presidingOfficerMembership": {
+      "$ref": "#/components/schemas/Membership",
+      "description": "Presiding Officer Membership"
+     },
+     "signed": {
+      "description": "Signed Indicator",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "presidingOfficerMembership"
+    ],
+    "type": "object"
+   },
+   "LegislatorVote": {
+    "properties": {
+     "committeeVote": {
+      "description": "Committee vote",
+      "enum": [
+       "YES",
+       "NO",
+       "ABSENT",
+       "ABSTAINED",
+       "NO_VOTE",
+       "YES_BY_PROXY",
+       "NO_BY_PROXY"
+      ],
+      "type": "string"
+     },
+     "id": {
+      "description": "Legislator Vote Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "membership": {
+      "$ref": "#/components/schemas/Membership",
+      "description": "Membership"
+     }
+    },
+    "required": [
+     "committeeVote",
+     "membership"
+    ],
+    "type": "object"
+   },
+   "LegislatorVoteFilterCriteria": {
+    "description": "Filtering criteria for searching legislator votes",
+    "properties": {
+     "billIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "committeeVotes": {
+      "items": {
+       "enum": [
+        "YES",
+        "NO",
+        "ABSENT",
+        "ABSTAINED",
+        "NO_VOTE",
+        "YES_BY_PROXY",
+        "NO_BY_PROXY"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "membershipLegislatorIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "motions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "sessionIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "standingCommitteeIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "voteTimes": {
+      "items": {
+       "format": "date-time",
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "MemberType": {
+    "description": "Type of committee membership",
+    "properties": {
+     "code": {
+      "description": "Code of committee membership",
+      "maxLength": 2,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Type of committee membership",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Name of committee membership (chair, secretary, public member, etc.)",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "type": "object"
+   },
+   "Membership": {
+    "description": "Membership of a legislator in a standing or non-standing committee",
+    "properties": {
+     "endDate": {
+      "description": "End Date",
+      "format": "date",
+      "type": "string"
+     },
+     "id": {
+      "description": "ID of membership",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatorId": {
+      "description": "ID of legislator",
+      "format": "int64",
+      "type": "integer"
+     },
+     "nonStandingCommittee": {
+      "$ref": "#/components/schemas/NonStandingCommittee",
+      "description": "Non standing committee of which legislator is a member"
+     },
+     "propylonUuid": {
+      "description": "UUID of committee membership in Propylon",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "standingCommittee": {
+      "$ref": "#/components/schemas/StandingCommittee",
+      "description": "Standing committee of which legislator is a member"
+     },
+     "startDate": {
+      "description": "Start Date",
+      "format": "date",
+      "type": "string"
+     },
+     "type": {
+      "$ref": "#/components/schemas/MemberType",
+      "description": "Type of membership (chair, secretary, public member, etc.)"
+     }
+    },
+    "required": [
+     "legislatorId",
+     "propylonUuid",
+     "type"
+    ],
+    "type": "object"
+   },
+   "NonStandingCommittee": {
+    "description": "Non Standing Committee",
+    "properties": {
+     "committeeDetails": {
+      "$ref": "#/components/schemas/CommitteeDetails"
+     },
+     "id": {
+      "description": "Non Standing Committee ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislatureId": {
+      "description": "Legislature ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "staffMemberships": {
+      "description": "Memberships of staff in this committee",
+      "items": {
+       "$ref": "#/components/schemas/StaffMembership"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "legislatureId",
+     "propylonUuid"
+    ],
+    "type": "object"
+   },
+   "NonStandingCommitteeAgendaItem": {
+    "properties": {
+     "description": {
+      "description": "Description of the agenda item",
+      "type": "string"
+     },
+     "id": {
+      "description": "Non Standing Committee Meeting Agenda Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "orderNumber": {
+      "description": "Order Number",
+      "format": "int64",
+      "type": "integer"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "title": {
+      "description": "Title of agenda item",
+      "maxLength": 1500,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "orderNumber"
+    ],
+    "type": "object"
+   },
+   "NonStandingCommitteeAgendaItemFilterCriteria": {
+    "properties": {
+     "ids": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "NonStandingCommitteeFilterCriteria": {
+    "description": "Filtering criteria for searching NonStandingCommittees",
+    "properties": {
+     "legislatureIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "nonStandingCommitteeIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "NonStandingCommitteeMeeting": {
+    "properties": {
+     "agendaItems": {
+      "description": "Agenda items",
+      "items": {
+       "$ref": "#/components/schemas/NonStandingCommitteeAgendaItem"
+      },
+      "type": "array"
+     },
+     "comments": {
+      "description": "Meeting Comments",
+      "type": "string"
+     },
+     "id": {
+      "description": "ID of non-standing committee meeting",
+      "format": "int64",
+      "type": "integer"
+     },
+     "location": {
+      "description": "Meeting Location",
+      "maxLength": 200,
+      "minLength": 0,
+      "type": "string"
+     },
+     "meetingEndTime": {
+      "description": "Meeting End Time",
+      "format": "date-time",
+      "type": "string"
+     },
+     "meetingTime": {
+      "description": "Meeting Time",
+      "format": "date-time",
+      "type": "string"
+     },
+     "nonStandingCommittee": {
+      "$ref": "#/components/schemas/NonStandingCommittee"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "publicParticipation": {
+      "description": "Public Participation Indicator",
+      "type": "boolean"
+     },
+     "status": {
+      "description": "Meeting Status",
+      "enum": [
+       "SCHEDULED",
+       "CANCELED"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "meetingTime",
+     "nonStandingCommittee",
+     "publicParticipation"
+    ],
+    "type": "object"
+   },
+   "NonStandingCommitteeMeetingFilterCriteria": {
+    "description": "Filtering criteria for searching NonStandingCommitteeMeetings",
+    "properties": {
+     "meetingDate": {
+      "format": "date",
+      "type": "string"
+     },
+     "nonStandingCommitteeIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "NonStandingCommitteeMeetingMinutes": {
+    "properties": {
+     "id": {
+      "description": "Non Standing Committee Meeting Minutes Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "meeting": {
+      "$ref": "#/components/schemas/NonStandingCommitteeMeeting"
+     }
+    },
+    "required": [
+     "meeting"
+    ],
+    "type": "object"
+   },
+   "NonStandingCommitteeMeetingMinutesEvent": {
+    "properties": {
+     "event": {
+      "description": "Event Name",
+      "maxLength": 600,
+      "minLength": 0,
+      "type": "string"
+     },
+     "eventType": {
+      "description": "Event Type",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Non Standing Committee Meeting Minutes Event Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "minutes": {
+      "$ref": "#/components/schemas/NonStandingCommitteeMeetingMinutes",
+      "description": "Non Standing Committee Meeting Minutes"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "timestamp": {
+      "description": "Meeting minutes Date Time",
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "required": [
+     "minutes",
+     "propylonUuid",
+     "timestamp"
+    ],
+    "type": "object"
+   },
+   "NonStandingCommitteeMeetingMinutesEventFilterCriteria": {
+    "properties": {
+     "eventParts": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "ids": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "OrderOfBusiness": {
+    "properties": {
+     "billActionOrderOfBusinesses": {
+      "description": "BillActionOrderOfBusinesses",
+      "items": {
+       "$ref": "#/components/schemas/BillActionOrderOfBusiness"
+      },
+      "type": "array"
+     },
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE",
+       "JOINT"
+      ],
+      "type": "string"
+     },
+     "code": {
+      "description": "Order Of Business Code",
+      "maxLength": 3,
+      "minLength": 0,
+      "type": "string"
+     },
+     "description": {
+      "description": "Order Of Business Description",
+      "type": "string"
+     },
+     "id": {
+      "description": "Order Of Business Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "order": {
+      "description": "Order Of Business Order",
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "chamber",
+     "code"
+    ],
+    "type": "object"
+   },
+   "PageNonStandingCommitteeAgendaItem": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/NonStandingCommitteeAgendaItem"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageNonStandingCommitteeMeetingMinutesEvent": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/NonStandingCommitteeMeetingMinutesEvent"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageStandingCommitteeAgendaItem": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/StandingCommitteeAgendaItem"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageStandingCommitteeMeetingMinutesEvent": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/StandingCommitteeMeetingMinutesEvent"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageableObject": {
+    "properties": {
+     "offset": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "pageNumber": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageSize": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "paged": {
+      "type": "boolean"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "unpaged": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "RemoteMeetingLink": {
+    "description": "Link to join associated meeting",
+    "properties": {
+     "id": {
+      "description": "ID of RemoteMeetingLink",
+      "format": "int64",
+      "type": "integer"
+     },
+     "link": {
+      "description": "A link to join the meeting.",
+      "maxLength": 255,
+      "minLength": 0,
+      "type": "string"
+     },
+     "nonStandingCommittee": {
+      "$ref": "#/components/schemas/NonStandingCommittee"
+     },
+     "standingCommittee": {
+      "$ref": "#/components/schemas/StandingCommittee"
+     }
+    },
+    "required": [
+     "link"
+    ],
+    "type": "object"
+   },
+   "SortObject": {
+    "properties": {
+     "empty": {
+      "type": "boolean"
+     },
+     "sorted": {
+      "type": "boolean"
+     },
+     "unsorted": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "StaffMembership": {
+    "properties": {
+     "endDate": {
+      "description": "End Date",
+      "format": "date",
+      "type": "string"
+     },
+     "id": {
+      "description": "Staff membership id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "propylonUuid": {
+      "description": "UUID of committee staff membership in Propylon",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "staffId": {
+      "description": "ID of Staff member",
+      "format": "int64",
+      "type": "integer"
+     },
+     "staffMembershipType": {
+      "$ref": "#/components/schemas/StaffMembershipType"
+     },
+     "startDate": {
+      "description": "Start Date",
+      "format": "date",
+      "type": "string"
+     },
+     "votingMember": {
+      "description": "Is Staff Voting Member",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "staffId",
+     "staffMembershipType"
+    ],
+    "type": "object"
+   },
+   "StaffMembershipType": {
+    "properties": {
+     "code": {
+      "description": "Staff membership type code",
+      "type": "string"
+     },
+     "id": {
+      "description": "Staff membership type id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Staff membership type name",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "name"
+    ],
+    "type": "object"
+   },
+   "StandingCommittee": {
+    "description": "Standing Committee",
+    "properties": {
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE",
+       "JOINT"
+      ],
+      "type": "string"
+     },
+     "committeeDetails": {
+      "$ref": "#/components/schemas/CommitteeDetails"
+     },
+     "defaultDays": {
+      "description": "Default Days",
+      "items": {
+       "$ref": "#/components/schemas/StandingCommitteeDefaultDay"
+      },
+      "type": "array"
+     },
+     "id": {
+      "description": "Standing Committee ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "sessionId": {
+      "description": "Session ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "staffMemberships": {
+      "description": "Memberships of staff in this committee",
+      "items": {
+       "$ref": "#/components/schemas/StaffMembership"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "chamber",
+     "propylonUuid",
+     "sessionId"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeAgendaItem": {
+    "description": "Agenda item for standing committee of associated meeting",
+    "properties": {
+     "committeeMeeting": {
+      "$ref": "#/components/schemas/StandingCommitteeMeeting"
+     },
+     "description": {
+      "description": "Description of the agenda item",
+      "type": "string"
+     },
+     "id": {
+      "description": "ID of agenda item",
+      "format": "int64",
+      "type": "integer"
+     },
+     "orderNumber": {
+      "description": "Order Number",
+      "format": "int64",
+      "type": "integer"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "time": {
+      "description": "Agenda Item Time",
+      "type": "string"
+     },
+     "title": {
+      "description": "Title",
+      "maxLength": 1500,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "committeeMeeting",
+     "orderNumber"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeAgendaItemCriteria": {
+    "properties": {
+     "ids": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "StandingCommitteeDefaultDay": {
+    "properties": {
+     "dayOfWeek": {
+      "description": "Day Of Week Enum",
+      "enum": [
+       "MONDAY",
+       "TUESDAY",
+       "WEDNESDAY",
+       "THURSDAY",
+       "FRIDAY",
+       "SATURDAY",
+       "SUNDAY"
+      ],
+      "type": "string"
+     },
+     "id": {
+      "description": " Id",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "dayOfWeek"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeFilterCriteria": {
+    "description": "Filtering criteria for searching StandingCommittees",
+    "properties": {
+     "standingCommitteeIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "StandingCommitteeMeeting": {
+    "properties": {
+     "agendaItems": {
+      "description": "Agenda items",
+      "items": {
+       "$ref": "#/components/schemas/StandingCommitteeAgendaItem"
+      },
+      "type": "array"
+     },
+     "billTestimony": {
+      "description": "Bill Testimony Indicator",
+      "type": "boolean"
+     },
+     "comments": {
+      "description": "Meeting Comments",
+      "type": "string"
+     },
+     "id": {
+      "description": "Standing Committee Meeting ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "location": {
+      "description": "Meeting Location",
+      "maxLength": 200,
+      "minLength": 0,
+      "type": "string"
+     },
+     "meetingEndTime": {
+      "description": "Meeting End Time",
+      "format": "date-time",
+      "type": "string"
+     },
+     "meetingTime": {
+      "description": "Meeting Time",
+      "format": "date-time",
+      "type": "string"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "publicParticipation": {
+      "description": "Public Participation Indicator",
+      "type": "boolean"
+     },
+     "standingCommittee": {
+      "$ref": "#/components/schemas/StandingCommittee"
+     },
+     "status": {
+      "description": "Meeting Status",
+      "enum": [
+       "SCHEDULED",
+       "CANCELED"
+      ],
+      "type": "string"
+     },
+     "timeLocationChanged": {
+      "description": "Time or Location Changed Indicator",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "billTestimony",
+     "meetingTime",
+     "publicParticipation",
+     "standingCommittee",
+     "timeLocationChanged"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeMeetingBillHearing": {
+    "properties": {
+     "billId": {
+      "description": "Bill Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "committeeMeeting": {
+      "$ref": "#/components/schemas/StandingCommitteeMeeting"
+     },
+     "id": {
+      "description": "Standing Committee Meeting Bill Hearing Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "status": {
+      "description": "Hearing status",
+      "enum": [
+       "SCHEDULED",
+       "CANCELED"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "billId",
+     "committeeMeeting"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeMeetingBillHearingFilterCriteria": {
+    "description": "Filtering criteria for searching Standing Committee Meeting Bill Hearings",
+    "properties": {
+     "billIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "effectiveMeetingTimeRange": {
+      "$ref": "#/components/schemas/EffectiveMeetingTimeRange"
+     },
+     "standingCommitteeIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "standingCommitteeMeetingIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "StandingCommitteeMeetingFilterCriteria": {
+    "description": "Filtering criteria for searching standingCommitteeMeetings",
+    "properties": {
+     "meetingDate": {
+      "format": "date",
+      "type": "string"
+     },
+     "sessionIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "standingCommitteeIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "StandingCommitteeMeetingMinutes": {
+    "properties": {
+     "id": {
+      "description": "Standing Committee Meeting Minutes Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "meeting": {
+      "$ref": "#/components/schemas/StandingCommitteeMeeting"
+     }
+    },
+    "required": [
+     "meeting"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeMeetingMinutesEvent": {
+    "properties": {
+     "event": {
+      "description": "Event Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "eventType": {
+      "description": "Event Type",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Standing Committee Meeting Minutes Event Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "minutes": {
+      "$ref": "#/components/schemas/StandingCommitteeMeetingMinutes",
+      "description": "Standing Committee Meeting Minutes"
+     },
+     "propylonUuid": {
+      "description": "Propylon UUID",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "timestamp": {
+      "description": "Meeting minutes Date Time",
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "required": [
+     "propylonUuid"
+    ],
+    "type": "object"
+   },
+   "StandingCommitteeMeetingMinutesEventFilterCriteria": {
+    "properties": {
+     "eventParts": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "ids": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Bounded context for committees",
+  "title": "Committees Service",
+  "version": "0.284.4"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/v1/agendas/findByChamberConveneDateAndNumber": {
+   "get": {
+    "operationId": "findByChamberConveneTimeBetweenAndAgendaNumber",
+    "parameters": [
+     {
+      "description": "chamber",
+      "in": "query",
+      "name": "chamber",
+      "required": true,
+      "schema": {
+       "enum": [
+        "HOUSE",
+        "SENATE",
+        "JOINT"
+       ],
+       "type": "string"
+      }
+     },
+     {
+      "description": "conveneDate",
+      "in": "query",
+      "name": "conveneDate",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "type": "string"
+      }
+     },
+     {
+      "description": "number",
+      "in": "query",
+      "name": "number",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Agenda"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Agendas by chamber,conveneDate and number",
+    "tags": [
+     "Agendas"
+    ]
+   }
+  },
+  "/v1/agendas/findByChamberConveneTimeAndNumber": {
+   "get": {
+    "operationId": "findByChamberConveneTimeAndAgendaNumber",
+    "parameters": [
+     {
+      "description": "chamber",
+      "in": "query",
+      "name": "chamber",
+      "required": true,
+      "schema": {
+       "enum": [
+        "HOUSE",
+        "SENATE",
+        "JOINT"
+       ],
+       "type": "string"
+      }
+     },
+     {
+      "description": "conveneTime",
+      "in": "query",
+      "name": "conveneTime",
+      "required": true,
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     },
+     {
+      "description": "number",
+      "in": "query",
+      "name": "number",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Agenda"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Agendas with supplied chamber,conveneTime and number was mot found"
+     }
+    },
+    "summary": "Get Agendas by chamber,conveneTime and number",
+    "tags": [
+     "Agendas"
+    ]
+   }
+  },
+  "/v1/agendas/findByLegislativeCalendarDayId": {
+   "get": {
+    "operationId": "findByLegislativeCalendarDayId",
+    "parameters": [
+     {
+      "description": "legislativeCalendarDayId",
+      "in": "query",
+      "name": "legislativeCalendarDayId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Agenda"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Agendas by legislativeCalendarDayId",
+    "tags": [
+     "Agendas"
+    ]
+   }
+  },
+  "/v1/agendas/search": {
+   "post": {
+    "description": "Performs a search for Agendas based on supplied criteria. Supports pagination.",
+    "operationId": "search_8",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AgendaFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response with the list of filtered Agendas"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search Agendas based on filter criteria",
+    "tags": [
+     "Agendas"
+    ]
+   }
+  },
+  "/v1/committeeCodes": {
+   "get": {
+    "operationId": "findAll_2",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CommitteeCode"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Committee codes returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all committee codes",
+    "tags": [
+     "Committee Codes"
+    ]
+   }
+  },
+  "/v1/committeeTypes": {
+   "get": {
+    "operationId": "findAll_1",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CommitteeType"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Committee types returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all committee types",
+    "tags": [
+     "Committee Types"
+    ]
+   }
+  },
+  "/v1/executiveActions/findByBillId": {
+   "get": {
+    "operationId": "findByBillId_1",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExecutiveAction"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Executive Action by Bill Id ",
+    "tags": [
+     "Executive Actions"
+    ]
+   }
+  },
+  "/v1/executiveActions/findByBillIdAndStandingCommitteeId": {
+   "get": {
+    "operationId": "findByBillIdAndStandingCommitteeId",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "standingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExecutiveAction"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Executive Action by Bill Id and Standing Committee Id",
+    "tags": [
+     "Executive Actions"
+    ]
+   }
+  },
+  "/v1/executiveActions/findBySessionId": {
+   "get": {
+    "deprecated": true,
+    "operationId": "findBySessionId_2",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExecutiveAction"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Deprecated and staged for removal - use search instead",
+    "tags": [
+     "Executive Actions"
+    ]
+   }
+  },
+  "/v1/executiveActions/search": {
+   "post": {
+    "description": "Performs a search for executiveActions based on supplied criteria. Supports pagination.",
+    "operationId": "search_7",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 150,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExecutiveActionFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExecutiveAction"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered executiveActions"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search executiveActions based on filter criteria",
+    "tags": [
+     "Executive Actions"
+    ]
+   }
+  },
+  "/v1/externalMemberships/findByNonStandingCommitteeId": {
+   "get": {
+    "operationId": "findByNonStandingCommitteeId_3",
+    "parameters": [
+     {
+      "description": "nonStandingCommitteeId",
+      "in": "query",
+      "name": "nonStandingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExternalMembership"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get External Memberships by Non Standing Committee ID",
+    "tags": [
+     "External Memberships"
+    ]
+   }
+  },
+  "/v1/externalMemberships/findByStandingCommitteeId": {
+   "get": {
+    "operationId": "findByStandingCommitteeId_2",
+    "parameters": [
+     {
+      "description": "standingCommitteeId",
+      "in": "query",
+      "name": "standingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExternalMembership"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get External Memberships by Standing Committee ID",
+    "tags": [
+     "External Memberships"
+    ]
+   }
+  },
+  "/v1/legislatorVotes/findByExecutiveActionId": {
+   "get": {
+    "operationId": "findByExecutiveActionId",
+    "parameters": [
+     {
+      "description": "Executive Action ID",
+      "in": "query",
+      "name": "executiveActionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LegislatorVote"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Find legislator votes by executive action ID",
+    "tags": [
+     "Legislator Votes"
+    ]
+   }
+  },
+  "/v1/legislatorVotes/search": {
+   "post": {
+    "description": "Performs a search for legislator votes based on supplied criteria. Supports pagination.",
+    "operationId": "search_6",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 150,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Properties to sort by",
+      "example": "executiveAction.voteTime",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegislatorVoteFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LegislatorVote"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered legislator votes"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search legislator votes based on filter criteria",
+    "tags": [
+     "Legislator Votes"
+    ]
+   }
+  },
+  "/v1/memberships/findByLegislatorIdAndSessionIdOrLegislatureId": {
+   "get": {
+    "operationId": "findByLegislatorIdAndSessionIdOrLegislatureId",
+    "parameters": [
+     {
+      "description": "ID of legislator",
+      "in": "query",
+      "name": "legislatorId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "ID of session of standing committees",
+      "in": "query",
+      "name": "sessionId",
+      "required": false,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Optional ID of legislature of non standing committees",
+      "in": "query",
+      "name": "legislatureId",
+      "required": false,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Membership"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Search was successful, results are returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Find memberships of legislators to committees",
+    "tags": [
+     "Legislator Memberships"
+    ]
+   }
+  },
+  "/v1/memberships/findByNonStandingCommitteeId": {
+   "get": {
+    "operationId": "findByNonStandingCommitteeId_2",
+    "parameters": [
+     {
+      "description": "nonStandingCommitteeId",
+      "in": "query",
+      "name": "nonStandingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Membership"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Memberships by Non Standing Committee ID",
+    "tags": [
+     "Legislator Memberships"
+    ]
+   }
+  },
+  "/v1/nonStandingCommitteeAgendaItems/findByNonStandingCommitteeMeetingId": {
+   "get": {
+    "operationId": "findByNonStandingCommitteeMeetingId",
+    "parameters": [
+     {
+      "description": "ID of non standing committee meeting",
+      "in": "query",
+      "name": "nonStandingCommitteeMeetingId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/NonStandingCommitteeAgendaItem"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Agenda items or empty list returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns agenda items for non standing committee meeting or empty list if not found",
+    "tags": [
+     "Non Standing Committee Agenda Items"
+    ]
+   }
+  },
+  "/v1/nonStandingCommitteeAgendaItems/search": {
+   "post": {
+    "operationId": "search_5",
+    "parameters": [
+     {
+      "description": "Attributes to sort by",
+      "example": "orderNumber,title",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Maximum number of results to return",
+      "example": 150,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 150,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Offset from which to start results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NonStandingCommitteeAgendaItemFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageNonStandingCommitteeAgendaItem"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search Non Standing Committee Agenda Items by criteria",
+    "tags": [
+     "Non Standing Committee Agenda Items"
+    ]
+   }
+  },
+  "/v1/nonStandingCommitteeMeetingMinutesEvents/search": {
+   "post": {
+    "operationId": "search_4",
+    "parameters": [
+     {
+      "description": "Attributes to sort by",
+      "example": "timestamp,desc",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Maximum number of results to return",
+      "example": 150,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 150,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Offset from which to start results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NonStandingCommitteeMeetingMinutesEventFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageNonStandingCommitteeMeetingMinutesEvent"
+        }
+       }
+      },
+      "description": "Results returned according to supplied criteria"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Searches non standing committee meeting minutes events by criteria",
+    "tags": [
+     "Non Standing Committee Meeting Minutes Events"
+    ]
+   }
+  },
+  "/v1/nonStandingCommitteeMeetings/findByNonStandingCommitteeId": {
+   "get": {
+    "operationId": "findNonStandingCommitteeMeetings",
+    "parameters": [
+     {
+      "description": "Non Standing Committee ID",
+      "in": "query",
+      "name": "nonStandingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/NonStandingCommitteeMeeting"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Non Standing Committee Meetings",
+    "tags": [
+     "Non Standing Committee Meetings"
+    ]
+   }
+  },
+  "/v1/nonStandingCommitteeMeetings/search": {
+   "post": {
+    "description": "Performs a search for NonStandingCommitteeMeetings based on supplied criteria. Supports pagination.",
+    "operationId": "search_3",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NonStandingCommitteeMeetingFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NonStandingCommitteeMeeting"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered NonStandingCommitteeMeetings"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search NonStandingCommitteeMeetings based on filter criteria",
+    "tags": [
+     "Non Standing Committee Meetings"
+    ]
+   }
+  },
+  "/v1/nonStandingCommitteeMeetings/{id}": {
+   "get": {
+    "operationId": "findByMeetingId_1",
+    "parameters": [
+     {
+      "description": "Non Standing Committee Meeting ID",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/NonStandingCommitteeMeeting"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns Non Standing Committee Meetings by ID",
+    "tags": [
+     "Non Standing Committee Meetings"
+    ]
+   }
+  },
+  "/v1/nonStandingCommittees/findByLegislatureId": {
+   "get": {
+    "operationId": "findMeetingDetails_1",
+    "parameters": [
+     {
+      "description": "Legislature ID",
+      "in": "query",
+      "name": "legislatureId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/NonStandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Non Standing Committee Meeting Details",
+    "tags": [
+     "Non Standing Committees"
+    ]
+   }
+  },
+  "/v1/nonStandingCommittees/findByLegislatureIdAndMembershipsLegislatorId": {
+   "get": {
+    "operationId": "findBySessionIdAndLegislatorId_1",
+    "parameters": [
+     {
+      "description": "Legislature ID",
+      "in": "query",
+      "name": "legislatureId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Legislator Id",
+      "in": "query",
+      "name": "legislatorId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/NonStandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Non Standing Committee Details",
+    "tags": [
+     "Non Standing Committees"
+    ]
+   }
+  },
+  "/v1/nonStandingCommittees/search": {
+   "post": {
+    "description": "Performs a search for NonStandingCommittees based on supplied criteria. Supports pagination.",
+    "operationId": "getNonStandingCommittees",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NonStandingCommitteeFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NonStandingCommittee"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered NonStandingCommittees"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search NonStandingCommittees based on filter criteria",
+    "tags": [
+     "Non Standing Committees"
+    ]
+   }
+  },
+  "/v1/nonStandingCommittees/{id}": {
+   "get": {
+    "operationId": "findById",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/NonStandingCommittee"
+        }
+       }
+      },
+      "description": "Non standing committee with ID found and returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Non standing committee not found with ID"
+     }
+    },
+    "summary": "Find non standing committee by ID",
+    "tags": [
+     "Non Standing Committees"
+    ]
+   }
+  },
+  "/v1/orderOfBusinesses": {
+   "get": {
+    "operationId": "findAll",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/OrderOfBusiness"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Returns all Order of Business entities",
+    "tags": [
+     "Order of Businesses"
+    ]
+   }
+  },
+  "/v1/remoteMeetingLinks": {
+   "get": {
+    "operationId": "findAllRemoteLinks",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RemoteMeetingLink"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Returns all remote meeting links"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "tags": [
+     "Remote Meeting Links"
+    ]
+   },
+   "post": {
+    "description": "Creates remote meeting link for committee ID(s)",
+    "operationId": "createRemoteMeetingLink",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RemoteMeetingLink"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/RemoteMeetingLink"
+        }
+       }
+      },
+      "description": "Remote meeting link saved for committee ID(s)"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "409": {
+      "description": "Remote meeting link already exists for committee ID(s)"
+     }
+    },
+    "summary": "Creates remote meeting link",
+    "tags": [
+     "Remote Meeting Links"
+    ]
+   }
+  },
+  "/v1/remoteMeetingLinks/findByNonStandingCommitteeId": {
+   "get": {
+    "operationId": "findByNonStandingCommitteeId_1",
+    "parameters": [
+     {
+      "description": "ID of non standing committee",
+      "in": "query",
+      "name": "nonStandingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/RemoteMeetingLink"
+        }
+       }
+      },
+      "description": "Search was successful, results are returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Remote meeting link with committee id does not exist"
+     }
+    },
+    "tags": [
+     "Remote Meeting Links"
+    ]
+   }
+  },
+  "/v1/remoteMeetingLinks/findByStandingCommitteeId": {
+   "get": {
+    "operationId": "findByStandingCommitteeId_1",
+    "parameters": [
+     {
+      "description": "ID of standing committee",
+      "in": "query",
+      "name": "standingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/RemoteMeetingLink"
+        }
+       }
+      },
+      "description": "Search was successful, results are returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Remote meeting link with committee id does not exist"
+     }
+    },
+    "tags": [
+     "Remote Meeting Links"
+    ]
+   }
+  },
+  "/v1/remoteMeetingLinks/{id}": {
+   "delete": {
+    "description": "Delete remote meeting link with the given ID",
+    "operationId": "deleteByRemoteMeetingLink",
+    "parameters": [
+     {
+      "description": "ID of remote meeting link",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Remote meeting link was successfully deleted"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Remote meeting link with id does not exist"
+     }
+    },
+    "summary": "Delete remote meeting link",
+    "tags": [
+     "Remote Meeting Links"
+    ]
+   },
+   "put": {
+    "operationId": "updateRemoteMeetingLink",
+    "parameters": [
+     {
+      "description": "ID of remote meeting link",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RemoteMeetingLink"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/RemoteMeetingLink"
+        }
+       }
+      },
+      "description": "Remote meeting link with given ID updated successfully"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Remote meeting link with given ID does not exist"
+     }
+    },
+    "summary": "Updates remote meeting link",
+    "tags": [
+     "Remote Meeting Links"
+    ]
+   }
+  },
+  "/v1/staffMemberships": {
+   "post": {
+    "operationId": "create",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StaffMembership"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/StaffMembership"
+        }
+       }
+      },
+      "description": "Staff membership created"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/StaffMembership"
+        }
+       }
+      },
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/StaffMembership"
+        }
+       }
+      },
+      "description": "Caller is not authorized"
+     }
+    },
+    "summary": "Create staff membership",
+    "tags": [
+     "Staff Memberships"
+    ]
+   }
+  },
+  "/v1/staffMemberships/findByNonStandingCommitteeId": {
+   "get": {
+    "operationId": "findByNonStandingCommitteeId",
+    "parameters": [
+     {
+      "description": "Non Standing Committee ID",
+      "in": "query",
+      "name": "nonStandingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StaffMembership"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "find staff membership by non standing committee id",
+    "tags": [
+     "Staff Memberships"
+    ]
+   }
+  },
+  "/v1/staffMemberships/findByStaffMemberIdAndSessionIdOrLegislatureId": {
+   "get": {
+    "operationId": "findByStaffMemberIdAndSessionIdOrLegislatureId",
+    "parameters": [
+     {
+      "description": "ID of staff member",
+      "in": "query",
+      "name": "staffMemberId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "ID of session of standing committees",
+      "in": "query",
+      "name": "sessionId",
+      "required": false,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Optional ID of legislature of non standing committees",
+      "in": "query",
+      "name": "legislatureId",
+      "required": false,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StaffMembership"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Search was successful, results are returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Find memberships of staff members to committees",
+    "tags": [
+     "Staff Memberships"
+    ]
+   }
+  },
+  "/v1/staffMemberships/findByStandingCommitteeId": {
+   "get": {
+    "operationId": "findByStandingCommitteeId",
+    "parameters": [
+     {
+      "description": "Standing Committee ID",
+      "in": "query",
+      "name": "standingCommitteeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StaffMembership"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "find staff membership by standing committee id",
+    "tags": [
+     "Staff Memberships"
+    ]
+   }
+  },
+  "/v1/staffMemberships/{id}": {
+   "delete": {
+    "description": "Delete staff membership with the given ID",
+    "operationId": "deleteByStaffMembership",
+    "parameters": [
+     {
+      "description": "ID of staff membership",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Staff membership was successfully deleted"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "description": "Caller is not authorized"
+     },
+     "404": {
+      "description": "Staff membership with id does not exist"
+     }
+    },
+    "summary": "Delete staff membership",
+    "tags": [
+     "Staff Memberships"
+    ]
+   }
+  },
+  "/v1/standingCommitteeAgendaItems/findByCommitteeMeetingId": {
+   "get": {
+    "operationId": "findByCommitteeMeetingId",
+    "parameters": [
+     {
+      "description": "CommitteeMeeting ID",
+      "in": "query",
+      "name": "committeeMeetingId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeAgendaItem"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Agenda Items By CommitteeMeeting ID",
+    "tags": [
+     "Standing Committee Agenda Items"
+    ]
+   }
+  },
+  "/v1/standingCommitteeAgendaItems/search": {
+   "post": {
+    "operationId": "search_2",
+    "parameters": [
+     {
+      "description": "Attributes to sort by",
+      "example": "orderNumber,time",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Maximum number of results to return",
+      "example": 150,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 150,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Offset from which to start results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StandingCommitteeAgendaItemCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageStandingCommitteeAgendaItem"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search Standing Committee Agenda Items by criteria",
+    "tags": [
+     "Standing Committee Agenda Items"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetingBillHearings/findByBillId": {
+   "get": {
+    "operationId": "findByBillId",
+    "parameters": [
+     {
+      "description": "Bill ID",
+      "in": "query",
+      "name": "billId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeMeetingBillHearing"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Bill Hearings by Bill Id",
+    "tags": [
+     "Standing Committee Meeting Bill Hearings"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetingBillHearings/findBySessionId": {
+   "get": {
+    "operationId": "findBySessionId_1",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeMeetingBillHearing"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Bill Hearings by session Id",
+    "tags": [
+     "Standing Committee Meeting Bill Hearings"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetingBillHearings/findBySessionIdAndMeetingTimeGreaterThanEqual": {
+   "get": {
+    "operationId": "findBySessionIdAndMeetingTimeGreaterThanEqual",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Effective Date Time",
+      "in": "query",
+      "name": "effectiveDateTime",
+      "required": true,
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeMeetingBillHearing"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Bill Hearings by session Id and Effective DateTime",
+    "tags": [
+     "Standing Committee Meeting Bill Hearings"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetingBillHearings/search": {
+   "post": {
+    "description": "Performs a search for standing Committee Meeting Bill Hearings based on supplied criteria. Supports pagination.",
+    "operationId": "search_1",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Properties to sort by",
+      "example": "committeeMeeting.meetingTime",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StandingCommitteeMeetingBillHearingFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response with the list of filtered standingCommitteeMeetingBillHearings"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search standing Committee Meeting Bill Hearings based on filter criteria",
+    "tags": [
+     "Standing Committee Meeting Bill Hearings"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetingMinutes/findByMeetingId": {
+   "get": {
+    "operationId": "findByMeetingId",
+    "parameters": [
+     {
+      "description": "Meeting ID",
+      "in": "query",
+      "name": "meetingId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeMeetingMinutes"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Meeting Minutes Details By Meeting ID",
+    "tags": [
+     "Standing Committee Meeting Minutes"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetingMinutesEvents/search": {
+   "post": {
+    "operationId": "search",
+    "parameters": [
+     {
+      "description": "Attributes to sort by",
+      "example": "timestamp,desc",
+      "in": "query",
+      "name": "sort",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Maximum number of results to return",
+      "example": 150,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 150,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Offset from which to start results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StandingCommitteeMeetingMinutesEventFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageStandingCommitteeMeetingMinutesEvent"
+        }
+       }
+      },
+      "description": "Results returned according to supplied criteria"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Searches standing committee meeting minutes events by criteria",
+    "tags": [
+     "Standing Committee Meeting Minutes Events"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetings/findByCommitteeCode": {
+   "get": {
+    "deprecated": true,
+    "operationId": "findMeetingDetails",
+    "parameters": [
+     {
+      "description": "Committee Code",
+      "in": "query",
+      "name": "committeeCode",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeMeeting"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Deprecated - use endpoint to find by session and code before effective date instead",
+    "tags": [
+     "Standing Committee Meetings"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetings/findByCommitteeId": {
+   "get": {
+    "operationId": "findByCommitteeId_1",
+    "parameters": [
+     {
+      "description": "Committee ID",
+      "in": "query",
+      "name": "committeeId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeMeeting"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Meeting Details By Committee ID",
+    "tags": [
+     "Standing Committee Meetings"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetings/findBySessionIdAndCommitteeCodeBeforeEffectiveDate": {
+   "get": {
+    "operationId": "findBySessionIdAndCommitteeCodeBeforeEffectiveDate",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Committee Code",
+      "in": "query",
+      "name": "committeeCode",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Effective Date",
+      "in": "query",
+      "name": "effectiveDate",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommitteeMeeting"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Meeting Details By Session Id, Committee ID And Effective Date",
+    "tags": [
+     "Standing Committee Meetings"
+    ]
+   }
+  },
+  "/v1/standingCommitteeMeetings/search": {
+   "post": {
+    "description": "Performs a search for standingCommitteeMeetings based on supplied criteria. Supports pagination.",
+    "operationId": "getStandingCommitteeMeetings",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StandingCommitteeMeetingFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StandingCommitteeMeeting"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered standingCommitteeMeetings"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search standingCommitteeMeetings based on filter criteria",
+    "tags": [
+     "Standing Committee Meetings"
+    ]
+   }
+  },
+  "/v1/standingCommittees": {
+   "get": {
+    "deprecated": true,
+    "operationId": "findAllStandingCommittee",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Deprecated - use endpoint to find standing committees by session ID instead",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/findByCodes": {
+   "get": {
+    "operationId": "findByCodes",
+    "parameters": [
+     {
+      "description": "One or more committee codes by which to return committees",
+      "in": "query",
+      "name": "codes",
+      "required": true,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Standing committees returned or empty collection if none match codes"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "A supplied code does not match a committee code"
+     }
+    },
+    "summary": "Finds standing committees by committee codes",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/findBySessionId": {
+   "get": {
+    "operationId": "findBySessionId",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Find standing committees by session ID",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/findBySessionIdAndCommitteeCodes": {
+   "get": {
+    "operationId": "findBySessionIdAndCommitteeCode",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "List of standing committees",
+      "in": "query",
+      "name": "codes",
+      "required": false,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Find standing committees by session ID and codes",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/findBySessionIdAndMembershipsLegislatorId": {
+   "get": {
+    "operationId": "findBySessionIdAndLegislatorId",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Legislator Id",
+      "in": "query",
+      "name": "legislatorId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Details",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/findBySessionIdExcludingCommitteeCodes": {
+   "get": {
+    "operationId": "findBySessionIdExcludingCommitteeCode",
+    "parameters": [
+     {
+      "description": "ID of session",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Committee codes to exclude",
+      "in": "query",
+      "name": "codes",
+      "required": true,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Committees successfully returned"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Return standing committees that do not have an excluded code",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/findBySessionIdExcludingTypesAndCodes": {
+   "get": {
+    "operationId": "findBySessionIdExcludingTypesAndCodes",
+    "parameters": [
+     {
+      "description": "Session ID",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "List of Committee Codes",
+      "in": "query",
+      "name": "codes",
+      "required": true,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     },
+     {
+      "description": "List of Committee Types",
+      "in": "query",
+      "name": "types",
+      "required": true,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StandingCommittee"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Get Standing Committee Details by Session ID Excluding Types and Codes",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/search": {
+   "post": {
+    "description": "Performs a search for StandingCommittees based on supplied criteria. Supports pagination.",
+    "operationId": "getStandingCommittees",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StandingCommitteeFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StandingCommittee"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered StandingCommittees"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     }
+    },
+    "summary": "Search StandingCommittees based on filter criteria",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  },
+  "/v1/standingCommittees/{id}": {
+   "get": {
+    "operationId": "findByCommitteeId",
+    "parameters": [
+     {
+      "description": "Committee ID",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/StandingCommittee"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionResponse"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "404": {
+      "description": "Standing committee with supplied ID was not found"
+     }
+    },
+    "summary": "Get Standing Committee Details by Committee ID",
+    "tags": [
+     "Standing Committees"
+    ]
+   }
+  }
+ },
+ "servers": [
+  {
+   "description": "Generated server url",
+   "url": "https://api.legmt.gov/committees"
+  }
+ ],
+ "tags": [
+  {
+   "description": "Endpoints to search agendas",
+   "name": "Agendas"
+  },
+  {
+   "description": "Endpoints to search non standing committee meeting minutes events",
+   "name": "Non Standing Committee Meeting Minutes Events"
+  },
+  {
+   "description": "Endpoint to search memberships of staff members to committees",
+   "name": "Staff Memberships"
+  },
+  {
+   "description": "Endpoints to search executive actions",
+   "name": "Executive Actions"
+  },
+  {
+   "description": "Endpoints for searching non standing committee agenda items",
+   "name": "Non Standing Committee Agenda Items"
+  },
+  {
+   "description": "Endpoints for searching standing committee meetings",
+   "name": "Standing Committee Meetings"
+  },
+  {
+   "description": "Endpoints to search committee codes",
+   "name": "Committee Codes"
+  },
+  {
+   "description": "Endpoints for searching standing committees",
+   "name": "Standing Committees"
+  },
+  {
+   "description": "Endpoint to search Standing Committee Meeting Minutes",
+   "name": "Standing Committee Meeting Minutes"
+  },
+  {
+   "description": "Endpoints to search non standing committees",
+   "name": "Non Standing Committees"
+  },
+  {
+   "description": "Endpoints to search standing committee meeting bill hearings",
+   "name": "Standing Committee Meeting Bill Hearings"
+  },
+  {
+   "description": "Endpoints to search non standing committee meetings",
+   "name": "Non Standing Committee Meetings"
+  },
+  {
+   "description": "Endpoint to search memberships of legislators to committees",
+   "name": "Legislator Memberships"
+  },
+  {
+   "description": "Endpoints to search committee types",
+   "name": "Committee Types"
+  },
+  {
+   "description": "Endpoints for searching order of businesses",
+   "name": "Order of Businesses"
+  },
+  {
+   "description": "Endpoint to search standing committee agenda Items",
+   "name": "Standing Committee Agenda Items"
+  },
+  {
+   "description": "Endpoints for searching memberships of external persons (not legislators or staff) to committees",
+   "name": "External Memberships"
+  },
+  {
+   "description": "Endpoints to search legislator vote",
+   "name": "Legislator Votes"
+  },
+  {
+   "description": "Endpoint to search for remote meeting links of standing committees and non standing committees",
+   "name": "Remote Meeting Links"
+  },
+  {
+   "description": "Endpoints to search standing committee meeting minutes events",
+   "name": "Standing Committee Meeting Minutes Events"
+  }
+ ]
+}

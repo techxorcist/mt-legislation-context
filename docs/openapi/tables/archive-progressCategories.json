@@ -1,0 +1,94 @@
+[
+ {
+  "code": "190",
+  "description": "Became Law"
+ },
+ {
+  "code": "140",
+  "description": "In Conference or Free Conference Committee Process"
+ },
+ {
+  "code": "010",
+  "description": "In Drafting Process"
+ },
+ {
+  "code": "030",
+  "description": "In First House Committee--Nontabled"
+ },
+ {
+  "code": "025",
+  "description": "In First House Committee--Tabled"
+ },
+ {
+  "code": "020",
+  "description": "In First House--Introduced"
+ },
+ {
+  "code": "040",
+  "description": "In First House--Out of Committee"
+ },
+ {
+  "code": "050",
+  "description": "In First House--Through 2nd Reading"
+ },
+ {
+  "code": "060",
+  "description": "In First House--Through 3rd Reading"
+ },
+ {
+  "code": "160",
+  "description": "In Process to Attempt Override of Governor 's Veto"
+ },
+ {
+  "code": "150",
+  "description": "In Process to Consider Governor's Proposed Amendments or Line Item Veto"
+ },
+ {
+  "code": "130",
+  "description": "In Process to Consider Second House Amendments"
+ },
+ {
+  "code": "080",
+  "description": "In Second House Committee--Nontabled"
+ },
+ {
+  "code": "075",
+  "description": "In Second House Committee--Tabled"
+ },
+ {
+  "code": "090",
+  "description": "In Second House--Out of Committee"
+ },
+ {
+  "code": "100",
+  "description": "In Second House--Through 2nd Reading"
+ },
+ {
+  "code": "110",
+  "description": "In Second House--Through 3rd Reading"
+ },
+ {
+  "code": "170",
+  "description": "Passed By Legislature--Enrolling and Final Preparation Process"
+ },
+ {
+  "code": "000",
+  "description": "Probably Dead"
+ },
+ {
+  "code": "120",
+  "description": "Returned to First House with Second House Amendments"
+ },
+ {
+  "code": "145",
+  "description": "Returned With Governor's Proposed Amendments or Line Item Veto"
+ },
+ {
+  "code": "180",
+  "description": "Transmitted to Governor"
+ },
+ {
+  "code": "070",
+  "description": "Transmitted to Second House"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 87",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-01-10T09:00:00",
+    "id": 74,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 87",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-01-23T14:00:00",
+    "id": 511,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 87",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-02-25T09:00:00",
+    "id": 1505,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

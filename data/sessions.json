@@ -1,0 +1,229 @@
+{
+  "19991": {
+    "bill_count": 1281,
+    "coverage": [
+      "bills",
+      "actions"
+    ],
+    "last_scraped": "2026-07-06T01:02:10.646660+00:00",
+    "name": "56th Regular Session",
+    "plane": "archive"
+  },
+  "20011": {
+    "bill_count": 1265,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:02:40.042956+00:00",
+    "name": "57th Regular Session",
+    "plane": "archive"
+  },
+  "20031": {
+    "bill_count": 1360,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:03:16.004169+00:00",
+    "name": "58th Regular Session",
+    "plane": "archive"
+  },
+  "20051": {
+    "bill_count": 1441,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:03:52.069421+00:00",
+    "name": "59th Regular Session",
+    "plane": "archive"
+  },
+  "20052": {
+    "bill_count": 13,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:03:52.493622+00:00",
+    "name": "December Special Session",
+    "plane": "archive"
+  },
+  "20071": {
+    "bill_count": 1526,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:04:39.779054+00:00",
+    "name": "60th Regular Session",
+    "plane": "archive"
+  },
+  "20072": {
+    "bill_count": 15,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:04:40.279930+00:00",
+    "name": "May Special Session",
+    "plane": "archive"
+  },
+  "20091": {
+    "bill_count": 1316,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:05:20.692787+00:00",
+    "name": "61st Regular Session",
+    "plane": "archive"
+  },
+  "20111": {
+    "bill_count": 1179,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:05:55.715182+00:00",
+    "name": "62nd Regular Session",
+    "plane": "archive"
+  },
+  "20131": {
+    "bill_count": 1201,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:06:30.798021+00:00",
+    "name": "63rd Regular Session",
+    "plane": "archive"
+  },
+  "20151": {
+    "bill_count": 1187,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:07:09.434282+00:00",
+    "name": "64th Regular Session",
+    "plane": "archive"
+  },
+  "20171": {
+    "bill_count": 1188,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:07:49.455153+00:00",
+    "name": "65th Regular Session",
+    "plane": "archive"
+  },
+  "20172": {
+    "bill_count": 24,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:07:50.052418+00:00",
+    "name": "November Special Session",
+    "plane": "archive"
+  },
+  "20191": {
+    "bill_count": 1309,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:08:47.031595+00:00",
+    "name": "66th Regular Session",
+    "plane": "archive"
+  },
+  "20211": {
+    "bill_count": 1313,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-06T01:09:36.390659+00:00",
+    "name": "67th Regular Session",
+    "plane": "archive"
+  },
+  "20231": {
+    "bill_count": 1698,
+    "coverage": [
+      "bills",
+      "actions",
+      "documents",
+      "text"
+    ],
+    "last_scraped": "2026-07-05T04:28:46.345751+00:00",
+    "name": "68th Regular Session",
+    "plane": "archive"
+  },
+  "20251": {
+    "bill_count": 1759,
+    "coverage": [
+      "bills",
+      "actions",
+      "votes",
+      "ballots",
+      "hearings",
+      "committees",
+      "legislators",
+      "staff",
+      "documents",
+      "text"
+    ],
+    "draft_count": 2736,
+    "last_scraped": "2026-12-12T12:19:16.578872+00:00",
+    "name": "2025 Regular Session (69th Legislature)",
+    "plane": "live"
+  },
+  "20271": {
+    "bill_count": 400,
+    "coverage": [
+      "bills",
+      "actions",
+      "votes",
+      "ballots",
+      "hearings",
+      "committees",
+      "legislators",
+      "staff"
+    ],
+    "draft_count": 4287,
+    "draft_history_seeded": true,
+    "last_scraped": "2027-01-01T12:19:08.556168+00:00",
+    "name": "2027 Regular Session (70th Legislature)",
+    "plane": "live"
+  }
+}

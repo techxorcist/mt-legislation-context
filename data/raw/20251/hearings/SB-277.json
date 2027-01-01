@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 277",
+    "committee_id": 23,
+    "committee_name": "(S) Business, Labor  and Economic Affairs",
+    "date": "2025-02-21T08:30:00",
+    "id": 1343,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 277",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-02-21T15:00:00",
+    "id": 1419,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  }
+]

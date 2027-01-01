@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 369",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-02-06T15:00:00",
+    "id": 879,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 369",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-02-11T15:00:00",
+    "id": 927,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

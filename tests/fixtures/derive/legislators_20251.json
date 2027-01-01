@@ -1,0 +1,1901 @@
+[
+  {
+    "chamber": "HOUSE",
+    "display_name": "Bob Keenan",
+    "district": "HD 10",
+    "first_name": "Bob",
+    "id": 1,
+    "last_name": "Keenan",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Brad Molnar",
+    "district": "SD 28",
+    "first_name": "Brad",
+    "id": 2,
+    "last_name": "Molnar",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Edie McClafferty",
+    "district": "SD 38",
+    "first_name": "Edie",
+    "id": 3,
+    "last_name": "McClafferty",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Frank Smith",
+    "district": "HD 31",
+    "first_name": "Frank",
+    "id": 4,
+    "last_name": "Smith",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Dan Salomon",
+    "district": "SD 47",
+    "first_name": "Dan",
+    "id": 5,
+    "last_name": "Salomon",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jill Cohenour",
+    "district": "HD 83",
+    "first_name": "Jill",
+    "id": 6,
+    "last_name": "Cohenour",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Joe Read",
+    "district": "HD 93",
+    "first_name": "Joe",
+    "id": 7,
+    "last_name": "Read",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Tom McGillvray",
+    "district": "SD 26",
+    "first_name": "Tom",
+    "id": 8,
+    "last_name": "McGillvray",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Carl Glimm",
+    "district": "SD 3",
+    "first_name": "Carl",
+    "id": 9,
+    "last_name": "Glimm",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Mary Caferro",
+    "district": "HD 81",
+    "first_name": "Mary",
+    "id": 10,
+    "last_name": "Caferro",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Mike Lang",
+    "district": "SD 17",
+    "first_name": "Mike",
+    "id": 11,
+    "last_name": "Lang",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Sharon Stewart Peregoy",
+    "district": "HD 42",
+    "first_name": "Sharon",
+    "id": 12,
+    "last_name": "Stewart Peregoy",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Ryan Lynch",
+    "district": "SD 37",
+    "first_name": "Ryan",
+    "id": 13,
+    "last_name": "Lynch",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jeff Welborn",
+    "district": "SD 36",
+    "first_name": "Jeff",
+    "id": 14,
+    "last_name": "Welborn",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Andrea Olsen",
+    "district": "SD 48",
+    "first_name": "Andrea",
+    "id": 15,
+    "last_name": "Olsen",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Steve Fitzpatrick",
+    "district": "HD 24",
+    "first_name": "Steve",
+    "id": 16,
+    "last_name": "Fitzpatrick",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Mark Noland",
+    "district": "SD 6",
+    "first_name": "Mark",
+    "id": 17,
+    "last_name": "Noland",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Greg Hertz",
+    "district": "SD 7",
+    "first_name": "Greg",
+    "id": 18,
+    "last_name": "Hertz",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Steve Hinebauch",
+    "district": "SD 18",
+    "first_name": "Steve",
+    "id": 19,
+    "last_name": "Hinebauch",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Bob Brown",
+    "district": "SD 7",
+    "first_name": "Bob",
+    "id": 20,
+    "last_name": "Brown",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Steve Gunderson",
+    "district": "HD 1",
+    "first_name": "Steve",
+    "id": 21,
+    "last_name": "Gunderson",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Mary Ann Dunwell",
+    "district": "SD 42",
+    "first_name": "Mary Ann",
+    "id": 22,
+    "last_name": "Dunwell",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Denley Loge",
+    "district": "SD 45",
+    "first_name": "Denley",
+    "id": 23,
+    "last_name": "Loge",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Janet Ellis",
+    "district": "SD 41",
+    "first_name": "Janet",
+    "id": 24,
+    "last_name": "Ellis",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Lola Sheldon-Galloway",
+    "district": "HD 22",
+    "first_name": "Lola",
+    "id": 25,
+    "last_name": "Sheldon-Galloway",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Denise Hayman",
+    "district": "SD 32",
+    "first_name": "Denise",
+    "id": 26,
+    "last_name": "Hayman",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jedediah Hinkle",
+    "district": "HD 67",
+    "first_name": "Jedediah",
+    "id": 27,
+    "last_name": "Hinkle",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jeremy Trebas",
+    "district": "SD 10",
+    "first_name": "Jeremy",
+    "id": 28,
+    "last_name": "Trebas",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Forrest Mandeville",
+    "district": "SD 28",
+    "first_name": "Forrest",
+    "id": 29,
+    "last_name": "Mandeville",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Casey Knudsen",
+    "district": "HD 33",
+    "first_name": "Casey",
+    "id": 30,
+    "last_name": "Knudsen",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Christopher Pope",
+    "district": "SD 33",
+    "first_name": "Christopher",
+    "id": 31,
+    "last_name": "Pope",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Russ Tempel",
+    "district": "SD 14",
+    "first_name": "Russ",
+    "id": 32,
+    "last_name": "Tempel",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Matt Regier",
+    "district": "SD 5",
+    "first_name": "Matt",
+    "id": 33,
+    "last_name": "Regier",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Emma Kerr-Carpenter",
+    "district": "SD 23",
+    "first_name": "Emma",
+    "id": 34,
+    "last_name": "Kerr-Carpenter",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Dan Bartel",
+    "district": "SD 15",
+    "first_name": "Dan",
+    "id": 35,
+    "last_name": "Bartel",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Rhonda Knudsen",
+    "district": "HD 34",
+    "first_name": "Rhonda",
+    "id": 36,
+    "last_name": "Knudsen",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Sue Vinton",
+    "district": "SD 20",
+    "first_name": "Sue",
+    "id": 37,
+    "last_name": "Vinton",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Julie Darling",
+    "district": "HD 84",
+    "first_name": "Julie",
+    "id": 38,
+    "last_name": "Darling",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Derek Harvey",
+    "district": "SD 37",
+    "first_name": "Derek",
+    "id": 39,
+    "last_name": "Harvey",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Mike Hopkins",
+    "district": "HD 92",
+    "first_name": "Mike",
+    "id": 40,
+    "last_name": "Hopkins",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Terry Moore",
+    "district": "HD 54",
+    "first_name": "Terry",
+    "id": 41,
+    "last_name": "Moore",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jason Ellsworth",
+    "district": "SD 43",
+    "first_name": "Jason",
+    "id": 42,
+    "last_name": "Ellsworth",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Larry Brewster",
+    "district": "HD 43",
+    "first_name": "Larry",
+    "id": 43,
+    "last_name": "Brewster",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "John Fuller",
+    "district": "SD 4",
+    "first_name": "John",
+    "id": 44,
+    "last_name": "Fuller",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Bob Phalen",
+    "district": "SD 17",
+    "first_name": "Bob",
+    "id": 45,
+    "last_name": "Phalen",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Marvin Weatherwax",
+    "district": "HD 15",
+    "first_name": "Marvin",
+    "id": 46,
+    "last_name": "Weatherwax",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Fiona Nave",
+    "district": "HD 56",
+    "first_name": "Fiona",
+    "id": 47,
+    "last_name": "Nave",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Kenneth Bogner",
+    "district": "SD 18",
+    "first_name": "Kenneth",
+    "id": 48,
+    "last_name": "Bogner",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Braxton Mitchell",
+    "district": "HD 5",
+    "first_name": "Braxton",
+    "id": 49,
+    "last_name": "Mitchell",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Linda Reksten",
+    "district": "HD 13",
+    "first_name": "Linda",
+    "id": 50,
+    "last_name": "Reksten",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Connie Keogh",
+    "district": "HD 92",
+    "first_name": "Connie",
+    "id": 51,
+    "last_name": "Keogh",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Scot Kerns",
+    "district": "HD 23",
+    "first_name": "Scot",
+    "id": 52,
+    "last_name": "Kerns",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Katie Sullivan",
+    "district": "HD 93",
+    "first_name": "Katie",
+    "id": 53,
+    "last_name": "Sullivan",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Steven Galloway",
+    "district": "HD 24",
+    "first_name": "Steven",
+    "id": 54,
+    "last_name": "Galloway",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jennifer Carlson",
+    "district": "HD 69",
+    "first_name": "Jennifer",
+    "id": 55,
+    "last_name": "Carlson",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Steve Gist",
+    "district": "HD 25",
+    "first_name": "Steve",
+    "id": 56,
+    "last_name": "Gist",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Katie Zolnikov",
+    "district": "HD 44",
+    "first_name": "Katie",
+    "id": 57,
+    "last_name": "Zolnikov",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Mallerie Stromswold",
+    "district": "SD 999",
+    "first_name": "Mallerie",
+    "id": 58,
+    "last_name": "Stromswold",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Amy Regier",
+    "district": "HD 6",
+    "first_name": "Amy",
+    "id": 59,
+    "last_name": "Regier",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Kelly Kortum",
+    "district": "HD 64",
+    "first_name": "Kelly",
+    "id": 60,
+    "last_name": "Kortum",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Paul Fielder",
+    "district": "HD 14",
+    "first_name": "Paul",
+    "id": 61,
+    "last_name": "Fielder",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Chris Friedel",
+    "district": "SD 26",
+    "first_name": "Chris",
+    "id": 62,
+    "last_name": "Friedel",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jerry Schillinger",
+    "district": "HD 34",
+    "first_name": "Jerry",
+    "id": 63,
+    "last_name": "Schillinger",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Doug Flament",
+    "district": "SD 999",
+    "first_name": "Doug",
+    "id": 64,
+    "last_name": "Flament",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Marty Malone",
+    "district": "HD 59",
+    "first_name": "Marty",
+    "id": 65,
+    "last_name": "Malone",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Gary Parry",
+    "district": "HD 35",
+    "first_name": "Gary",
+    "id": 66,
+    "last_name": "Parry",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Caleb Hinkle",
+    "district": "HD 68",
+    "first_name": "Caleb",
+    "id": 67,
+    "last_name": "Hinkle",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Ken Walsh",
+    "district": "HD 69",
+    "first_name": "Ken",
+    "id": 68,
+    "last_name": "Walsh",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Greg Oblander",
+    "district": "HD 38",
+    "first_name": "Greg",
+    "id": 69,
+    "last_name": "Oblander",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Gregory Frazer",
+    "district": "HD 78",
+    "first_name": "Gregory",
+    "id": 70,
+    "last_name": "Frazer",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Lee Deming",
+    "district": "HD 54",
+    "first_name": "Lee",
+    "id": 71,
+    "last_name": "Deming",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Mark Thane",
+    "district": "HD 89",
+    "first_name": "Mark",
+    "id": 72,
+    "last_name": "Thane",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Eric Matthews",
+    "district": "HD 66",
+    "first_name": "Eric",
+    "id": 73,
+    "last_name": "Matthews",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Tanner Smith",
+    "district": "HD 11",
+    "first_name": "Tanner",
+    "id": 74,
+    "last_name": "Smith",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Terry Falk",
+    "district": "HD 10",
+    "first_name": "Terry",
+    "id": 75,
+    "last_name": "Falk",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Daniel Emrich",
+    "district": "SD 11",
+    "first_name": "Daniel",
+    "id": 76,
+    "last_name": "Emrich",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "George Nikolakakos",
+    "district": "HD 22",
+    "first_name": "George",
+    "id": 77,
+    "last_name": "Nikolakakos",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "James Bergstrom",
+    "district": "HD 30",
+    "first_name": "James",
+    "id": 78,
+    "last_name": "Bergstrom",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Greg Kmetz",
+    "district": "HD 36",
+    "first_name": "Greg",
+    "id": 79,
+    "last_name": "Kmetz",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Wayne Rusk",
+    "district": "HD 88",
+    "first_name": "Wayne",
+    "id": 80,
+    "last_name": "Rusk",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Paul Green",
+    "district": "SD 999",
+    "first_name": "Paul",
+    "id": 81,
+    "last_name": "Green",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Denise Baum",
+    "district": "HD 45",
+    "first_name": "Denise",
+    "id": 82,
+    "last_name": "Baum",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Brad Barker",
+    "district": "HD 55",
+    "first_name": "Brad",
+    "id": 83,
+    "last_name": "Barker",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jonathan Karlen",
+    "district": "HD 98",
+    "first_name": "Jonathan",
+    "id": 84,
+    "last_name": "Karlen",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Lyn Hellegaard",
+    "district": "HD 97",
+    "first_name": "Lyn",
+    "id": 85,
+    "last_name": "Hellegaard",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Zack Wirth",
+    "district": "HD 17",
+    "first_name": "Zack",
+    "id": 86,
+    "last_name": "Wirth",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "John Esp",
+    "district": "SD 29",
+    "first_name": "John",
+    "id": 87,
+    "last_name": "Esp",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Mike Cuffe",
+    "district": "SD 1",
+    "first_name": "Mike",
+    "id": 88,
+    "last_name": "Cuffe",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Daniel Zolnikov",
+    "district": "SD 22",
+    "first_name": "Daniel",
+    "id": 89,
+    "last_name": "Zolnikov",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Dennis Lenz",
+    "district": "SD 25",
+    "first_name": "Dennis",
+    "id": 90,
+    "last_name": "Lenz",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Willis Curdy",
+    "district": "SD 49",
+    "first_name": "Willis",
+    "id": 91,
+    "last_name": "Curdy",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Susan Webber",
+    "district": "SD 8",
+    "first_name": "Susan",
+    "id": 92,
+    "last_name": "Webber",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Ross Fitzgerald",
+    "district": "HD 17",
+    "first_name": "Ross",
+    "id": 93,
+    "last_name": "Fitzgerald",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Becky Beard",
+    "district": "SD 38",
+    "first_name": "Becky",
+    "id": 94,
+    "last_name": "Beard",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jason Small",
+    "district": "SD 21",
+    "first_name": "Jason",
+    "id": 95,
+    "last_name": "Small",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Neil Duram",
+    "district": "HD 1",
+    "first_name": "Neil",
+    "id": 96,
+    "last_name": "Duram",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Bruce \"Butch\" Gillespie",
+    "district": "SD 9",
+    "first_name": "Bruce \"Butch\"",
+    "id": 97,
+    "last_name": "Gillespie",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Bill Mercer",
+    "district": "HD 52",
+    "first_name": "Bill",
+    "id": 98,
+    "last_name": "Mercer",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "David Bedey",
+    "district": "HD 86",
+    "first_name": "David",
+    "id": 99,
+    "last_name": "Bedey",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Marilyn Marler",
+    "district": "HD 94",
+    "first_name": "Marilyn",
+    "id": 100,
+    "last_name": "Marler",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Pat Flowers",
+    "district": "SD 31",
+    "first_name": "Pat",
+    "id": 101,
+    "last_name": "Flowers",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Brandon Ler",
+    "district": "HD 33",
+    "first_name": "Brandon",
+    "id": 102,
+    "last_name": "Ler",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Kerri Seekins-Crowe",
+    "district": "HD 39",
+    "first_name": "Kerri",
+    "id": 103,
+    "last_name": "Seekins-Crowe",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Ed Stafman",
+    "district": "HD 59",
+    "first_name": "Ed",
+    "id": 104,
+    "last_name": "Stafman",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jane Gillette",
+    "district": "HD 77",
+    "first_name": "Jane",
+    "id": 105,
+    "last_name": "Gillette",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Donavon Hawk",
+    "district": "HD 72",
+    "first_name": "Donavon",
+    "id": 106,
+    "last_name": "Hawk",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Michele Binkley",
+    "district": "HD 85",
+    "first_name": "Michele",
+    "id": 107,
+    "last_name": "Binkley",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Shannon O'Brien",
+    "district": "SD 46",
+    "first_name": "Shannon",
+    "id": 108,
+    "last_name": "O'Brien",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Sherry Essmann",
+    "district": "HD 49",
+    "first_name": "Sherry",
+    "id": 109,
+    "last_name": "Essmann",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Mike Yakawich",
+    "district": "SD 24",
+    "first_name": "Mike",
+    "id": 110,
+    "last_name": "Yakawich",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Russ Miner",
+    "district": "HD 26",
+    "first_name": "Russ",
+    "id": 111,
+    "last_name": "Miner",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Nelly Nicol",
+    "district": "HD 53",
+    "first_name": "Nelly",
+    "id": 112,
+    "last_name": "Nicol",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Shelley Vance",
+    "district": "SD 34",
+    "first_name": "Shelley",
+    "id": 113,
+    "last_name": "Vance",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Terry Vermeire",
+    "district": "SD 39",
+    "first_name": "Terry",
+    "id": 114,
+    "last_name": "Vermeire",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Paul Tuss",
+    "district": "HD 27",
+    "first_name": "Paul",
+    "id": 115,
+    "last_name": "Tuss",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Melissa Romano",
+    "district": "HD 80",
+    "first_name": "Melissa",
+    "id": 116,
+    "last_name": "Romano",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "SJ Howell",
+    "district": "HD 100",
+    "first_name": "SJ",
+    "id": 117,
+    "last_name": "Howell",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jonathan Windy Boy",
+    "district": "SD 16",
+    "first_name": "Jonathan",
+    "id": 118,
+    "last_name": "Windy Boy",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Llew Jones",
+    "district": "HD 18",
+    "first_name": "Llew",
+    "id": 119,
+    "last_name": "Jones",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Keith Regier",
+    "district": "SD 3",
+    "first_name": "Keith",
+    "id": 120,
+    "last_name": "Regier",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Ed Buttrey",
+    "district": "HD 21",
+    "first_name": "Ed",
+    "id": 121,
+    "last_name": "Buttrey",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Ellie Boldman",
+    "district": "SD 47",
+    "first_name": "Ellie",
+    "id": 122,
+    "last_name": "Boldman",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Kathy Kelker",
+    "district": "SD 23",
+    "first_name": "Kathy",
+    "id": 123,
+    "last_name": "Kelker",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Theresa Manzella",
+    "district": "SD 44",
+    "first_name": "Theresa",
+    "id": 124,
+    "last_name": "Manzella",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Wendy McKamey",
+    "district": "SD 12",
+    "first_name": "Wendy",
+    "id": 125,
+    "last_name": "McKamey",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Dave Fern",
+    "district": "SD 2",
+    "first_name": "Dave",
+    "id": 126,
+    "last_name": "Fern",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Fred Anderson",
+    "district": "HD 20",
+    "first_name": "Fred",
+    "id": 127,
+    "last_name": "Anderson",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Barry Usher",
+    "district": "SD 19",
+    "first_name": "Barry",
+    "id": 128,
+    "last_name": "Usher",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jim Hamilton",
+    "district": "HD 61",
+    "first_name": "Jim",
+    "id": 129,
+    "last_name": "Hamilton",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Walt Sales",
+    "district": "SD 35",
+    "first_name": "Walt",
+    "id": 130,
+    "last_name": "Sales",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Tom Welch",
+    "district": "HD 72",
+    "first_name": "Tom",
+    "id": 131,
+    "last_name": "Welch",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Kim Abbott",
+    "district": "HD 83",
+    "first_name": "Kim",
+    "id": 132,
+    "last_name": "Abbott",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Laurie Bishop",
+    "district": "HD 60",
+    "first_name": "Laurie",
+    "id": 133,
+    "last_name": "Bishop",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Tyson Running Wolf",
+    "district": "HD 16",
+    "first_name": "Tyson",
+    "id": 134,
+    "last_name": "Running Wolf",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Josh Kassmier",
+    "district": "SD 13",
+    "first_name": "Josh",
+    "id": 135,
+    "last_name": "Kassmier",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Mike Fox",
+    "district": "HD 32",
+    "first_name": "Mike",
+    "id": 136,
+    "last_name": "Fox",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Alice Buckley",
+    "district": "HD 63",
+    "first_name": "Alice",
+    "id": 137,
+    "last_name": "Buckley",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Marta Bertoglio",
+    "district": "HD 75",
+    "first_name": "Marta",
+    "id": 138,
+    "last_name": "Bertoglio",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Ron Marshall",
+    "district": "HD 87",
+    "first_name": "Ron",
+    "id": 139,
+    "last_name": "Marshall",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Tom France",
+    "district": "HD 99",
+    "first_name": "Tom",
+    "id": 140,
+    "last_name": "France",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Tony Brockman",
+    "district": "HD 9",
+    "first_name": "Tony",
+    "id": 141,
+    "last_name": "Brockman",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Courtenay Sprunger",
+    "district": "HD 7",
+    "first_name": "Courtenay",
+    "id": 142,
+    "last_name": "Sprunger",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jodee Etchart",
+    "district": "HD 51",
+    "first_name": "Jodee",
+    "id": 143,
+    "last_name": "Etchart",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jennifer Lynch",
+    "district": "HD 73",
+    "first_name": "Jennifer",
+    "id": 144,
+    "last_name": "Lynch",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Laura Smith",
+    "district": "SD 40",
+    "first_name": "Laura",
+    "id": 145,
+    "last_name": "Smith",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Bob Carter",
+    "district": "HD 96",
+    "first_name": "Bob",
+    "id": 146,
+    "last_name": "Carter",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Zooey Zephyr",
+    "district": "HD 95",
+    "first_name": "Zooey",
+    "id": 147,
+    "last_name": "Zephyr",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "John Fitzpatrick",
+    "district": "HD 76",
+    "first_name": "John",
+    "id": 148,
+    "last_name": "Fitzpatrick",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jen Gross",
+    "district": "SD 25",
+    "first_name": "Jen",
+    "id": 149,
+    "last_name": "Gross",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Shane Morigeau",
+    "district": "SD 50",
+    "first_name": "Shane",
+    "id": 150,
+    "last_name": "Morigeau",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Naarah Hastings",
+    "district": "HD 50",
+    "first_name": "Naarah",
+    "id": 151,
+    "last_name": "Hastings",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Gayle  Lammers",
+    "district": "SD 21",
+    "first_name": "Gayle ",
+    "id": 152,
+    "last_name": "Lammers",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Edward Butcher",
+    "district": "HD 29",
+    "first_name": "Edward",
+    "id": 153,
+    "last_name": "Butcher",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Gregg Hunter",
+    "district": "SD 15",
+    "first_name": "Gregg",
+    "id": 154,
+    "last_name": "Hunter",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Tony Tezak",
+    "district": "SD 35",
+    "first_name": "Tony",
+    "id": 155,
+    "last_name": "Tezak",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Valerie Moore",
+    "district": "HD 29",
+    "first_name": "Valerie",
+    "id": 156,
+    "last_name": "Moore",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Morgan Thiel",
+    "district": "HD 30",
+    "first_name": "Morgan",
+    "id": 157,
+    "last_name": "Thiel",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Shannon Maness",
+    "district": "HD 70",
+    "first_name": "Shannon",
+    "id": 158,
+    "last_name": "Maness",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Curtis Cochran",
+    "district": "HD 90",
+    "first_name": "Curtis",
+    "id": 159,
+    "last_name": "Cochran",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Vince Ricci",
+    "district": "SD 27",
+    "first_name": "Vince",
+    "id": 160,
+    "last_name": "Ricci",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Wylie Galt",
+    "district": "SD 39",
+    "first_name": "Wylie",
+    "id": 161,
+    "last_name": "Galt",
+    "party": "R"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Sara Novak",
+    "district": "SD 36",
+    "first_name": "Sara",
+    "id": 162,
+    "last_name": "Novak",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Scott DeMarois",
+    "district": "HD 71",
+    "first_name": "Scott",
+    "id": 163,
+    "last_name": "DeMarois",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Lukas Schubert",
+    "district": "HD 8",
+    "first_name": "Lukas",
+    "id": 174,
+    "last_name": "Schubert",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "James Reavis",
+    "district": "HD 47",
+    "first_name": "James",
+    "id": 175,
+    "last_name": "Reavis",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Luke Muszkiewicz",
+    "district": "HD 79",
+    "first_name": "Luke",
+    "id": 176,
+    "last_name": "Muszkiewicz",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Becky Edwards",
+    "district": "HD 61",
+    "first_name": "Becky",
+    "id": 177,
+    "last_name": "Edwards",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jamie Isaly",
+    "district": "HD 58",
+    "first_name": "Jamie",
+    "id": 178,
+    "last_name": "Isaly",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Marc Lee",
+    "district": "HD 74",
+    "first_name": "Marc",
+    "id": 179,
+    "last_name": "Lee",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Melissa Nikolakakos",
+    "district": "HD 20",
+    "first_name": "Melissa",
+    "id": 180,
+    "last_name": "Nikolakakos",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Mike Vinton",
+    "district": "HD 40",
+    "first_name": "Mike",
+    "id": 181,
+    "last_name": "Vinton",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Steven Kelly",
+    "district": "HD 9",
+    "first_name": "Steven",
+    "id": 182,
+    "last_name": "Kelly",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Shane Klakken",
+    "district": "HD 37",
+    "first_name": "Shane",
+    "id": 183,
+    "last_name": "Klakken",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Peter Strand",
+    "district": "HD 63",
+    "first_name": "Peter",
+    "id": 184,
+    "last_name": "Strand",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Thedis Crowe",
+    "district": "HD 15",
+    "first_name": "Thedis",
+    "id": 185,
+    "last_name": "Crowe",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Eric Albus",
+    "district": "HD 28",
+    "first_name": "Eric",
+    "id": 186,
+    "last_name": "Albus",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Joshua Seckinger",
+    "district": "HD 62",
+    "first_name": "Joshua",
+    "id": 197,
+    "last_name": "Seckinger",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Kathy Love",
+    "district": "HD 85",
+    "first_name": "Kathy",
+    "id": 199,
+    "last_name": "Love",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Anthony Nicastro",
+    "district": "HD 50",
+    "first_name": "Anthony",
+    "id": 200,
+    "last_name": "Nicastro",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Brian Close",
+    "district": "HD 65",
+    "first_name": "Brian",
+    "id": 201,
+    "last_name": "Close",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Greg Overstreet",
+    "district": "HD 88",
+    "first_name": "Greg",
+    "id": 202,
+    "last_name": "Overstreet",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Pete Elverum",
+    "district": "HD 82",
+    "first_name": "Pete",
+    "id": 223,
+    "last_name": "Elverum",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Tracy Sharp",
+    "district": "HD 12",
+    "first_name": "Tracy",
+    "id": 225,
+    "last_name": "Sharp",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Ed Byrne",
+    "district": "HD 11",
+    "first_name": "Ed",
+    "id": 226,
+    "last_name": "Byrne",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Randyn Gregg",
+    "district": "HD 78",
+    "first_name": "Randyn",
+    "id": 227,
+    "last_name": "Gregg",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Shelly Fyant",
+    "district": "HD 91",
+    "first_name": "Shelly",
+    "id": 228,
+    "last_name": "Fyant",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Cora Neumann",
+    "district": "SD 30",
+    "first_name": "Cora",
+    "id": 229,
+    "last_name": "Neumann",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Lyn Bennett",
+    "district": "HD 4",
+    "first_name": "Lyn",
+    "id": 230,
+    "last_name": "Bennett",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jane Weber",
+    "district": "HD 19",
+    "first_name": "Jane",
+    "id": 231,
+    "last_name": "Weber",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Curtis Schomer",
+    "district": "HD 48",
+    "first_name": "Curtis",
+    "id": 232,
+    "last_name": "Schomer",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jade Sooktis",
+    "district": "HD 41",
+    "first_name": "Jade",
+    "id": 233,
+    "last_name": "Sooktis",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Alanah Griffith",
+    "district": "HD 60",
+    "first_name": "Alanah",
+    "id": 234,
+    "last_name": "Griffith",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Debo Powers",
+    "district": "HD 3",
+    "first_name": "Debo",
+    "id": 236,
+    "last_name": "Powers",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Chip Fitzpatrick",
+    "district": "HD 42",
+    "first_name": "Chip",
+    "id": 237,
+    "last_name": "Fitzpatrick",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Jacinda Morigeau",
+    "district": "SD 46",
+    "first_name": "Jacinda",
+    "id": 239,
+    "last_name": "Morigeau",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Melody Cunningham",
+    "district": "HD 97",
+    "first_name": "Melody",
+    "id": 240,
+    "last_name": "Cunningham",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Tom Millett",
+    "district": "HD 2",
+    "first_name": "Tom",
+    "id": 241,
+    "last_name": "Millett",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Eric Tilleman",
+    "district": "HD 23",
+    "first_name": "Eric",
+    "id": 272,
+    "last_name": "Tilleman",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Scott Rosenzweig",
+    "district": "HD 57",
+    "first_name": "Scott",
+    "id": 293,
+    "last_name": "Rosenzweig",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Denise Joy",
+    "district": "HD 46",
+    "first_name": "Denise",
+    "id": 304,
+    "last_name": "Joy",
+    "party": "D"
+  },
+  {
+    "chamber": "SENATE",
+    "display_name": "Service ZZ-User",
+    "district": "SD 5",
+    "first_name": "Service",
+    "id": 306,
+    "last_name": "ZZ-User",
+    "party": "I"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Terry Nelson",
+    "district": "HD 87",
+    "first_name": "Terry",
+    "id": 307,
+    "last_name": "Nelson",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Mark Reinschmidt",
+    "district": "HD 75",
+    "first_name": "Mark",
+    "id": 1829,
+    "last_name": "Reinschmidt",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Stacy Zinn",
+    "district": "HD 52",
+    "first_name": "Stacy",
+    "id": 1840,
+    "last_name": "Zinn",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Katie Fire Thunder",
+    "district": "HD 59",
+    "first_name": "Katie",
+    "id": 1841,
+    "last_name": "Fire Thunder",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Chisholm Christensen",
+    "district": "HD 28",
+    "first_name": "Chisholm",
+    "id": 1842,
+    "last_name": "Christensen",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Natalie O'Neal",
+    "district": "HD 31",
+    "first_name": "Natalie",
+    "id": 1843,
+    "last_name": "O'Neal",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Lona Running Wolf",
+    "district": "HD 16",
+    "first_name": "Lona",
+    "id": 1844,
+    "last_name": "Running Wolf",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Jeff Stanek",
+    "district": "HD 90",
+    "first_name": "Jeff",
+    "id": 1845,
+    "last_name": "Stanek",
+    "party": "R"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Monica Tranel",
+    "district": "HD 92",
+    "first_name": "Monica",
+    "id": 1846,
+    "last_name": "Tranel",
+    "party": "D"
+  },
+  {
+    "chamber": "HOUSE",
+    "display_name": "Trevor Walter",
+    "district": "HD 69",
+    "first_name": "Trevor",
+    "id": 1847,
+    "last_name": "Walter",
+    "party": "R"
+  }
+]

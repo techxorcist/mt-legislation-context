@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 856",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-04-01T09:00:00",
+    "id": 2834,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 856",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-23T15:00:00",
+    "id": 3606,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

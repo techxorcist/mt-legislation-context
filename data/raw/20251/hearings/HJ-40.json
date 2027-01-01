@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HJ 40",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-04-08T12:00:00",
+    "id": 3281,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HJ 40",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-04-04T12:00:00",
+    "id": 3283,
+    "location": "455",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HJ 40",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-04-24T08:00:00",
+    "id": 3746,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

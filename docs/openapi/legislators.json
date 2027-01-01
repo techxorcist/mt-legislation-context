@@ -1,0 +1,3564 @@
+{
+ "components": {
+  "schemas": {
+   "Address": {
+    "properties": {
+     "addressLine": {
+      "description": "Address Line",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "city": {
+      "description": "City",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "country": {
+      "description": "Country",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "optionalAddressLine": {
+      "description": "Optional Address Line",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "postalCode": {
+      "description": "Postal Code",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "stateProvince": {
+      "description": "State Province",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "DeadlineCode": {
+    "properties": {
+     "code": {
+      "description": "Deadline Category Code",
+      "maxLength": 10,
+      "minLength": 0,
+      "type": "string"
+     },
+     "description": {
+      "description": "Deadline Category Description",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Deadline Code Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "returnOffsetDay": {
+      "description": "Deadline Category return offset day.",
+      "format": "int32",
+      "type": "integer"
+     },
+     "transmitOffsetDay": {
+      "description": "Deadline Category transmit offset day.",
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "returnOffsetDay",
+     "transmitOffsetDay"
+    ],
+    "type": "object"
+   },
+   "District": {
+    "properties": {
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "type": "string"
+     },
+     "id": {
+      "description": "District Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "District Name",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "number": {
+      "description": "District Number",
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "number"
+    ],
+    "type": "object"
+   },
+   "DistrictFilterCriteria": {
+    "description": "Filtering criteria for searching districts",
+    "properties": {
+     "districtIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "ElectedOfficialPosition": {
+    "properties": {
+     "id": {
+      "description": "Elected Official Position ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Position Name",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "ExternalPerson": {
+    "properties": {
+     "displayName": {
+      "description": "Display Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "emailAddress": {
+      "description": "Email Address",
+      "maxLength": 500,
+      "minLength": 0,
+      "type": "string"
+     },
+     "firstName": {
+      "description": "First Name",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "lastName": {
+      "description": "Last Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "namePrefix": {
+      "description": "Name Prefix",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "nameSuffix": {
+      "description": "Name Suffix",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "organizationName": {
+      "description": "Organization Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "phoneNumber": {
+      "description": "Phone Number",
+      "maxLength": 20,
+      "minLength": 0,
+      "type": "string"
+     },
+     "physicalAddress": {
+      "$ref": "#/components/schemas/Address"
+     },
+     "title": {
+      "description": "Title",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "firstName",
+     "lastName"
+    ],
+    "type": "object"
+   },
+   "ExternalPersonFilterCriteria": {
+    "description": "Filtering criteria for searching external persons",
+    "properties": {
+     "externalPersonIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "firstNames": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "lastNames": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "InvalidObjectResponse": {
+    "properties": {
+     "className": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "violations": {
+      "items": {
+       "$ref": "#/components/schemas/Violation"
+      },
+      "type": "array",
+      "uniqueItems": true
+     }
+    },
+    "required": [
+     "className",
+     "violations"
+    ],
+    "type": "object"
+   },
+   "LegacyLegislator": {
+    "deprecated": true,
+    "description": "Legacy representation of Legislator; deprecated - use Legislator entity instead",
+    "properties": {
+     "chamber": {
+      "enum": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "displayName": {
+      "type": "string"
+     },
+     "district": {
+      "$ref": "#/components/schemas/District"
+     },
+     "electionStatus": {
+      "enum": [
+       "ELECTED",
+       "UNOPPOSED",
+       "APPOINTED"
+      ],
+      "type": "string"
+     },
+     "emailAddress": {
+      "type": "string"
+     },
+     "endDate": {
+      "format": "date",
+      "type": "string"
+     },
+     "firstName": {
+      "type": "string"
+     },
+     "floorSeatNumber": {
+      "type": "string"
+     },
+     "id": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "lastName": {
+      "type": "string"
+     },
+     "legislature": {
+      "$ref": "#/components/schemas/Legislature"
+     },
+     "middleName": {
+      "type": "string"
+     },
+     "namePrefix": {
+      "type": "string"
+     },
+     "nameSuffix": {
+      "type": "string"
+     },
+     "parkingSpace": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "phoneNumber": {
+      "type": "string"
+     },
+     "poBox": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "politicalParty": {
+      "$ref": "#/components/schemas/PoliticalParty"
+     },
+     "position": {
+      "enum": [
+       "PRESIDENT",
+       "PRESIDENT_PRO_TEMPOR",
+       "SPEAKER",
+       "SPEAKER_PRO_TEMPOR",
+       "MAJORITY_LEADER",
+       "MINORITY_LEADER",
+       "MAJORITY_WHIP",
+       "MINORITY_WHIP",
+       "MINORITY_CAUCUS_CHAIR"
+      ],
+      "type": "string"
+     },
+     "roomNumber": {
+      "type": "string"
+     },
+     "sessionMemberships": {
+      "items": {
+       "$ref": "#/components/schemas/SessionMembership"
+      },
+      "type": "array"
+     },
+     "startDate": {
+      "format": "date",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "LegislativeCalendarDay": {
+    "properties": {
+     "calendarDate": {
+      "description": "Calendar Date",
+      "format": "date",
+      "type": "string"
+     },
+     "calendarDay": {
+      "description": "Calendar Day",
+      "format": "int32",
+      "type": "integer"
+     },
+     "endTime": {
+      "description": "End Calendar Time",
+      "type": "string"
+     },
+     "id": {
+      "description": "Legislator Calendar Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "session": {
+      "$ref": "#/components/schemas/Session"
+     },
+     "startTime": {
+      "description": "Start Calendar Time",
+      "type": "string"
+     }
+    },
+    "required": [
+     "calendarDate",
+     "calendarDay",
+     "session"
+    ],
+    "type": "object"
+   },
+   "LegislativeTerm": {
+    "properties": {
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "type": "string"
+     },
+     "district": {
+      "$ref": "#/components/schemas/District"
+     },
+     "electionStatus": {
+      "description": "Election Status",
+      "enum": [
+       "ELECTED",
+       "UNOPPOSED",
+       "APPOINTED"
+      ],
+      "type": "string"
+     },
+     "endDate": {
+      "description": "End Date",
+      "format": "date",
+      "type": "string"
+     },
+     "id": {
+      "description": "ID of legislative term",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislator": {
+      "$ref": "#/components/schemas/Legislator"
+     },
+     "legislature": {
+      "$ref": "#/components/schemas/Legislature"
+     },
+     "politicalParty": {
+      "$ref": "#/components/schemas/PoliticalParty"
+     },
+     "position": {
+      "description": "Legislator Position",
+      "enum": [
+       "PRESIDENT",
+       "PRESIDENT_PRO_TEMPOR",
+       "SPEAKER",
+       "SPEAKER_PRO_TEMPOR",
+       "MAJORITY_LEADER",
+       "MINORITY_LEADER",
+       "MAJORITY_WHIP",
+       "MINORITY_WHIP",
+       "MINORITY_CAUCUS_CHAIR"
+      ],
+      "type": "string"
+     },
+     "startDate": {
+      "description": "Start Date",
+      "format": "date",
+      "type": "string"
+     }
+    },
+    "required": [
+     "chamber",
+     "district",
+     "legislator",
+     "legislature",
+     "politicalParty",
+     "startDate"
+    ],
+    "type": "object"
+   },
+   "LegislativeTermFilterCriteria": {
+    "description": "Filter criteria for legislative terms",
+    "properties": {
+     "legislatorIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "Legislator": {
+    "properties": {
+     "city": {
+      "description": "City",
+      "maxLength": 30,
+      "minLength": 0,
+      "type": "string"
+     },
+     "displayName": {
+      "description": "Display Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "emailAddress": {
+      "description": "Email Address",
+      "maxLength": 500,
+      "minLength": 0,
+      "type": "string"
+     },
+     "firstName": {
+      "description": "First Name",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "floorSeatNumber": {
+      "description": "Floor Seat Number",
+      "maxLength": 20,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Legislator Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "lastName": {
+      "description": "Last Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "middleName": {
+      "description": "Middle Name",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "namePrefix": {
+      "description": "Name Prefix",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "nameSuffix": {
+      "description": "Name Suffix",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "parkingSpace": {
+      "description": "Parking Space",
+      "format": "int32",
+      "type": "integer"
+     },
+     "phoneNumber": {
+      "description": "Phone Number",
+      "type": "string"
+     },
+     "poBox": {
+      "description": "PO Box",
+      "format": "int32",
+      "type": "integer"
+     },
+     "roomNumber": {
+      "description": "Room Number",
+      "type": "string"
+     },
+     "sessionMemberships": {
+      "description": "Session memberships of legislator",
+      "items": {
+       "$ref": "#/components/schemas/SessionMembership"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "firstName",
+     "lastName"
+    ],
+    "type": "object"
+   },
+   "LegislatorFilterCriteria": {
+    "description": "Filtering criteria for searching legislators",
+    "properties": {
+     "districtIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "legislatorIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "legislatureIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "partyIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "sessionIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "Legislature": {
+    "properties": {
+     "endDate": {
+      "description": "End Date",
+      "format": "date",
+      "type": "string"
+     },
+     "id": {
+      "description": "Legislature Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "ordinals": {
+      "description": "Ordinals",
+      "type": "string"
+     },
+     "startDate": {
+      "description": "Start Date",
+      "format": "date",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ordinals",
+     "startDate"
+    ],
+    "type": "object"
+   },
+   "Organization": {
+    "properties": {
+     "id": {
+      "description": "Organization ID",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Name",
+      "maxLength": 120,
+      "minLength": 0,
+      "type": "string"
+     },
+     "type": {
+      "description": "Organization Type",
+      "enum": [
+       "STATE_AGENCY",
+       "REQUESTING_AGENCY",
+       "SPECIAL_INTEREST_GROUP",
+       "OTHER"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "type"
+    ],
+    "type": "object"
+   },
+   "OrganizationFilterCriteria": {
+    "description": "Filtering criteria for searching organizations",
+    "properties": {
+     "organizationIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "PageDistrict": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/District"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageExternalPerson": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/ExternalPerson"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageLegislativeTerm": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/LegislativeTerm"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageStaffMember": {
+    "properties": {
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/StaffMember"
+      },
+      "type": "array"
+     },
+     "empty": {
+      "type": "boolean"
+     },
+     "first": {
+      "type": "boolean"
+     },
+     "last": {
+      "type": "boolean"
+     },
+     "number": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "numberOfElements": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageable": {
+      "$ref": "#/components/schemas/PageableObject"
+     },
+     "size": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "totalElements": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "totalPages": {
+      "format": "int32",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "PageableObject": {
+    "properties": {
+     "offset": {
+      "format": "int64",
+      "type": "integer"
+     },
+     "pageNumber": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "pageSize": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "paged": {
+      "type": "boolean"
+     },
+     "sort": {
+      "$ref": "#/components/schemas/SortObject"
+     },
+     "unpaged": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "PoliticalParty": {
+    "properties": {
+     "code": {
+      "description": "Party Code",
+      "maxLength": 2,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Political Party Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "name": {
+      "description": "Party Name",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "name"
+    ],
+    "type": "object"
+   },
+   "Session": {
+    "properties": {
+     "active": {
+      "deprecated": true,
+      "description": "Deprecated - the caller is responsible for determining which session is considered active according to the context in which it is to be used",
+      "type": "boolean"
+     },
+     "firstCount": {
+      "description": "First Count",
+      "format": "int32",
+      "type": "integer"
+     },
+     "firstCountDate": {
+      "description": "First Count Date",
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "description": "Session Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "legislature": {
+      "$ref": "#/components/schemas/Legislature"
+     },
+     "ordinals": {
+      "description": "Ordinals",
+      "maxLength": 10,
+      "minLength": 0,
+      "type": "string"
+     },
+     "secondCount": {
+      "description": "Second Count",
+      "format": "int32",
+      "type": "integer"
+     },
+     "secondCountDate": {
+      "description": "Second Count Date",
+      "format": "date-time",
+      "type": "string"
+     },
+     "sineDieDate": {
+      "description": "SineDie Date",
+      "format": "date-time",
+      "type": "string"
+     },
+     "startDate": {
+      "description": "Start Date",
+      "format": "date-time",
+      "type": "string"
+     },
+     "type": {
+      "description": "Session Type",
+      "enum": [
+       "SPECIAL",
+       "REGULAR"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "legislature",
+     "ordinals",
+     "startDate",
+     "type"
+    ],
+    "type": "object"
+   },
+   "SessionDeadline": {
+    "properties": {
+     "deadlineCode": {
+      "$ref": "#/components/schemas/DeadlineCode"
+     },
+     "id": {
+      "description": "Session Deadline Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "returnDeadlineDay": {
+      "$ref": "#/components/schemas/LegislativeCalendarDay"
+     },
+     "transmitDeadlineDay": {
+      "$ref": "#/components/schemas/LegislativeCalendarDay"
+     }
+    },
+    "required": [
+     "deadlineCode"
+    ],
+    "type": "object"
+   },
+   "SessionLimit": {
+    "properties": {
+     "firstCount": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "firstCountDate": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "secondCount": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "secondCountDate": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "SessionMembership": {
+    "properties": {
+     "id": {
+      "description": "Session Membership Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "session": {
+      "$ref": "#/components/schemas/Session"
+     }
+    },
+    "required": [
+     "session"
+    ],
+    "type": "object"
+   },
+   "SortObject": {
+    "properties": {
+     "empty": {
+      "type": "boolean"
+     },
+     "sorted": {
+      "type": "boolean"
+     },
+     "unsorted": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "StaffMember": {
+    "properties": {
+     "chamber": {
+      "description": "Chamber",
+      "enum": [
+       "HOUSE",
+       "SENATE"
+      ],
+      "type": "string"
+     },
+     "displayName": {
+      "description": "Display Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "emailAddress": {
+      "description": "Email Address",
+      "maxLength": 500,
+      "minLength": 0,
+      "type": "string"
+     },
+     "endDate": {
+      "description": "End Date",
+      "format": "date",
+      "type": "string"
+     },
+     "firstName": {
+      "description": "First Name",
+      "maxLength": 40,
+      "minLength": 0,
+      "type": "string"
+     },
+     "id": {
+      "description": "Staff member Id",
+      "format": "int64",
+      "type": "integer"
+     },
+     "lastName": {
+      "description": "Last Name",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+     },
+     "startDate": {
+      "description": "Start Date",
+      "format": "date",
+      "type": "string"
+     },
+     "title": {
+      "description": "Title",
+      "maxLength": 80,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "required": [
+     "firstName",
+     "lastName",
+     "title"
+    ],
+    "type": "object"
+   },
+   "StaffMemberFilterCriteria": {
+    "description": "Filtering criteria for searching staff members",
+    "properties": {
+     "staffMemberIds": {
+      "items": {
+       "format": "int64",
+       "type": "integer"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "Violation": {
+    "properties": {
+     "message": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "objectName": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "OBJECT",
+       "FIELD"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Bounded context for legislators",
+  "title": "Legislators Service",
+  "version": "0.185.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/v1/deadlineCodes": {
+   "get": {
+    "description": "Returns all deadline codes or an empty collection",
+    "operationId": "findAll_5",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DeadlineCode"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Deadline codes successfully returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Find all deadline codes",
+    "tags": [
+     "Deadline Codes"
+    ]
+   }
+  },
+  "/v1/deadlineCodes/{id}": {
+   "get": {
+    "description": "Returns deadline code with ID",
+    "operationId": "findById_8",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/DeadlineCode"
+        }
+       }
+      },
+      "description": "Deadline codes with ID successfully returned"
+     },
+     "404": {
+      "description": "No deadline code with supplied ID found"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Find deadline code with ID",
+    "tags": [
+     "Deadline Codes"
+    ]
+   }
+  },
+  "/v1/districts/findByName": {
+   "get": {
+    "operationId": "findByName",
+    "parameters": [
+     {
+      "description": "Name by which to search",
+      "example": "HOUSE DISTRICT 1",
+      "in": "query",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/District"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "404": {
+      "description": "Not Found"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns Districts with supplied name",
+    "tags": [
+     "Districts"
+    ]
+   }
+  },
+  "/v1/districts/search": {
+   "post": {
+    "description": "Performs paginated search for districts based on supplied criteria",
+    "operationId": "search_4",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DistrictFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageDistrict"
+        }
+       }
+      },
+      "description": "Districts returned based off supplied criteria"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Search districts based on filter criteria",
+    "tags": [
+     "Districts Search"
+    ]
+   }
+  },
+  "/v1/districts/{id}": {
+   "get": {
+    "operationId": "findById_7",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/District"
+        }
+       }
+      },
+      "description": "District with ID found"
+     },
+     "404": {
+      "description": "District with ID not found"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns Districts with supplied ID",
+    "tags": [
+     "Districts"
+    ]
+   }
+  },
+  "/v1/electedOfficialPositions": {
+   "get": {
+    "description": "All elected official positions or an empty collection if none exist",
+    "operationId": "findAll_2",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ElectedOfficialPosition"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Elected official position or an empty collection returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns all elected official positions",
+    "tags": [
+     "Elected Official Positions"
+    ]
+   },
+   "post": {
+    "description": "Creates a new elected official position from the supplied properties",
+    "operationId": "createElectedOfficialPosition",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ElectedOfficialPosition"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ElectedOfficialPosition"
+        }
+       }
+      },
+      "description": "New elected official position returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Creates a new elected official position",
+    "tags": [
+     "Elected Official Positions"
+    ]
+   }
+  },
+  "/v1/electedOfficialPositions/{id}": {
+   "delete": {
+    "description": "Deletes an elected official position from the supplied ID",
+    "operationId": "deleteElectedOfficialPosition",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Elected official position deleted successfully"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Deletes an elected official position",
+    "tags": [
+     "Elected Official Positions"
+    ]
+   },
+   "get": {
+    "description": "Returns elected official positions with ID or errors if one doesn't exist",
+    "operationId": "findById_3",
+    "parameters": [
+     {
+      "description": "ID of elected official position",
+      "example": 1,
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ElectedOfficialPosition"
+        }
+       }
+      },
+      "description": "Elected official position with ID returned"
+     },
+     "404": {
+      "description": "No elected official position found with ID"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns elected official position by ID",
+    "tags": [
+     "Elected Official Positions"
+    ]
+   },
+   "put": {
+    "description": "Updates an elected official position from the supplied properties",
+    "operationId": "updateElectedOfficialPosition",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ElectedOfficialPosition"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Elected official position updated successfully"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Updates an elected official position",
+    "tags": [
+     "Elected Official Positions"
+    ]
+   }
+  },
+  "/v1/externalPersons/findByEmailAddress": {
+   "get": {
+    "description": "Returns external person associated with email address",
+    "operationId": "findByEmailAddress",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "string"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExternalPerson"
+        }
+       }
+      },
+      "description": "External person associated with email address found and returned"
+     },
+     "404": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExternalPerson"
+        }
+       }
+      },
+      "description": "External person not found with supplied email address"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Finds external person by email address",
+    "tags": [
+     "External Persons"
+    ]
+   }
+  },
+  "/v1/externalPersons/identify": {
+   "get": {
+    "description": "Returns external person associated with authenticated user",
+    "operationId": "identify_2",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExternalPerson"
+        }
+       }
+      },
+      "description": "External person associated with authenticated user"
+     },
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "404": {
+      "description": "External person not associated with authenticated user"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Identifies authenticated user as external person",
+    "tags": [
+     "External Persons"
+    ]
+   }
+  },
+  "/v1/externalPersons/search": {
+   "post": {
+    "description": "Performs a search for externalPersons based on supplied criteria. Supports pagination",
+    "operationId": "search_3",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExternalPersonFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageExternalPerson"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered external persons"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Search external persons based on filter criteria",
+    "tags": [
+     "External Persons"
+    ]
+   }
+  },
+  "/v1/externalPersons/{id}": {
+   "get": {
+    "description": "Returns external person associated with ID",
+    "operationId": "findById_6",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ExternalPerson"
+        }
+       }
+      },
+      "description": "External person associated with ID found and returned"
+     },
+     "404": {
+      "description": "External person not found with ID"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Finds external person by ID",
+    "tags": [
+     "External Persons"
+    ]
+   }
+  },
+  "/v1/legislativeCalendarDays": {
+   "post": {
+    "description": "Creates a new legislative calendar day from the supplied date",
+    "operationId": "createLegislativeCalendarDay",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "currentDay",
+      "required": true,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegislativeCalendarDay"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/LegislativeCalendarDay"
+        }
+       }
+      },
+      "description": "New legislative calendar day returned"
+     },
+     "409": {
+      "description": "Given request body contains conflicting calendar date, calendar day and session id"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Create a legislative calendar day",
+    "tags": [
+     "Legislative Calendar Days"
+    ]
+   }
+  },
+  "/v1/legislativeCalendarDays/findBySessionId": {
+   "get": {
+    "operationId": "findBySessionId_1",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LegislativeCalendarDay"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "tags": [
+     "Legislative Calendar Days"
+    ]
+   }
+  },
+  "/v1/legislativeCalendarDays/{id}": {
+   "get": {
+    "description": "Returns legislative calendar days with ID",
+    "operationId": "findById_2",
+    "parameters": [
+     {
+      "description": "ID of legislative calendar days",
+      "example": 1,
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/LegislativeCalendarDay"
+        }
+       }
+      },
+      "description": "Legislative calendar days with ID returned"
+     },
+     "404": {
+      "description": "No legislative calendar days found with ID"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns legislative calendar days by ID",
+    "tags": [
+     "Legislative Calendar Days"
+    ]
+   },
+   "put": {
+    "description": "Updates legislative calendar day with supplied ID and from date",
+    "operationId": "updateLegislativeCalendarDay",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "currentDay",
+      "required": true,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegislativeCalendarDay"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Legislative calendar day updated successfully"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Updates legislative calendar day",
+    "tags": [
+     "Legislative Calendar Days"
+    ]
+   }
+  },
+  "/v1/legislators": {
+   "get": {
+    "deprecated": true,
+    "description": "Deprecated - use endpoint to find legislators by session ID instead.",
+    "operationId": "findAllLegislators",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Successful response with the list of legislators"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Find all legislators",
+    "tags": [
+     "Legislators"
+    ]
+   }
+  },
+  "/v1/legislators/findBySessionId": {
+   "get": {
+    "description": "Returns legislators that are memberships of a given session",
+    "operationId": "findBySessionId",
+    "parameters": [
+     {
+      "description": "ID of session by which to limit results",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LegacyLegislator"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Legislators found with session or empty collection"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Finds legislator by session",
+    "tags": [
+     "Legislators"
+    ]
+   }
+  },
+  "/v1/legislators/findBySessionIdAndName": {
+   "get": {
+    "description": "Returns legislator in session whose first or last name is like supplied name",
+    "operationId": "findBySessionIdAndName",
+    "parameters": [
+     {
+      "description": "ID of session by which to limit results",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Name by which to match legislator on first or last name",
+      "in": "query",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LegacyLegislator"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Legislators found with name or empty collection"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Finds legislator by session and name",
+    "tags": [
+     "Legislators"
+    ]
+   }
+  },
+  "/v1/legislators/findByUserEmployeeId": {
+   "get": {
+    "deprecated": true,
+    "description": "Returns legislator associated with user account identified using associated employee ID",
+    "operationId": "findByUserEmployeeId",
+    "parameters": [
+     {
+      "description": "Employee ID by which to identify legislator",
+      "in": "query",
+      "name": "employeeId"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "Employee ID by which to identify legislator",
+        "type": "string"
+       }
+      }
+     }
+    },
+    "responses": {
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Operation is not longer supported"
+     }
+    },
+    "summary": "Deprecated - it's no longer possible to search legislators by employee ID",
+    "tags": [
+     "Legislators"
+    ]
+   }
+  },
+  "/v1/legislators/identify": {
+   "get": {
+    "description": "Returns legislator associated with authenticated user",
+    "operationId": "identify_1",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/LegacyLegislator"
+        }
+       }
+      },
+      "description": "Legislator associated with authenticated user"
+     },
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "404": {
+      "description": "Legislator not associated with authenticated user"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Identifies authenticated user as legislator",
+    "tags": [
+     "Legislators"
+    ]
+   }
+  },
+  "/v1/legislators/search": {
+   "post": {
+    "description": "Performs paginated search for legislators using supplied filter criteria",
+    "operationId": "search_2",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegislatorFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {}
+      },
+      "description": "Filtered legislators returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Search legislators using filter criteria",
+    "tags": [
+     "Legislators"
+    ]
+   }
+  },
+  "/v1/legislators/{id}": {
+   "get": {
+    "description": "Returns legislator with supplied ID",
+    "operationId": "findById_5",
+    "parameters": [
+     {
+      "description": "ID by which to find legislator",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/LegacyLegislator"
+        }
+       }
+      },
+      "description": "Legislator found with supplied ID and returned"
+     },
+     "404": {
+      "description": "Legislator not found with supplied ID"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Finds legislator by ID",
+    "tags": [
+     "Legislators"
+    ]
+   }
+  },
+  "/v1/legislatures": {
+   "get": {
+    "description": "Returns all legislatures",
+    "operationId": "findAll_1",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Legislature"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Legislatures returned successfully or an empty collection if no legislatures exist"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Find legislatures",
+    "tags": [
+     "Legislatures"
+    ]
+   },
+   "post": {
+    "description": "creates a Legislature for an authenticated user",
+    "operationId": "create",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Legislature"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislature"
+        }
+       }
+      },
+      "description": "Legislature successfully created"
+     },
+     "401": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislature"
+        }
+       }
+      },
+      "description": "Caller is not authenticated"
+     },
+     "403": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislature"
+        }
+       }
+      },
+      "description": "Caller does not have required permissions"
+     },
+     "409": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Legislature"
+        }
+       }
+      },
+      "description": "Legislature exists"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Create a Legislature ",
+    "tags": [
+     "Legislatures"
+    ]
+   }
+  },
+  "/v1/organizations": {
+   "get": {
+    "description": "All organizations or an empty collection if none exist",
+    "operationId": "findAll",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Organization"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Organizations or an empty collection returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Find all organizations",
+    "tags": [
+     "Organizations"
+    ]
+   },
+   "post": {
+    "description": "Creates a new organization from the supplied organization name.",
+    "operationId": "createOrganization",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Organization"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Organization"
+        }
+       }
+      },
+      "description": "New organization returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Create a new organization",
+    "tags": [
+     "Organizations"
+    ]
+   }
+  },
+  "/v1/organizations/findByType": {
+   "get": {
+    "description": "Returns organizations filtered by types or all organizations if no types specified",
+    "operationId": "findOrganizations",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "type",
+      "required": false,
+      "schema": {
+       "items": {
+        "enum": [
+         "STATE_AGENCY",
+         "REQUESTING_AGENCY",
+         "SPECIAL_INTEREST_GROUP",
+         "OTHER"
+        ],
+        "type": "string"
+       },
+       "type": "array"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Organization"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Organizations or an empty collection returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Find organizations by types or all organizations",
+    "tags": [
+     "Organizations"
+    ]
+   }
+  },
+  "/v1/organizations/search": {
+   "post": {
+    "description": "Performs paginated search for organizations using supplied filter criteria",
+    "operationId": "search_1",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "maximum": 250,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrganizationFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Organization"
+        }
+       }
+      },
+      "description": "Filtered organizations returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Search organizations using filter criteria",
+    "tags": [
+     "Organizations"
+    ]
+   }
+  },
+  "/v1/organizations/{id}": {
+   "delete": {
+    "description": "Deletes an organization from the supplied organization ID",
+    "operationId": "deleteOrganization",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Organization deleted successfully"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Delete an organization",
+    "tags": [
+     "Organizations"
+    ]
+   },
+   "get": {
+    "description": "Returns organization with ID",
+    "operationId": "findById_1",
+    "parameters": [
+     {
+      "description": "ID of organization",
+      "example": 1,
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Organization"
+        }
+       }
+      },
+      "description": "Organization with ID returned"
+     },
+     "404": {
+      "description": "No organization found with ID"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns organization by ID",
+    "tags": [
+     "Organizations"
+    ]
+   },
+   "put": {
+    "description": "Updates an organization from the supplied organization ID and content.",
+    "operationId": "updateOrganization",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Organization"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Organization updated successfully"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Update an organization",
+    "tags": [
+     "Organizations"
+    ]
+   }
+  },
+  "/v1/politicalParties": {
+   "get": {
+    "operationId": "findAll_4",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PoliticalParty"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Parties or empty list of none exist"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns all political parties",
+    "tags": [
+     "Political Parties"
+    ]
+   }
+  },
+  "/v1/politicalParties/findByCodes": {
+   "get": {
+    "operationId": "findByCodes",
+    "parameters": [
+     {
+      "description": "Codes by which to search",
+      "in": "query",
+      "name": "codes",
+      "required": true,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PoliticalParty"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Parties or empty list returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns parties with one of supplied codes ordered by name or empty list of not found",
+    "tags": [
+     "Political Parties"
+    ]
+   }
+  },
+  "/v1/sessionDeadlines/findByTransmitDeadlineDaySessionId": {
+   "get": {
+    "description": "Finds session deadlines by session ID of transmit deadline day",
+    "operationId": "findByTransmitDeadlineDaySessionId",
+    "parameters": [
+     {
+      "description": "ID of session of transmit deadline day to returned deadlines of",
+      "in": "query",
+      "name": "sessionId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SessionDeadline"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Deadlines or empty collection returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "tags": [
+     "Session Deadlines"
+    ]
+   }
+  },
+  "/v1/sessionDeadlines/{id}": {
+   "put": {
+    "description": "Updates session deadline day",
+    "operationId": "update",
+    "parameters": [
+     {
+      "description": "ID of session deadline to update",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionDeadline"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionDeadline"
+        }
+       }
+      },
+      "description": "Session deadline updated"
+     },
+     "401": {
+      "description": "Authentication is required"
+     },
+     "404": {
+      "description": "Session deadline with supplied ID not found"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "tags": [
+     "Session Deadlines"
+    ]
+   }
+  },
+  "/v1/sessions": {
+   "get": {
+    "description": "Returns all sessions",
+    "operationId": "findAllSessions",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Session"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "Sessions returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns all sessions ",
+    "tags": [
+     "Sessions"
+    ]
+   },
+   "post": {
+    "description": "Creates new session",
+    "operationId": "createNewSession",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "days",
+      "required": true,
+      "schema": {
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Session"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Session"
+        }
+       }
+      },
+      "description": "Sessions created."
+     },
+     "409": {
+      "description": "Session Already Exists."
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Creates new session",
+    "tags": [
+     "Sessions"
+    ]
+   }
+  },
+  "/v1/sessions/findByEffectiveDate": {
+   "get": {
+    "description": "Returns session starting after and with SINE die date before effective date",
+    "operationId": "findByEffectiveDate",
+    "parameters": [
+     {
+      "description": "Date session is to be effective on",
+      "example": "2023-01-07",
+      "in": "query",
+      "name": "effectiveDate",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Optional time part of effective date",
+      "example": "12:00:00",
+      "in": "query",
+      "name": "effectiveTime",
+      "required": false,
+      "schema": {
+       "format": "hh:mm:ss",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Session"
+        }
+       }
+      },
+      "description": "Session effective on date returned"
+     },
+     "404": {
+      "description": "Session effective on date not found"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns sessions by effective date",
+    "tags": [
+     "Sessions"
+    ]
+   }
+  },
+  "/v1/sessions/findByMaxStartDate": {
+   "get": {
+    "description": "Returns session with maximum start date",
+    "operationId": "findByMaxStartDate",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Session"
+        }
+       }
+      },
+      "description": "Latest session returned"
+     },
+     "404": {
+      "description": "Session not found with a start date"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns session by latest start date",
+    "tags": [
+     "Sessions"
+    ]
+   }
+  },
+  "/v1/sessions/{id}": {
+   "get": {
+    "description": "Returns session with ID",
+    "operationId": "findById",
+    "parameters": [
+     {
+      "description": "ID of session",
+      "example": 2,
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Session"
+        }
+       }
+      },
+      "description": "Session with ID returned"
+     },
+     "404": {
+      "description": "No session found with ID"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns session by ID",
+    "tags": [
+     "Sessions"
+    ]
+   },
+   "put": {
+    "operationId": "updateSessionLimits",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionLimit"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/Session"
+        }
+       }
+      },
+      "description": "Update session's first limit count, first limit date, second limit count, and second limit date"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Updates a session's limit count and associated dates",
+    "tags": [
+     "Sessions"
+    ]
+   }
+  },
+  "/v1/staffMembers": {
+   "get": {
+    "description": "Returns all staff members",
+    "operationId": "findAll_3",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StaffMember"
+         },
+         "type": "array"
+        }
+       }
+      },
+      "description": "All staff members or empty list returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns all staff members",
+    "tags": [
+     "Staff Members"
+    ]
+   }
+  },
+  "/v1/staffMembers/identify": {
+   "get": {
+    "description": "Returns staff member associated with authenticated user",
+    "operationId": "identify",
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/StaffMember"
+        }
+       }
+      },
+      "description": "Staff member associated with authenticated user"
+     },
+     "401": {
+      "description": "Caller is not authenticated"
+     },
+     "404": {
+      "description": "Staff member not associated with authenticated user"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Identifies authenticated user as staff member",
+    "tags": [
+     "Staff Members"
+    ]
+   }
+  },
+  "/v1/staffMembers/search": {
+   "post": {
+    "description": "Performs paginated search for staff members based on supplied criteria",
+    "operationId": "getStaffMembers",
+    "parameters": [
+     {
+      "description": "The maximum number of results to return",
+      "example": 10,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The offset from which to start the list of results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StaffMemberFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageStaffMember"
+        }
+       }
+      },
+      "description": "Successful response with the list of filtered staff members"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Search staff members using filter criteria",
+    "tags": [
+     "Staff Members"
+    ]
+   }
+  },
+  "/v1/staffMembers/{staffMemberId}": {
+   "get": {
+    "description": "Returns staff member with supplied ID",
+    "operationId": "findById_4",
+    "parameters": [
+     {
+      "description": "ID of StaffMember",
+      "example": 1,
+      "in": "path",
+      "name": "staffMemberId",
+      "required": true,
+      "schema": {
+       "format": "int64",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/StaffMember"
+        }
+       }
+      },
+      "description": "Staff member with ID found and returned"
+     },
+     "404": {
+      "description": "No staff member found with supplied ID"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Returns staff member by ID",
+    "tags": [
+     "Staff Members"
+    ]
+   }
+  },
+  "/v2/legislativeTerms/search": {
+   "post": {
+    "operationId": "search",
+    "parameters": [
+     {
+      "description": "Number of results to return per page",
+      "example": 150,
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 150,
+       "format": "int32",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Offset from which to start paginated results",
+      "example": 0,
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "format": "int32",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegislativeTermFilterCriteria"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageLegislativeTerm"
+        }
+       }
+      },
+      "description": "Filtered legislative terms returned"
+     },
+     "500": {
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/InvalidObjectResponse"
+        }
+       }
+      },
+      "description": "Internal Server Error"
+     }
+    },
+    "summary": "Search legislative terms by criteria",
+    "tags": [
+     "Legislative Terms"
+    ]
+   }
+  }
+ },
+ "servers": [
+  {
+   "description": "Generated server url",
+   "url": "https://api.legmt.gov/legislators"
+  }
+ ],
+ "tags": [
+  {
+   "description": "Endpoints for searching deadline codes",
+   "name": "Deadline Codes"
+  },
+  {
+   "description": "Endpoints for searching and managing session entities",
+   "name": "Sessions"
+  },
+  {
+   "description": "Endpoint for searching legislators and retreiving legacy representation",
+   "name": "Legislators"
+  },
+  {
+   "description": "Endpoints for searching and managing elected official positions",
+   "name": "Elected Official Positions"
+  },
+  {
+   "description": "Endpoints to search staff members",
+   "name": "Staff Members"
+  },
+  {
+   "description": "Endpoints searching and managing legislative calendar days",
+   "name": "Legislative Calendar Days"
+  },
+  {
+   "description": "Endpoints for searching legislatures",
+   "name": "Legislatures"
+  },
+  {
+   "description": "Endpoint for searching districts",
+   "name": "Districts"
+  },
+  {
+   "description": "Endpoints for searching political parties",
+   "name": "Political Parties"
+  },
+  {
+   "description": "Endpoints for searching session deadlines",
+   "name": "Session Deadlines"
+  },
+  {
+   "description": "Endpoint for searching districts using filter criteria",
+   "name": "Districts Search"
+  },
+  {
+   "description": "Endpoint for searching legislative terms for legislators",
+   "name": "Legislative Terms"
+  },
+  {
+   "description": "Endpoints for searching and managing",
+   "name": "Organizations"
+  },
+  {
+   "description": "Endpoints for searching external persons",
+   "name": "External Persons"
+  }
+ ]
+}

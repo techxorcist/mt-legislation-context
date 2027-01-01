@@ -1,0 +1,62 @@
+[
+  {
+    "bill_key": "HB 643",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-27T07:00:00",
+    "id": 1569,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 643",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-04T08:00:00",
+    "id": 2085,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 643",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-27T08:00:00",
+    "id": 2524,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 643",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-02T08:00:00",
+    "id": 2684,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 643",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-09T08:00:00",
+    "id": 3016,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 643",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-16T08:00:00",
+    "id": 3645,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

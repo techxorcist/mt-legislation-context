@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 3",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-01-08T14:00:00",
+    "id": 35,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 3",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-02-20T14:30:00",
+    "id": 1294,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

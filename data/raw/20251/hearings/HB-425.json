@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 425",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-18T08:00:00",
+    "id": 1110,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 425",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-02-13T08:00:00",
+    "id": 1352,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  }
+]

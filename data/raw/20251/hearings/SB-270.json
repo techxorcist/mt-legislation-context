@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SB 270",
+    "committee_id": 29,
+    "committee_name": "(S) Fish and Game",
+    "date": "2025-02-11T15:00:00",
+    "id": 965,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 270",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-02-27T08:00:00",
+    "id": 1698,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 270",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-04-03T15:00:00",
+    "id": 3263,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "SB 319",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-02-24T15:00:00",
+    "id": 1239,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 319",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-17T10:00:00",
+    "id": 2289,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 319",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-04-01T15:00:00",
+    "id": 2979,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 319",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-04-03T15:00:00",
+    "id": 3112,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 319",
+    "committee_id": 65,
+    "committee_name": "Conference Committee on SB 319",
+    "date": "2025-04-28T10:30:00",
+    "id": 3760,
+    "location": "Room 350",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

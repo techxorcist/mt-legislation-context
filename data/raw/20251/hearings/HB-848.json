@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 848",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-03-26T15:00:00",
+    "id": 2758,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 848",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-01T07:30:00",
+    "id": 3174,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 848",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-04-09T16:00:00",
+    "id": 3458,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

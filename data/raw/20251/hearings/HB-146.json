@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 146",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-01-28T15:00:00",
+    "id": 581,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 146",
+    "committee_id": 29,
+    "committee_name": "(S) Fish and Game",
+    "date": "2025-02-25T15:00:00",
+    "id": 1325,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

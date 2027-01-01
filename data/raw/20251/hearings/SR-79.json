@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "SR 79",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-04-10T15:00:00",
+    "id": 3241,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SR 79",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-04-15T15:00:00",
+    "id": 3245,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SR 79",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-04-17T15:00:00",
+    "id": 3495,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SR 79",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-04-15T15:00:00",
+    "id": 3597,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

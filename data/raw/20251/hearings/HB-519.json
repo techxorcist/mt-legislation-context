@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 519",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-02-25T15:00:00",
+    "id": 1300,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 519",
+    "committee_id": 9,
+    "committee_name": "(H) Fish, Wildlife and Parks",
+    "date": "2025-02-27T15:00:00",
+    "id": 1615,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  }
+]

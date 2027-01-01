@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 7",
+    "committee_id": 38,
+    "committee_name": "Joint Appropriations Subcommittee on Long Range Planning (F)",
+    "date": "2025-01-27T08:30:00",
+    "id": 491,
+    "location": "Room 317 B",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 7",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-21T14:00:00",
+    "id": 1315,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 7",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-24T09:00:00",
+    "id": 2742,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

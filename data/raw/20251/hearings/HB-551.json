@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 551",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-03-17T15:00:00",
+    "id": 2371,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 551",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-03-19T15:00:00",
+    "id": 2421,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 551",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-31T09:00:00",
+    "id": 3082,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 551",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-15T15:00:00",
+    "id": 3574,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

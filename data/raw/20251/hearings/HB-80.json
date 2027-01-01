@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 80",
+    "committee_id": 8,
+    "committee_name": "(H) Natural Resources",
+    "date": "2025-01-15T15:00:00",
+    "id": 124,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 80",
+    "committee_id": 22,
+    "committee_name": "(S) Agriculture, Livestock and Irrigation",
+    "date": "2025-02-04T15:00:00",
+    "id": 772,
+    "location": "Room 335",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

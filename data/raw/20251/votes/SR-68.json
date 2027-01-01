@@ -1,0 +1,59 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 34,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 9,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 110,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 118,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 8,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 145,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 229,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 90,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 160,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SR 68",
+    "bill_status_id": 70836,
+    "chamber": "SENATE",
+    "date": "2025-04-07T17:05:56",
+    "id": 5874,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

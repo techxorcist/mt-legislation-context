@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 314",
+    "committee_id": 7,
+    "committee_name": "(H) Energy, Technology and Federal Relations",
+    "date": "2025-01-29T15:00:00",
+    "id": 669,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 314",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-02-27T14:00:00",
+    "id": 1882,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

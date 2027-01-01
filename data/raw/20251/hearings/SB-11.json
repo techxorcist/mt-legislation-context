@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SB 11",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-01-13T15:00:00",
+    "id": 177,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "SB 11",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-02-19T10:00:00",
+    "id": 996,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 151",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-01-15T15:00:00",
+    "id": 257,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 151",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-02-11T15:00:00",
+    "id": 981,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 151",
+    "committee_id": 54,
+    "committee_name": "Conference Committee on HB 151",
+    "date": "2025-04-04T08:00:00",
+    "id": 3200,
+    "location": "Room 350",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

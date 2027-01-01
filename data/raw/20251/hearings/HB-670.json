@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 670",
+    "committee_id": 7,
+    "committee_name": "(H) Energy, Technology and Federal Relations",
+    "date": "2025-02-26T15:00:00",
+    "id": 1597,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 670",
+    "committee_id": 7,
+    "committee_name": "(H) Energy, Technology and Federal Relations",
+    "date": "2025-02-28T15:00:00",
+    "id": 1614,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

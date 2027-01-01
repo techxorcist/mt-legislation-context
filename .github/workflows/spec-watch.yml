@@ -1,0 +1,143 @@
+name: API spec watch
+
+# Watches the Montana Legislature API's own OpenAPI documents and the reference
+# tables that drive our vocabulary (see docs/API-REFERENCE.md §1 and §6).
+#
+# Daily, fetch the five service documents and four tables, canonicalize them
+# (the served JSON is not byte-stable), and diff them against the vendored
+# copies under docs/openapi/. A service whose only difference is info.version
+# (bumped on every upstream deploy) counts as unchanged. On any other change:
+#
+#   1. run the field guard (tests/test_spec_fields.py) against the NEW
+#      documents, so the result says whether the pipeline is affected;
+#   2. commit the new copies, the regenerated docs and a CHANGELOG entry to
+#      the single spec-drift branch;
+#   3. open a pull request whose title carries the guard verdict and whose
+#      body is the semantic diff.
+#
+# Only one drift PR is ever open. Until it is merged, main still holds the old
+# copies, so every daily run re-detects the same change. When the open PR's
+# branch already carries the same vendored documents the run stops there (no
+# push, no comment). When upstream has moved again, the branch is rebuilt from
+# main and the same PR is updated, so it always shows the cumulative drift.
+#
+# Nothing is ever pushed to main. A PR opened with the workflow token does not
+# trigger test.yml, which is why step 1 runs the guard here and reports it.
+#
+# One-time repository setting required for step 3: Settings -> Actions ->
+# General -> "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  # Fired daily at 13:41 UTC (06:41 Mountain, clear of the scrape) by the Fly dispatcher
+  # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
+  # only clock for this repository since 2026-10-17. There is no GitHub
+  # `schedule:` block on purpose: it fires five to nine hours late here.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: spec-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Fetch, diff and (if changed) rewrite the vendored documents
+        id: watch
+        run: |
+          uv run python -m pipeline.jobs.spec_watch --fetch --write --report report.md --github-output
+          echo "----- report"
+          cat report.md
+
+      - name: Guard — do the fields we read still exist, and is anything newly deprecated?
+        id: guard
+        if: steps.watch.outputs.changed == 'true'
+        run: |
+          set +e
+          uv run pytest -q tests/test_spec_fields.py tests/test_spec_watch.py > guard.txt 2>&1
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" = "0" ]; then echo "verdict=guard green" >> "$GITHUB_OUTPUT"; else echo "verdict=GUARD RED" >> "$GITHUB_OUTPUT"; fi
+          tail -n 40 guard.txt
+
+      - name: Commit to a spec-drift branch and open or update the PR
+        if: steps.watch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERDICT: ${{ steps.guard.outputs.verdict }}
+          GUARD_RC: ${{ steps.guard.outputs.rc }}
+        run: |
+          set -e
+          DAY=$(date -u +%F)
+          BRANCH="spec-drift"
+          VENDORED=(docs/openapi docs/API-REFERENCE.md ':!docs/openapi/CHANGELOG.md')
+
+          # One drift PR at a time. If it is open and its branch already has
+          # these documents, this run found nothing new. CHANGELOG.md is left
+          # out of the comparison because its entry is dated by the run.
+          EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            git fetch -q --depth=1 origin "$BRANCH"
+            if git diff --quiet FETCH_HEAD -- "${VENDORED[@]}"; then
+              echo "PR #$EXISTING already carries these documents; nothing new upstream."
+              exit 0
+            fi
+          fi
+
+          git config user.name "mt-leg-bot"
+          git config user.email "mt-leg-bot@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add docs/openapi docs/API-REFERENCE.md
+          # Build the commit message in a file: a multi-line -m inside this
+          # YAML block cannot have an unindented line (it ends the block and
+          # the file stops parsing, which fails every workflow in the repo).
+          { echo "Vendor the legmt API documents as served on $DAY"; echo; cat report.md; } > commit-msg.txt
+          git commit -q -F commit-msg.txt
+          git push -f origin "$BRANCH"
+
+          TITLE="API spec drift $DAY: $VERDICT"
+          {
+            echo "The daily spec watch found the API's own documents or reference tables changed."
+            echo ""
+            echo "**Field guard:** $VERDICT (\`tests/test_spec_fields.py\` against the new documents, exit $GUARD_RC)."
+            if [ "$GUARD_RC" != "0" ]; then
+              echo ""
+              echo "A red guard means a field the normalizer reads is gone or newly deprecated. See the tail of the guard output in the run log, then update \`KNOWN_DEPRECATED\` with a tracking issue or fix the read."
+            fi
+            echo ""
+            echo "## What changed"
+            echo ""
+            cat report.md
+            echo ""
+            echo "The vendored copies, the generated block in \`docs/API-REFERENCE.md\`, \`docs/openapi/ENDPOINTS.md\` and \`docs/openapi/CHANGELOG.md\` are updated in this PR. Review the diff of \`docs/openapi/\` for the raw change."
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > pr-body.md
+
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --title "$TITLE" --body-file pr-body.md
+            gh pr comment "$EXISTING" --body "The API documents changed again; branch rebuilt from main on $DAY. $VERDICT."
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file pr-body.md
+          fi
+
+      - name: Fail the run when the guard is red
+        if: steps.watch.outputs.changed == 'true' && steps.guard.outputs.rc != '0'
+        run: exit 1

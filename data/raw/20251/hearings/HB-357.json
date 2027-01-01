@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 357",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-02-12T15:00:00",
+    "id": 944,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 357",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-03-20T15:00:00",
+    "id": 2250,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

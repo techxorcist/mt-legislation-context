@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 67",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-01-10T15:00:00",
+    "id": 76,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 67",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-03-19T15:00:00",
+    "id": 2278,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

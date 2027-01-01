@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 192",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-01-28T10:00:00",
+    "id": 374,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 192",
+    "committee_id": 16,
+    "committee_name": "(S) Local Government",
+    "date": "2025-03-19T15:00:00",
+    "id": 2119,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

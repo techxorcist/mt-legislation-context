@@ -1,0 +1,146 @@
+[
+ {
+  "code": 5,
+  "description": "Progress Stopped",
+  "id": 1,
+  "sortOrder": 13
+ },
+ {
+  "code": 10,
+  "description": "Drafting",
+  "id": 2,
+  "sortOrder": 1
+ },
+ {
+  "code": 20,
+  "description": "In First House--Introduced",
+  "id": 3,
+  "sortOrder": null
+ },
+ {
+  "code": 25,
+  "description": "In First House Committee--Tabled",
+  "id": 4,
+  "sortOrder": null
+ },
+ {
+  "code": 30,
+  "description": "First Chamber Committee Process",
+  "id": 5,
+  "sortOrder": 2
+ },
+ {
+  "code": 40,
+  "description": "In First House--Out of Committee",
+  "id": 6,
+  "sortOrder": null
+ },
+ {
+  "code": 50,
+  "description": "First Chamber 2nd Reading Process",
+  "id": 7,
+  "sortOrder": 3
+ },
+ {
+  "code": 60,
+  "description": "First Chamber 3rd Reading Process",
+  "id": 8,
+  "sortOrder": 4
+ },
+ {
+  "code": 70,
+  "description": "Transmitted to Second House",
+  "id": 9,
+  "sortOrder": null
+ },
+ {
+  "code": 75,
+  "description": "In Second House Committee--Tabled",
+  "id": 10,
+  "sortOrder": null
+ },
+ {
+  "code": 80,
+  "description": "Second Chamber Committee Process",
+  "id": 11,
+  "sortOrder": 5
+ },
+ {
+  "code": 90,
+  "description": "In Second House--Out of Committee",
+  "id": 12,
+  "sortOrder": null
+ },
+ {
+  "code": 100,
+  "description": "Second Chamber 2nd Reading Process",
+  "id": 13,
+  "sortOrder": 6
+ },
+ {
+  "code": 110,
+  "description": "Second Chamber 3rd Reading Process",
+  "id": 14,
+  "sortOrder": 7
+ },
+ {
+  "code": 120,
+  "description": "Returned to First House with Second House Amendments",
+  "id": 15,
+  "sortOrder": null
+ },
+ {
+  "code": 130,
+  "description": "In Process to Consider Second House Amendments",
+  "id": 16,
+  "sortOrder": null
+ },
+ {
+  "code": 140,
+  "description": "Conference or Free Conference Committee Process",
+  "id": 17,
+  "sortOrder": 8
+ },
+ {
+  "code": 145,
+  "description": "Returned With Governor's Proposed Amendments or Line Item Veto",
+  "id": 18,
+  "sortOrder": null
+ },
+ {
+  "code": 150,
+  "description": "Governor's Amendment Process",
+  "id": 19,
+  "sortOrder": 9
+ },
+ {
+  "code": 160,
+  "description": "Governor's Veto Process",
+  "id": 20,
+  "sortOrder": 10
+ },
+ {
+  "code": 170,
+  "description": "Law Finalization Process",
+  "id": 21,
+  "sortOrder": 11
+ },
+ {
+  "code": 180,
+  "description": "Transmitted to Governor",
+  "id": 22,
+  "sortOrder": null
+ },
+ {
+  "code": 190,
+  "description": "Became Law",
+  "id": 23,
+  "sortOrder": 12
+ },
+ {
+  "code": 0,
+  "description": "Bill or Draft Died",
+  "id": 24,
+  "sortOrder": null
+ }
+]

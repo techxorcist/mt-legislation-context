@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 552",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-02-26T07:00:00",
+    "id": 1472,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 552",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-03T14:00:00",
+    "id": 2078,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

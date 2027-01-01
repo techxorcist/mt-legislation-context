@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "HB 361",
+    "committee_id": 6,
+    "committee_name": "(H) Education",
+    "date": "2025-02-12T15:00:00",
+    "id": 945,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 361",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-19T09:30:00",
+    "id": 2571,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 361",
+    "committee_id": 32,
+    "committee_name": "(S) Education and Cultural Resources",
+    "date": "2025-04-15T15:00:00",
+    "id": 3575,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

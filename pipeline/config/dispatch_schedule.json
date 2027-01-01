@@ -1,0 +1,68 @@
+{
+  "_comment": [
+    "The clock for every scheduled workflow in this repository, run by the",
+    "Fly app mt-legislation-dispatch (pipeline.jobs.dispatch_workflows,",
+    "deploy/dispatch/, RUNBOOK-2027 section 12). GitHub's own scheduler fires",
+    "this repository's `schedule:` blocks five to nine hours late regardless",
+    "of the cron expression (measured 2026-10-06 to 2026-10-14; a */30 cron",
+    "ran every 3.5 to 8 hours), so the dispatcher calls workflow_dispatch at",
+    "these times instead. The workflows carry no `schedule:` block at all",
+    "(the fallback blocks were removed 2026-10-17 after three days of on-time",
+    "dispatches): this table is the only clock. If the dispatcher's Machine",
+    "stops, nothing here runs (RUNBOOK-2027 section 12.4).",
+    "",
+    "Every workflow listed here must have a `workflow_dispatch` trigger and no",
+    "`schedule:` block, and exactly one scrape.yml entry is enabled at a time;",
+    "tests/test_dispatch_workflows.py enforces all three. Crons are five-field,",
+    "UTC. `enabled: false` keeps an entry ready without firing it. The Machine",
+    "runs the copy baked into its image, so redeploy the dispatcher after",
+    "editing (RUNBOOK-2027 section 12.2). dispatcher-heartbeat.yml is absent",
+    "on purpose: it watches this dispatcher from GitHub's own clock and must",
+    "not depend on it (section 12.4)."
+  ],
+  "ref": "main",
+  "jobs": [
+    {
+      "workflow": "scrape.yml",
+      "cron": "17 12 * * *",
+      "note": "daily canary scrape; switch to the in-session entry when the session opens"
+    },
+    {
+      "workflow": "scrape.yml",
+      "cron": "*/30 12-23,0-5 * * 1-6",
+      "enabled": false,
+      "note": "in-session cadence (Jan-Apr of odd years): every 30 min, 05:00-23:59 Mountain, Mon-Sat; enable when the session opens and disable the daily canary"
+    },
+    {
+      "workflow": "scrape.yml",
+      "cron": "0 * * * *",
+      "enabled": false,
+      "note": "post-session cadence (sine die until the session moves to the archive plane): hourly, for the trickle of veto and interim actions"
+    },
+    {
+      "workflow": "parity.yml",
+      "cron": "5 13 * * *",
+      "note": "MCP vs Legislature API parity for the active session's drafts; after the 12:17 scrape has been built and installed"
+    },
+    {
+      "workflow": "uptime.yml",
+      "cron": "7,37 * * * *",
+      "note": "remote MCP server availability check, every 30 minutes, off the :00/:30 scrape slots. It ran hourly from 2026-11 until the repository became public, to stay inside a private repository's Actions minutes"
+    },
+    {
+      "workflow": "spec-watch.yml",
+      "cron": "41 13 * * *",
+      "note": "legmt API OpenAPI and reference-table drift"
+    },
+    {
+      "workflow": "watch-session.yml",
+      "cron": "47 13 * * *",
+      "note": "2027 provisioning watch"
+    },
+    {
+      "workflow": "test.yml",
+      "cron": "23 14 * * 1",
+      "note": "weekly full suite plus DB build against the committed corpus"
+    }
+  ]
+}

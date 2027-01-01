@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 571",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-02-24T15:00:00",
+    "id": 1404,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 571",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-02-26T15:00:00",
+    "id": 1525,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 571",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-02-26T15:00:00",
+    "id": 1718,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 571",
+    "committee_id": 25,
+    "committee_name": "(S) Energy, Technology & Federal Relations",
+    "date": "2025-03-20T15:00:00",
+    "id": 2307,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

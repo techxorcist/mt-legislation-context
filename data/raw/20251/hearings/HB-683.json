@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 683",
+    "committee_id": 24,
+    "committee_name": "(H) Local Government",
+    "date": "2025-02-27T14:00:00",
+    "id": 1703,
+    "location": "Room 472",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 683",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-03-28T15:00:00",
+    "id": 2720,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

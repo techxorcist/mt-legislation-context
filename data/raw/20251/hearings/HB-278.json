@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 278",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-01-29T08:00:00",
+    "id": 586,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 278",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-03-20T08:00:00",
+    "id": 2493,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

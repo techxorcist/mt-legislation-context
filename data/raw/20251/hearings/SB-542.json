@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "SB 542",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-03-31T08:00:00",
+    "id": 2949,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 542",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-04-04T09:00:00",
+    "id": 3350,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 542",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-04-15T08:00:00",
+    "id": 3520,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 542",
+    "committee_id": 72,
+    "committee_name": "Conference Committee on SB 542",
+    "date": "2025-04-29T08:00:00",
+    "id": 3812,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

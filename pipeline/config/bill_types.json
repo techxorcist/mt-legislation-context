@@ -1,0 +1,64 @@
+{
+  "_comment": "Declarative port of BILL_TYPES from mtfreepress/capitol-tracker-2025 process/config/procedure.js (test functions converted to rules; steps copied verbatim). Order matters: first matching rule wins. Rule kinds: 'subject' matches when the bill's subjects include value; 'key_in' matches when the bill key is in the value list; 'prefix' matches when the bill key starts with value followed by a space — value may be a single string (e.g. \"HB\") or a list of strings (e.g. [\"HJ\", \"SJ\"]), matching if ANY listed prefix matches.",
+  "bill_types": [
+    {
+      "key": "constitutional amendment",
+      "rule": { "kind": "subject", "value": "Constitutional Amendment Proposals" },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber"]
+    },
+    {
+      "key": "referendum",
+      "rule": { "kind": "subject", "value": "Referendum" },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber"]
+    },
+    {
+      "key": "revenue resolution",
+      "rule": { "kind": "subject", "value": "Revenue Estimating Resolution" },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber"]
+    },
+    {
+      "key": "study resolution",
+      "rule": { "kind": "subject", "value": "Legislature, Interim Studies" },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber"]
+    },
+    {
+      "key": "house resolution",
+      "rule": { "kind": "prefix", "value": "HR" },
+      "steps": ["introduced", "first committee", "first chamber"]
+    },
+    {
+      "key": "senate resolution",
+      "rule": { "kind": "prefix", "value": "SR" },
+      "steps": ["introduced", "first committee", "first chamber"]
+    },
+    {
+      "key": "joint resolution",
+      "rule": { "kind": "prefix", "value": ["HJ", "SJ"] },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber"]
+    },
+    {
+      "key": "budget bill",
+      "rule": {
+        "kind": "key_in",
+        "value": [
+          "HB 1", "HB 2", "HB 3", "HB 4", "HB 5",
+          "HB 6", "HB 7", "HB 8", "HB 9", "HB 10",
+          "HB 11", "HB 12", "HB 13", "HB 14", "HB 15"
+        ]
+      },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber", "reconciliation", "governor"]
+    },
+    {
+      "key": "house bill",
+      "rule": { "kind": "prefix", "value": "HB" },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber", "reconciliation", "governor"]
+    },
+    {
+      "key": "senate bill",
+      "rule": { "kind": "prefix", "value": "SB" },
+      "steps": ["introduced", "first committee", "first chamber", "second chamber", "reconciliation", "governor"]
+    }
+  ],
+  "source": "mtfreepress/capitol-tracker-2025 process/config/procedure.js",
+  "extracted": "2026-07-04"
+}

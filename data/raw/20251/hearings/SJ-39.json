@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SJ 39",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-04-18T07:00:00",
+    "id": 3669,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SJ 39",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-29T10:30:00",
+    "id": 3814,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

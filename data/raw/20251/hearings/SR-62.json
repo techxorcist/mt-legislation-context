@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SR 62",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-18T13:00:00",
+    "id": 3250,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SR 62",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-04-11T15:00:00",
+    "id": 3490,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  }
+]

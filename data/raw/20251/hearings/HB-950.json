@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 950",
+    "committee_id": 5,
+    "committee_name": "(H) Business and Labor",
+    "date": "2025-04-03T07:00:00",
+    "id": 3272,
+    "location": "Room 172",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 950",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-04-03T14:00:00",
+    "id": 3357,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

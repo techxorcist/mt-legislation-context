@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "SB 545",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-03-31T15:00:00",
+    "id": 3003,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 545",
+    "committee_id": 30,
+    "committee_name": "(S) Highways and Transportation",
+    "date": "2025-04-02T15:00:00",
+    "id": 3069,
+    "location": "Room 422",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 545",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-04-09T15:00:00",
+    "id": 3430,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SB 545",
+    "committee_id": 18,
+    "committee_name": "(H) Transportation",
+    "date": "2025-04-14T15:00:00",
+    "id": 3456,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

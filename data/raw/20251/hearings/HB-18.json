@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 18",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-01-08T09:00:00",
+    "id": 67,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 18",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-01-14T14:00:00",
+    "id": 237,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 18",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-01-28T09:00:00",
+    "id": 573,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 18",
+    "committee_id": 27,
+    "committee_name": "(S) Finance and Claims",
+    "date": "2025-03-20T09:00:00",
+    "id": 2450,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

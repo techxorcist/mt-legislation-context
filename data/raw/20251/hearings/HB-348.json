@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 348",
+    "committee_id": 15,
+    "committee_name": "(H) Legislative Administration",
+    "date": "2025-02-03T12:00:00",
+    "id": 807,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 348",
+    "committee_id": 14,
+    "committee_name": "(S) Legislative Administration",
+    "date": "2025-03-20T12:00:00",
+    "id": 2407,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

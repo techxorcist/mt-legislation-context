@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "SJ 42",
+    "committee_id": 17,
+    "committee_name": "(S) Natural Resources",
+    "date": "2025-04-18T13:00:00",
+    "id": 3679,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "SJ 42",
+    "committee_id": 11,
+    "committee_name": "(H) Judiciary",
+    "date": "2025-04-29T10:30:00",
+    "id": 3815,
+    "location": "Room 137",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

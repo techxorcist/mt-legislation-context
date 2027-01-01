@@ -1,0 +1,86 @@
+name: Tests
+
+# The only workflow here that tests code rather than moving data. Everything
+# else (scrape, backfill, watch-session) is a data job.
+#
+# Two things are checked, in order, because they fail for different reasons:
+#
+#   1. the suite, which is offline and needs no build artifacts;
+#   2. `pipeline.db.build` against the committed corpus, which then un-skips
+#      the end-to-end MCP tests in tests/test_mcp_server.py -- those spawn the
+#      real server over stdio and are skipped whenever the derived DB is
+#      absent, which on a fresh checkout is always.
+#
+# Step 2 exists because the tests most worth running on a server change are the
+# ones a clean checkout silently skips.
+
+on:
+  push:
+    branches: [main]
+    # Data commits land every 30 minutes during session (~4,000 over the 2027
+    # session). Running this on each one would drown the signal. The scrape
+    # workflow already validates its
+    # own output via pipeline.monitor.report, and the weekly run below catches
+    # anything a data commit breaks in the build.
+    paths-ignore:
+      - 'data/**'
+      - 'docs/**'
+      - '**.md'
+  pull_request:
+  # Fired weekly (Monday 14:23 UTC) by the Fly dispatcher
+  # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
+  # only clock for this repository since 2026-10-17. There is no GitHub
+  # `schedule:` block on purpose: it fires five to nine hours late here.
+  # The weekly run adds the DB build against the committed corpus, so
+  # data-induced breakage in the build path is found by CI rather than by a
+  # server rebuild failing at boot.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Unlike the data workflows, superseding an in-flight run is correct here:
+  # only the latest commit's result matters.
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          # Match the Dockerfile (python:3.12-slim) and pyproject's
+          # requires-python, so a green run means green where it deploys.
+          python-version: "3.12"
+
+      - name: Install dependencies
+        # --frozen: the lockfile is authoritative. A dependency that drifted
+        # from uv.lock should fail here, not surface as a mystery on Fly.
+        run: uv sync --frozen
+
+      - name: Test suite
+        run: uv run pytest -q
+
+      - name: Build the derived DB from the committed corpus
+        # Also a smoke test of the build path itself against real data --
+        # roughly 20 s over the committed sessions. Pre-2023 text ships as
+        # release assets and is deliberately not fetched here: the MCP tests
+        # below exercise the tool surface, not text coverage.
+        run: uv run python -m pipeline.db.build
+
+      - name: Refuse to let the integration tests skip silently
+        # tests/test_mcp_server.py is skipif(not _DB.exists()). If the build
+        # step ever stops producing the DB, those tests would go quietly green
+        # by not running -- the exact failure this workflow exists to prevent.
+        run: test -s data/db/mt_legislation.db
+
+      - name: End-to-end MCP tests
+        run: uv run pytest -q tests/test_mcp_server.py

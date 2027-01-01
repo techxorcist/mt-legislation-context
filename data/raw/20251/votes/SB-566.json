@@ -1,0 +1,59 @@
+[
+  {
+    "ballots": [
+      {
+        "legislator_id": 9,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 118,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 160,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 44,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 34,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 8,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 76,
+        "vote": "YES_BY_PROXY"
+      },
+      {
+        "legislator_id": 229,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 110,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 90,
+        "vote": "YES"
+      },
+      {
+        "legislator_id": 145,
+        "vote": "YES"
+      }
+    ],
+    "bill_key": "SB 566",
+    "bill_status_id": 67728,
+    "chamber": "SENATE",
+    "date": "2025-04-02T20:40:45",
+    "id": 5542,
+    "motion": "to_table",
+    "sequence": null,
+    "session_ordinal": 20251,
+    "source": "committee"
+  }
+]

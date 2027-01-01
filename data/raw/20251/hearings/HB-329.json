@@ -1,0 +1,52 @@
+[
+  {
+    "bill_key": "HB 329",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-07T09:00:00",
+    "id": 791,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 329",
+    "committee_id": 13,
+    "committee_name": "(H) Taxation",
+    "date": "2025-02-07T09:00:00",
+    "id": 1385,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 329",
+    "committee_id": 21,
+    "committee_name": "(S) Taxation",
+    "date": "2025-04-08T09:00:00",
+    "id": 3366,
+    "location": "RM 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 329",
+    "committee_id": 60,
+    "committee_name": "Conference Committee on HB 329",
+    "date": "2025-04-28T10:00:00",
+    "id": 3771,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 329",
+    "committee_id": 60,
+    "committee_name": "Conference Committee on HB 329",
+    "date": "2025-04-28T10:00:00",
+    "id": 3774,
+    "location": "Room 405",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]

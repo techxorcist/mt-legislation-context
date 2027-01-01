@@ -1,0 +1,32 @@
+[
+  {
+    "bill_key": "SB 52",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-01-29T08:00:00",
+    "id": 527,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 52",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-02-05T08:30:00",
+    "id": 719,
+    "location": "Room 303",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "SB 52",
+    "committee_id": 31,
+    "committee_name": "(S) Judiciary",
+    "date": "2025-02-13T08:00:00",
+    "id": 862,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

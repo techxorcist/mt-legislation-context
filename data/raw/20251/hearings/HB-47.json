@@ -1,0 +1,22 @@
+[
+  {
+    "bill_key": "HB 47",
+    "committee_id": 12,
+    "committee_name": "(H) State Administration",
+    "date": "2025-01-08T09:00:00",
+    "id": 41,
+    "location": "Room 455",
+    "session_ordinal": 20251,
+    "status": null
+  },
+  {
+    "bill_key": "HB 47",
+    "committee_id": 20,
+    "committee_name": "(S) State Administration",
+    "date": "2025-02-10T15:00:00",
+    "id": 854,
+    "location": "RM 335",
+    "session_ordinal": 20251,
+    "status": null
+  }
+]

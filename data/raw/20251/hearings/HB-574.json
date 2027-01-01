@@ -1,0 +1,42 @@
+[
+  {
+    "bill_key": "HB 574",
+    "committee_id": 28,
+    "committee_name": "(H) Human Services",
+    "date": "2025-02-26T15:00:00",
+    "id": 1367,
+    "location": "Room 152",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 574",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-03T14:00:00",
+    "id": 2076,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "CANCELED"
+  },
+  {
+    "bill_key": "HB 574",
+    "committee_id": 4,
+    "committee_name": "(H) Appropriations",
+    "date": "2025-03-04T08:00:00",
+    "id": 2082,
+    "location": "Room 102",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  },
+  {
+    "bill_key": "HB 574",
+    "committee_id": 19,
+    "committee_name": "(S) Public Health, Welfare and Safety",
+    "date": "2025-03-26T15:00:00",
+    "id": 2200,
+    "location": "Room 317",
+    "session_ordinal": 20251,
+    "status": "SCHEDULED"
+  }
+]
