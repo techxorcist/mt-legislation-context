@@ -202,7 +202,7 @@ jobs:
           # Only 0 (clean) and 20 (new unmatched -> issue step) are expected.
           # Anything else is a monitor crash and MUST fail the job — otherwise
           # the alert channel goes dark silently. The data is already pushed;
-          # the fail steps below still run.
+          # the corpus checks and the fail steps below still run.
           if [ "$rc" != "0" ] && [ "$rc" != "20" ]; then
             echo "monitor crashed with unexpected exit code $rc" >&2
             exit "$rc"
@@ -289,6 +289,100 @@ jobs:
             gh issue create --title "$TITLE" --body-file "$BODY_FILE"
           fi
 
+      # The corpus-level tests (derived vocabulary against the record, and no
+      # unmatched action on the live plane) read all of data/, so a data
+      # commit can break them with no code change, and test.yml does not run
+      # on data commits. They run here on every commit this job pushed.
+      # This is an ALERT, never a gate: the data is already on main and
+      # build-db.yml publishes it whatever happens here. A failure opens or
+      # updates an issue and turns the run red. always(): a failed alert step
+      # above must not skip the check.
+      - name: Corpus checks on the committed data (alert only)
+        id: corpus
+        if: always() && steps.commit.outputs.committed == 'true'
+        run: |
+          rc=0
+          uv run pytest -q -p no:cacheprovider tests/test_vocabulary_concordance.py tests/test_unmatched_gate.py > corpus-checks.log 2>&1 || rc=$?
+          tail -n 60 corpus-checks.log
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Open/append issue when the corpus checks fail
+        if: always() && steps.corpus.outputs.exit_code != '' && steps.corpus.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RC: ${{ steps.corpus.outputs.exit_code }}
+          SHA: ${{ steps.commit.outputs.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Corpus checks failing on committed data"
+          BODY_FILE=corpus-body.md
+          # The failing test ids without their messages, so the marker below
+          # changes when the set of failing tests does and not when a count
+          # inside a message moves. Empty when pytest itself broke.
+          FAILED=$(grep -E '^(FAILED|ERROR) ' corpus-checks.log | sed 's/ - .*//' | tr '`' "'" | sort -u || true)
+          MARKER="<!-- corpus:$(printf 'exit=%s\n%s\n' "$RC" "$FAILED" | sha256sum | cut -c1-16) -->"
+          {
+            echo "The corpus-level tests fail on the data committed in $SHA"
+            echo "(pytest exit code $RC). The data was committed and is being"
+            echo "published as usual; this is an alert, not a gate."
+            echo ""
+            echo "Failing tests:"
+            echo ""
+            echo '```'
+            echo "${FAILED:-(none listed; see the log below)}"
+            echo '```'
+            echo ""
+            echo "End of the log:"
+            echo ""
+            echo '```'
+            # Test output quotes upstream text. Without backticks (here and
+            # in FAILED above) no line of it can close the fence; the cut
+            # keeps the body under GitHub's size limit whatever a message
+            # holds.
+            tail -n 60 corpus-checks.log | tr '`' "'" | cut -c1-500
+            echo '```'
+            echo ""
+            echo "To reproduce: \`uv run pytest -q -p no:cacheprovider tests/test_vocabulary_concordance.py tests/test_unmatched_gate.py\`"
+            echo ""
+            echo "_Run: ${RUN_URL}_"
+            echo ""
+            echo "$MARKER"
+          } > "$BODY_FILE"
+
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            # As in the unmatched-strings step: one comment per change, and
+            # only the bot's own text is read for the marker.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- corpus:[0-9a-f]\{16\} -->' | tail -n1 || true)
+            if [ "$LAST" = "$MARKER" ]; then
+              echo "Issue #$EXISTING already reports these failures; not commenting again."
+            else
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+
+      # The marker keeps a repeat of the same failing tests quiet, which is
+      # only right within one episode. Closing the issue when the checks pass
+      # makes the next failure open a new one, even if it is the same tests.
+      - name: Close the corpus issue when the checks pass again
+        if: always() && steps.corpus.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          TITLE="Corpus checks failing on committed data"
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "The corpus-level tests pass again on the data committed in $SHA. Closing."
+            gh issue close "$EXISTING"
+          fi
+
       # The fail steps. Each carries always() so that one failure, or a failed
       # alert step above, does not hide another; the `!= ''` keeps a step that
       # never ran from counting as a failure.
@@ -296,6 +390,12 @@ jobs:
         if: always() && steps.readme.outputs.exit_code != '0' && steps.readme.outputs.exit_code != ''
         run: |
           echo "::error::The README coverage table was not refreshed (see that step). Data was committed as usual. Restore the coverage-table markers in README.md, then run: uv run python -m pipeline.monitor.coverage_table --write-readme"
+          exit 1
+
+      - name: Fail the run if the corpus checks failed
+        if: always() && steps.corpus.outputs.exit_code != '' && steps.corpus.outputs.exit_code != '0'
+        run: |
+          echo "::error::The corpus-level tests fail on the data this run committed (see that step and the issue it opened). The data was committed and is published as usual."
           exit 1
 
       # Last on purpose: everything that succeeded is already on main.

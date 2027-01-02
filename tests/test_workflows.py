@@ -636,6 +636,10 @@ def test_data_workflows_refresh_the_readme_table_in_the_data_commit(name: str, j
 COMMIT_STEP = "Commit and push data changes"
 GATE_STEP = "Decide whether this run lists documents"
 UNMATCHED_ISSUE_STEP = "Open/append pinned issue on new unmatched strings"
+CORPUS_STEP = "Corpus checks on the committed data (alert only)"
+CORPUS_ISSUE_STEP = "Open/append issue when the corpus checks fail"
+CORPUS_CLOSE_STEP = "Close the corpus issue when the checks pass again"
+CORPUS_FAIL_STEP = "Fail the run if the corpus checks failed"
 PARTIAL_FAIL_STEP = "Fail the run if anything was left out"
 
 
@@ -657,7 +661,11 @@ def test_scrape_step_order():
         "Unmatched-action monitor",
         "Report the upstream check to the MCP server",
         UNMATCHED_ISSUE_STEP,
+        CORPUS_STEP,
+        CORPUS_ISSUE_STEP,
+        CORPUS_CLOSE_STEP,
         "Fail the run if the README table could not be refreshed",
+        CORPUS_FAIL_STEP,
         PARTIAL_FAIL_STEP,
     ]
     # Relative order, so a step added later does not have to edit this list.
@@ -683,13 +691,15 @@ def test_scrape_commits_before_anything_that_alerts():
 def test_scrape_fail_steps_survive_a_failed_alert_step():
     """A failed issue comment or a monitor crash is itself a red run, and
     must not skip the steps that report what else went wrong."""
-    steps, _ = _scrape_steps()
+    steps, names = _scrape_steps()
     fails = [s for s in steps if s.get("name", "").startswith("Fail the run")]
-    assert len(fails) == 2
-    assert steps[-2:] == fails
+    assert len(fails) == 3
+    assert steps[-3:] == fails
     for step in fails:
         assert step["if"].startswith("always() && "), step["name"]
         assert "exit 1" in step["run"]
+    for name in (CORPUS_STEP, CORPUS_ISSUE_STEP, CORPUS_CLOSE_STEP):
+        assert steps[names.index(name)]["if"].startswith("always() && "), name
 
 
 # --- job timeouts ----------------------------------------------------------
@@ -1064,3 +1074,142 @@ def test_unmatched_issue_step_stops_on_an_unreadable_monitor_report(run_alert_st
         files={"monitor.json": "Traceback (most recent call last):"},
     )
     assert rc != 0 and gh == ""
+
+
+_CORPUS_LOG = """\
+F.F.....                                                                 [100%]
+=================================== FAILURES ===================================
+E       AssertionError: {{'3rd Reading': {count}}}
+E       a line with ``` in it
+```
+=========================== short test summary info ============================
+FAILED tests/test_vocabulary_concordance.py::test_every_live_action_resolves - AssertionError: {{'3rd Reading': {count}}}
+FAILED tests/test_unmatched_gate.py::test_unmatched_rate_per_plane{extra}
+2 failed, 6 passed in 3.21s
+"""
+
+
+@pytest.fixture
+def corpus(run_alert_step):
+    def run(log, issue=None, **kwargs):
+        return run_alert_step(
+            CORPUS_ISSUE_STEP,
+            title="Corpus checks failing on committed data",
+            issue=issue,
+            files={"corpus-checks.log": log},
+            RC="1",
+            SHA="0123abc",
+            RUN_URL="https://example.invalid/run/1",
+            **kwargs,
+        )
+
+    return run
+
+
+@needs_alert_tools
+def test_corpus_issue_names_the_failing_tests(corpus):
+    rc, gh, body = corpus(_CORPUS_LOG.format(count=14, extra=""))
+    assert rc == 0
+    assert "issue create --title Corpus checks failing on committed data" in gh
+    assert "issue comment" not in gh
+    assert "FAILED tests/test_vocabulary_concordance.py::test_every_live_action_resolves\n" in body
+    assert "FAILED tests/test_unmatched_gate.py::test_unmatched_rate_per_plane\n" in body
+    assert "0123abc" in body and "https://example.invalid/run/1" in body
+    assert "not a gate" in body
+    # Nothing from the log can close a code fence: the only fences left are
+    # the step's own two pairs.
+    assert body.count("```") == 4 and "a line with ''' in it" in body
+    assert body.rstrip().endswith(_marker(body, "corpus"))
+
+
+@needs_alert_tools
+def test_corpus_issue_gets_one_comment_per_change_not_one_per_run(corpus):
+    _, _, body = corpus(_CORPUS_LOG.format(count=14, extra=""))
+    seen = {"body": _marker(body, "corpus"), "comments": []}
+    # The same tests fail with a different count in the message: quiet.
+    rc, gh, _ = corpus(_CORPUS_LOG.format(count=15, extra=""), issue=seen)
+    assert rc == 0 and "issue view 9" in gh
+    assert "issue comment" not in gh and "issue create" not in gh
+    # A different set of failing tests: comment.
+    another = "\nFAILED tests/test_unmatched_gate.py::test_live_plane"
+    rc, gh, _ = corpus(_CORPUS_LOG.format(count=14, extra=another), issue=seen)
+    assert rc == 0 and "issue comment 9" in gh
+    # Someone else's comment does not count.
+    theirs = {"body": "", "comments": [_comment(_marker(body, "corpus"), "stranger")]}
+    _, gh, _ = corpus(_CORPUS_LOG.format(count=14, extra=""), issue=theirs)
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_corpus_issue_is_still_opened_when_pytest_itself_broke(corpus):
+    rc, gh, body = corpus("ImportError while loading conftest\n")
+    assert rc == 0 and "issue create" in gh
+    assert "(none listed; see the log below)" in body and "ImportError" in body
+
+
+@needs_alert_tools
+def test_corpus_issue_is_closed_when_the_checks_pass_again(run_alert_step):
+    """Otherwise the marker would keep the next failure of the same tests
+    quiet on an issue left open from the last one."""
+    title = "Corpus checks failing on committed data"
+    rc, gh, _ = run_alert_step(CORPUS_CLOSE_STEP, title=title, issue={}, SHA="0123abc")
+    assert rc == 0
+    assert "issue comment 9 --body The corpus-level tests pass again" in gh
+    assert gh.rstrip().endswith("issue close 9")
+    # Nothing open, or only someone else's same-titled issue: nothing to do.
+    rc, gh, _ = run_alert_step(CORPUS_CLOSE_STEP, title=title, SHA="0123abc")
+    assert rc == 0 and "issue list" in gh
+    assert "issue close" not in gh and "issue comment" not in gh
+    doc = _load("scrape.yml")
+    assert _step(doc, "scrape", CORPUS_CLOSE_STEP)["if"] == (
+        "always() && steps.corpus.outputs.exit_code == '0'"
+    )
+
+
+def test_corpus_checks_are_an_alert_and_never_a_gate(tmp_path):
+    doc = _load("scrape.yml")
+    names = _scrape_steps()[1]
+    check = _step(doc, "scrape", CORPUS_STEP)
+    # always(): a failed alert step earlier must not skip it. committed: the
+    # tests read data/, which a run that pushed nothing did not change.
+    assert check["if"] == "always() && steps.commit.outputs.committed == 'true'"
+    commit = _step_run(doc, "scrape", COMMIT_STEP)
+    assert 'echo "committed=true" >> "$GITHUB_OUTPUT"' in commit
+    assert 'echo "committed=false" >> "$GITHUB_OUTPUT"' in commit
+    assert (
+        "uv run pytest -q -p no:cacheprovider tests/test_vocabulary_concordance.py "
+        "tests/test_unmatched_gate.py"
+    ) in check["run"]
+    for path in re.findall(r"tests/\S+\.py", check["run"]):
+        assert (WORKFLOWS.parents[1] / path).exists(), path
+
+    # The step records the result and does not fail, whatever pytest says.
+    (tmp_path / "uv").write_text("#!/bin/sh\necho 'FAILED tests/x.py::test_y'\nexit 1\n")
+    (tmp_path / "uv").chmod(0o755)
+    out = tmp_path / "out"
+    done = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", check["run"]],
+        cwd=tmp_path,
+        env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out)},
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0
+    assert out.read_text() == "exit_code=1\n"
+    assert "FAILED tests/x.py::test_y" in done.stdout
+    assert "FAILED tests/x.py::test_y" in (tmp_path / "corpus-checks.log").read_text()
+
+    failing = (
+        "always() && steps.corpus.outputs.exit_code != '' "
+        "&& steps.corpus.outputs.exit_code != '0'"
+    )
+    assert _step(doc, "scrape", CORPUS_ISSUE_STEP)["if"] == failing
+    fail = _step(doc, "scrape", CORPUS_FAIL_STEP)
+    assert fail["if"] == failing and "exit 1" in fail["run"]
+    assert names.index(CORPUS_STEP) < names.index(CORPUS_ISSUE_STEP) < names.index(CORPUS_FAIL_STEP)
+    assert names.index(CORPUS_STEP) < names.index(CORPUS_CLOSE_STEP) < names.index(CORPUS_FAIL_STEP)
+    assert names.index(CORPUS_FAIL_STEP) < names.index(PARTIAL_FAIL_STEP) == len(names) - 1
+    # Not a gate: the build still runs after a red scrape (asserted on its
+    # trigger in test_partial_scrape_is_committed_then_fails_the_run), and
+    # build-db.yml does not run the suite itself.
+    assert "pytest" not in (WORKFLOWS / "build-db.yml").read_text()
