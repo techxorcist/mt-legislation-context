@@ -84,7 +84,7 @@ add its per-session entry:
 `active` is what the `scrape_live` and `sync_documents` CLIs default to. The
 scheduled scrape does not use it: it runs `--all-live`, which is **every
 `sessions` entry with `"plane": "live"` and a `sessionId`**, one after another
-into one data commit. So after this edit the daily run covers 2027 *and* keeps
+into one data commit. So after this edit the scheduled run covers 2027 *and* keeps
 scraping 2025, which still receives upstream corrections (the August 2026
 vocabulary migration rewrote its statuses more than a year after sine die).
 Leave 2025's `sessionId` in place; it stops being scraped the day its plane
@@ -176,8 +176,8 @@ bills**, logging a warning instead of exiting 3. The floor is a hard gate again
 from the first introduced bill — introduced bills with a missing roster means
 ballots would orphan, and the run goes red as it should. The drop-fraction
 check (a roster that exists but is mostly filtered out) is never waived. So
-`active` can point at 2027 as soon as it is provisioned; expect the daily
-canary to log the warning until the roster lands, then go quiet.
+`active` can point at 2027 as soon as it is provisioned; expect the scheduled
+scrape to log the warning until the roster lands, then go quiet.
 
 ---
 
@@ -196,16 +196,19 @@ holds three `scrape.yml` entries, and exactly one is `enabled` at a time
   committed and served, and the next run retries the rest, so act only if it
   keeps happening. Red at any earlier step means nothing from that run was
   committed (unless the commit step itself is green).
-- **In-session** `*/30 12-23,0-5 * * 1-6` — every 30 min across the legislative
-  working day, Mon–Sat. **Enable when the 2027 session opens** (early Jan
-  2027) and disable the canary.
+- **In-session** `*/30 * * * *` — every 30 min, around the clock, seven days.
+  **Enable when the 2027 session opens** (early Jan 2027) and disable the
+  canary. There is no hour or day window on purpose: cron fields are UTC, so a
+  window written for the Montana working week skips Saturday evening and runs
+  on Sunday evening.
 - **Post-session** `0 * * * *` — hourly. Enable when the session **adjourns
   sine die** (and disable in-session) to catch the trickle of veto/interim
   actions; back to the canary once the session is archived.
 
 Each toggle is a reviewed commit **followed by a dispatcher redeploy**
 ([§12.2](#122-deploy)): the Machine runs the copy baked into its image, so
-the commit alone changes nothing.
+the commit alone changes nothing. The server's `MT_LEG_STALE_AFTER_HOURS`
+follows the cadence ([§12.3](#123-changing-the-cadence-session-open-and-close)).
 
 ---
 
@@ -232,7 +235,7 @@ What follows from being public:
 
 ## 4. Action-vocabulary drift monitoring
 
-The daily scrape runs the unmatched-action monitor
+Each scheduled scrape runs the unmatched-action monitor
 ([`pipeline/monitor/report.py`](../pipeline/monitor/report.py)). Any action
 description not in
 [`pipeline/monitor/unmatched-baseline.json`](../pipeline/monitor/unmatched-baseline.json)
@@ -415,8 +418,10 @@ service has refused this client, so stop the scrape cadence and find out why
 **Rate-limit backoff.** The client caps concurrency (global semaphore) and backs
 off on retryable errors. If you see sustained throttling, reduce cadence (switch
 `dispatch_schedule.json` from the in-session entry back to the daily canary and
-redeploy the dispatcher, [§2](#2-scrape-cadence-in-dispatch_schedulejson)) until
-it clears; do not raise concurrency.
+redeploy the dispatcher, [§2](#2-scrape-cadence-in-dispatch_schedulejson); set
+the server's stale threshold back too,
+[§12.3](#123-changing-the-cadence-session-open-and-close)) until it clears; do
+not raise concurrency.
 
 ---
 
@@ -495,7 +500,10 @@ When the 2027 session adjourns **sine die**:
      empty). Here no guard fires because no `live` entry exists.
 4. **Cron back to daily.** Once the session is fully closed and archived, disable
    the post-session entry and enable the daily canary in `dispatch_schedule.json`,
-   then redeploy the dispatcher — back to the interim steady state.
+   then redeploy the dispatcher — back to the interim steady state. Remove
+   `MT_LEG_STALE_AFTER_HOURS` from `fly.toml` (the default, 26, suits a daily
+   scrape), set `test.yml` back to weekly, and redeploy the server
+   ([§12.3](#123-changing-the-cadence-session-open-and-close)).
 5. Rebuild the DB and commit.
 
 ---
@@ -1149,7 +1157,7 @@ Verify:
 ```sh
 fly logs -a mt-legislation-dispatch                 # "dispatcher up: 6 jobs ..." then one line per dispatch
 gh run list --event workflow_dispatch --limit 10    # runs appear within a minute of each cron
-uv run python -m pipeline.jobs.dispatch_workflows once --at 2026-10-14T12:17:00Z --dry-run
+uv run python -m pipeline.jobs.dispatch_workflows once --at 2027-01-04T03:00:00Z --dry-run
 ```
 
 Redeploy whenever `dispatch_workflows.py` or `dispatch_schedule.json`
@@ -1157,15 +1165,42 @@ changes; the Machine runs the copy baked into its image, not the repository.
 
 ### 12.3 Changing the cadence (session open and close)
 
-Edit `dispatch_schedule.json` only (the workflow files carry no cron), then
-redeploy. All three scrape cadences are in the table and exactly one is
-enabled at a time (the test fails otherwise). Session opens: enable the
-in-session entry, disable the daily canary, redeploy. Also set the MCP
-server's `MT_LEG_STALE_AFTER_HOURS` to about 2 (`fly secrets set` or
-`fly.toml` env) so `_meta.stale` fits a 30-minute cadence, and consider
-moving `parity.yml` to several runs a day. Sine die: disable
-in-session, enable post-session, redeploy. Archive move: back to the daily
-canary. [§2](#2-scrape-cadence-in-dispatch_schedulejson) has the table.
+A cadence change touches two apps. The clock is `dispatch_schedule.json` (the
+workflow files carry no cron), in the dispatcher's image. The threshold behind
+`_meta.stale` is `MT_LEG_STALE_AFTER_HOURS` in the root `fly.toml`, on the MCP
+server. All three scrape cadences are in the table and exactly one is enabled
+at a time (the test fails otherwise).
+
+- **Session opens:** enable the in-session entry (`*/30 * * * *`), disable the
+  daily canary, run `test.yml` daily, and set the threshold to 3 for the first
+  week (2 once a week of runs is clean). Consider moving `parity.yml` to
+  several runs a day.
+- **Sine die:** disable in-session, enable post-session (hourly; 3 still fits).
+- **Archive move:** back to the daily canary, `test.yml` back to weekly, and
+  remove the threshold from `fly.toml` (the default is 26).
+
+[§2](#2-scrape-cadence-in-dispatch_schedulejson) has the table.
+
+After the change merges, deploy from the `main` checkout, **dispatcher first**:
+
+```sh
+git checkout main && git pull --ff-only
+fly deploy --config deploy/dispatch/fly.toml --ha=false
+fly logs -a mt-legislation-dispatch       # "dispatcher up: 6 jobs ..." must list "scrape.yml @ */30 * * * *"
+gh run list --workflow scrape.yml --limit 3   # wait for a run on the new cadence to finish green
+```
+
+Then the server, and only once that scrape has reported to `/checked` (its
+"Report the upstream check" step). Deployed first, the lower threshold is
+compared with the last daily check and `_meta.stale` reads true.
+
+```sh
+fly secrets list                          # a MT_LEG_STALE_AFTER_HOURS secret would override fly.toml
+fly deploy --ha=false
+curl -s https://mt-legislation-mcp.fly.dev/healthz | jq '{status, git_commit, last_refresh}'
+```
+
+Any tool call's `_meta` then shows `stale_after_hours` and `stale`.
 
 ### 12.4 Failure modes
 
@@ -1191,7 +1226,7 @@ canary. [§2](#2-scrape-cadence-in-dispatch_schedulejson) has the table.
   PR time, so it should only happen if a deploy was skipped.
 - **Network trouble or a GitHub 5xx.** Logged, not retried that minute; the
   next matching minute tries again. For the 30-minute jobs this is one
-  missed check; a daily job waits for its next day.
+  missed run; a daily job waits for its next day.
 - **The process stalls.** On resume it fires minutes it missed within the
   last five and skips older ones with a log line, so a long pause does not
   release a burst of stale dispatches.

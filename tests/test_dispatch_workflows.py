@@ -226,7 +226,7 @@ def test_serve_catches_up_recent_minutes_but_skips_old_ones(schedule):
 
 def test_cli_once_dry_run_needs_no_token(monkeypatch, capsys):
     monkeypatch.delenv(dw.TOKEN_ENV, raising=False)
-    assert dw.main(["once", "--at", "2026-10-14T12:17:00Z", "--dry-run"]) == 0
+    assert dw.main(["once", "--at", "2027-01-04T12:30:00Z", "--dry-run"]) == 0
     assert "would dispatch scrape.yml" in capsys.readouterr().out
 
 
@@ -305,8 +305,22 @@ def test_heartbeat_is_not_dispatched_by_the_dispatcher_it_watches():
 def test_exactly_one_scrape_cadence_is_enabled():
     """Daily canary, in-session, post-session (RUNBOOK section 2): one at a time."""
     scrape = [j for j in dw.load_schedule().jobs if j.workflow == "scrape.yml"]
-    assert {j.cron for j in scrape} == {"17 12 * * *", "*/30 12-23,0-5 * * 1-6", "0 * * * *"}
-    assert [j.cron for j in scrape if j.enabled] == ["17 12 * * *"]
+    assert {j.cron for j in scrape} == {"17 12 * * *", "*/30 * * * *", "0 * * * *"}
+    assert [j.cron for j in scrape if j.enabled] == ["*/30 * * * *"]
+
+
+@pytest.mark.parametrize(
+    "moment",
+    [
+        "2027-01-04T03:00",  # Sunday 20:00 Mountain
+        "2027-01-10T03:30",  # Saturday 20:30 Mountain, already Sunday in UTC
+        "2027-01-05T09:30",  # Tuesday 02:30 Mountain
+    ],
+)
+def test_the_in_session_scrape_has_no_evening_or_weekend_gap(moment):
+    """The cron's day and hour fields are UTC, so a window written for the
+    Mountain working week skips Saturday evening and runs on Sunday evening."""
+    assert "scrape.yml" in [j.workflow for j in dw.load_schedule().due(at(moment))]
 
 
 def test_dispatcher_fly_toml_is_a_single_small_machine_without_a_volume():

@@ -14,7 +14,9 @@
     "Every workflow listed here must have a `workflow_dispatch` trigger and no",
     "`schedule:` block, and exactly one scrape.yml entry is enabled at a time;",
     "tests/test_dispatch_workflows.py enforces all three. Crons are five-field,",
-    "UTC. `enabled: false` keeps an entry ready without firing it. The Machine",
+    "UTC, the day field included. The server's MT_LEG_STALE_AFTER_HOURS",
+    "(fly.toml) is set for the enabled scrape cadence, so change the two",
+    "together. `enabled: false` keeps an entry ready without firing it. The Machine",
     "runs the copy baked into its image, so redeploy the dispatcher after",
     "editing (RUNBOOK-2027 section 12.2). dispatcher-heartbeat.yml is absent",
     "on purpose: it watches this dispatcher from GitHub's own clock and must",
@@ -25,13 +27,13 @@
     {
       "workflow": "scrape.yml",
       "cron": "17 12 * * *",
-      "note": "daily canary scrape; switch to the in-session entry when the session opens"
+      "enabled": false,
+      "note": "daily canary scrape for the interim; enable once the session is archived"
     },
     {
       "workflow": "scrape.yml",
-      "cron": "*/30 12-23,0-5 * * 1-6",
-      "enabled": false,
-      "note": "in-session cadence (Jan-Apr of odd years): every 30 min, 05:00-23:59 Mountain, Mon-Sat; enable when the session opens and disable the daily canary"
+      "cron": "*/30 * * * *",
+      "note": "in-session cadence (Jan-Apr of odd years): every 30 min, around the clock, seven days. Crons here are UTC, so a day or hour window would not line up with the Montana working week; none is used. Enabled for the 2027 session; at sine die switch to the post-session entry"
     },
     {
       "workflow": "scrape.yml",
@@ -42,7 +44,7 @@
     {
       "workflow": "parity.yml",
       "cron": "5 13 * * *",
-      "note": "MCP vs Legislature API parity for the active session's drafts; after the 12:17 scrape has been built and installed"
+      "note": "MCP vs Legislature API parity for the active session's drafts; daily at 13:05 UTC. In session the scrape runs every 30 minutes, so the server may trail upstream by a scrape and a build"
     },
     {
       "workflow": "uptime.yml",
@@ -61,8 +63,8 @@
     },
     {
       "workflow": "test.yml",
-      "cron": "23 14 * * 1",
-      "note": "weekly full suite plus DB build against the committed corpus"
+      "cron": "23 14 * * *",
+      "note": "daily full suite plus DB build against the committed corpus, so a data commit that breaks either is seen within a day; set back to weekly (23 14 * * 1) at sine die"
     }
   ]
 }

@@ -20,20 +20,20 @@ on:
     # Data commits land every 30 minutes during session (~4,000 over the 2027
     # session). Running this on each one would drown the signal. The scrape
     # workflow already validates its
-    # own output via pipeline.monitor.report, and the weekly run below catches
-    # anything a data commit breaks in the build.
+    # own output via pipeline.monitor.report, and the dispatched run below
+    # catches anything a data commit breaks in the build.
     paths-ignore:
       - 'data/**'
       - 'docs/**'
       - '**.md'
   pull_request:
-  # Fired weekly (Monday 14:23 UTC) by the Fly dispatcher
+  # Fired daily in session (14:23 UTC; weekly outside it) by the Fly dispatcher
   # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
   # only clock for this repository since 2026-10-17. There is no GitHub
   # `schedule:` block on purpose: it fires five to nine hours late here.
-  # The weekly run adds the DB build against the committed corpus, so
-  # data-induced breakage in the build path is found by CI rather than by a
-  # server rebuild failing at boot.
+  # The dispatched run repeats the suite and the DB build against the
+  # committed corpus, so data-induced breakage is found by CI rather than by
+  # a server rebuild failing at boot.
   workflow_dispatch:
 
 permissions:
