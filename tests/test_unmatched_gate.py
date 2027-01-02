@@ -20,6 +20,13 @@ Policy (chosen in T11 after the deep 1999-2021 archive backfill):
 
 A single combined ``< 2%`` gate is not applied because it would fail purely on
 immutable historical vocabulary, with no corresponding data-quality problem.
+
+The rate gate alone cannot see one missing ``(name, result)`` pair. On
+2027-01-01 upstream rewrote 14 third-reading results of 2025 to
+``BILL_NOT_CONCURRED``, a pair the translation table did not hold: 14 of
+57,399 rows (0.02%) went unmatched, well under the gate, while a row that
+decides whether a bill is alive was ignored. So the live plane is also held
+to zero unresolved rows, and the failure names the pair and the bills.
 """
 
 from __future__ import annotations
@@ -29,7 +36,9 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.jobs.report_unmatched import report
+from pipeline.config import load_actions, load_legacy_keys
+from pipeline.derive.classify_actions import classify_bill_actions, pair_id
+from pipeline.jobs.report_unmatched import _iter_bills, report
 
 _REPO = Path(__file__).resolve().parents[1]
 DATA_DIR = _REPO / "data" / "raw"
@@ -68,3 +77,32 @@ def test_unmatched_rate_per_plane():
             f"{ceiling * 100:.1f}% gate ({u}/{t}); "
             f"top unmatched: {result['top_unmatched'][:10]}"
         )
+
+
+@pytest.mark.skipif(not DATA_DIR.exists(), reason="committed data/raw not present")
+def test_live_plane_has_no_unmatched_pair():
+    """Every action of a live-plane session resolves to an ACTIONS key.
+
+    An unresolved row carries no flags, so the bill's status is derived as
+    if the row were not there. The fix is a table entry, never the baseline
+    (RUNBOOK-2027 section 4, outcome 3, or outcome 1 for a new key).
+    """
+    cfg, legacy = load_actions(), load_legacy_keys()
+    rows: dict[str, int] = {}
+    bills: dict[str, list[str]] = {}
+    live = sorted(ordinal for ordinal, plane in _planes().items() if plane == "live")
+    assert live, "data/sessions.json lists no live-plane session"
+    for ordinal in live:
+        if not (DATA_DIR / ordinal / "bills").is_dir():
+            continue
+        for bill in _iter_bills(DATA_DIR / ordinal):
+            for ca in classify_bill_actions(bill, cfg, legacy):
+                if not ca.matched:
+                    pair = pair_id(ca.key, ca.action.result)
+                    rows[pair] = rows.get(pair, 0) + 1
+                    where = f"{ordinal} {bill.key}"
+                    if where not in bills.setdefault(pair, []):
+                        bills[pair].append(where)
+    assert not rows, "live-plane rows no (name|result) pair resolves: " + "; ".join(
+        f"{pair!r} on {rows[pair]} row(s) of {', '.join(bills[pair])}" for pair in sorted(rows)
+    )
