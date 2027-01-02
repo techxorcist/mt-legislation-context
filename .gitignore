@@ -36,6 +36,13 @@ data/text/20211/
 # pack sha256 is currently unpacked. Machine-local state, never committed.
 data/text/.pack-*.json
 data/text/.pack-*.json.tmp-*
+# pipeline/jobs/sync_documents.py writes a file beside its target and renames
+# it into place. The scrape workflow stops a sync that runs past its time
+# limit and commits what is there; a copy caught between the write and the
+# rename must not ride along in `git add data/`. The file it was about to
+# replace is whole; what a stopped sync can still leave out of step is in the
+# comment on the document step of .github/workflows/scrape.yml.
+data/**/.*.tmp-*
 dist/
 downloads/
 *.pdf

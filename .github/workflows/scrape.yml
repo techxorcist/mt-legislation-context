@@ -8,6 +8,15 @@ on:
         required: false
         type: string
         default: ""
+      documents:
+        description: "Full document listing: auto (only at the set hours), always, never"
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - always
+          - never
   # Fired by the Fly dispatcher
   # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
   # only clock for this repository since 2026-10-17. There is no GitHub
@@ -31,6 +40,12 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    # A backstop, not a budget: a hung run would otherwise hold the `scrape`
+    # concurrency group for GitHub's six-hour default. It is longer than the
+    # 30-minute cadence on purpose, because a job that is cut off here commits
+    # nothing; the document step below carries its own, shorter limit so a
+    # slow listing ends as a partial run instead.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,11 +78,77 @@ jobs:
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" != "0" ] && [ "$rc" != "40" ]; then exit "$rc"; fi
 
+      # The document sync lists five categories for every bill of every live
+      # session, whether or not the bill changed: about 10,800 requests to the
+      # state API per pass. Once a day that is fine. At the in-session cadence
+      # of a run every 30 minutes it would be about half a million requests a
+      # day, so only some runs do it:
+      #   auto    (every dispatched run) the runs that start in the first half
+      #           of 02, 10, 12 and 19 UTC. 12 is there for the daily canary at
+      #           12:17, so documents keep syncing under either schedule; on the
+      #           30-minute schedule the four :00 runs make four passes a day.
+      #   always  this run lists (a manual run after a fix, or to catch up).
+      #   never   this run does not.
+      # A document published between two passes is therefore picked up at the
+      # next one, up to eight hours later. This is an interim measure until
+      # the sync can list only the bills a run changed; the gate goes then.
+      # The decision is a step of its own so the two job steps around it stay
+      # plain: exit code in, exit code out.
+      - name: Decide whether this run lists documents
+        id: docgate
+        env:
+          DOCUMENTS: ${{ github.event.inputs.documents }}
+        run: |
+          mode="${DOCUMENTS:-auto}"
+          case "$mode" in
+            auto|always|never) ;;
+            # Never fail here: the scrape above is not committed yet.
+            *) echo "::warning::unknown documents mode '$mode'; using auto"; mode=auto ;;
+          esac
+          # The start of the run as noted above, not the time now, so a slow
+          # scrape cannot carry a due pass past the half hour.
+          now="${SCRAPE_STARTED_AT:-$(date -u +%FT%TZ)}"
+          hour="${now:11:2}"
+          minute="${now:14:2}"
+          list=false
+          case "$mode" in
+            always) list=true ;;
+            auto)
+              case "$hour" in
+                02|10|12|19) if [ "$minute" -lt 30 ]; then list=true; fi ;;
+              esac
+              ;;
+          esac
+          echo "documents=$mode, run started ${hour}:${minute} UTC: list=$list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+      # Bounded at 25 minutes (an honest pass takes 5 to 10): timeout(1) stops
+      # the sync and exits 124, which is treated as a partial run. What is on
+      # disk is committed, the run ends red, and the next pass resumes where
+      # this one stopped.
+      # The stop is a signal, not a checkpoint. The index file itself is
+      # whole (it is renamed into place after each bill), but the tree need
+      # not agree with it: the sync overwrites a replaced document's text
+      # while it works on the bill and records the bill only when all of its
+      # documents are done. Caught in between, the new text is committed
+      # under the old index entry and with no changelog line. The next pass
+      # finds the new words already on disk, takes the replacement for the
+      # same words re-rendered, and updates the index without a changelog
+      # line either: the served text is right, but the "(replaced)" notice
+      # for that document is never written. A new document caught the same
+      # way is indexed and announced by the next pass. This is accepted
+      # until the sync can stop itself between bills, after which this limit
+      # is only the backstop.
       - name: Sync documents (incremental)
         id: documents
+        if: steps.docgate.outputs.list == 'true'
         run: |
           rc=0
-          uv run python -m pipeline.jobs.sync_documents --all-live || rc=$?
+          timeout 1500 uv run python -m pipeline.jobs.sync_documents --all-live || rc=$?
+          if [ "$rc" = "124" ]; then
+            echo "::warning::The document sync was stopped after 25 minutes; what it had indexed is committed and the next full pass resumes."
+            rc=40
+          fi
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" != "0" ] && [ "$rc" != "40" ]; then exit "$rc"; fi
 
@@ -83,58 +164,10 @@ jobs:
           uv run python -m pipeline.monitor.coverage_table --write-readme || rc=$?
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
 
-      - name: Unmatched-action monitor
-        id: monitor
-        env:
-          INJECT: ${{ github.event.inputs.inject_test_action }}
-        run: |
-          set +e
-          ARGS=(--format json)
-          if [ -n "$INJECT" ]; then
-            ARGS+=(--inject-test-action "$INJECT")
-          fi
-          uv run python -m pipeline.monitor.report "${ARGS[@]}" > monitor.json
-          rc=$?
-          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
-          cat monitor.json
-          # Only 0 (clean) and 20 (new unmatched -> issue step) are expected.
-          # Anything else is a monitor crash and MUST fail the job — otherwise
-          # the alert channel goes dark silently.
-          if [ "$rc" != "0" ] && [ "$rc" != "20" ]; then
-            echo "monitor crashed with unexpected exit code $rc" >&2
-            exit "$rc"
-          fi
-
-      - name: Open/append pinned issue on new unmatched strings
-        if: steps.monitor.outputs.exit_code == '20'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TITLE="Unmatched action strings"
-          BODY_FILE=issue-body.md
-          {
-            echo "The unmatched-action monitor found action descriptions not in the"
-            echo "committed baseline (\`pipeline/monitor/unmatched-baseline.json\`)."
-            echo ""
-            echo "New strings:"
-            echo ""
-            echo '```json'
-            uv run python -c "import json,sys; d=json.load(open('monitor.json')); print(json.dumps(d['new'], indent=2))"
-            echo '```'
-            echo ""
-            echo "Totals: $(uv run python -c "import json; d=json.load(open('monitor.json')); print(f\"{d['total_unmatched']}/{d['total_actions']} actions unmatched ({d['rate']*100:.4f}%)\")")"
-            echo ""
-            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
-          } > "$BODY_FILE"
-
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
-            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
-          else
-            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
-          fi
-
+      # Everything from here to the end reports on data that is already on
+      # main. None of it may run before this step: an alert that could not be
+      # posted, or a monitor that crashed, used to end the run with the
+      # scrape uncommitted. Those failures still turn the run red.
       - name: Commit and push data changes
         id: commit
         run: |
@@ -163,6 +196,29 @@ jobs:
         run: |
           git fetch --tags origin
           uv run python -m pipeline.jobs.junction_tag data --commit "${{ steps.commit.outputs.sha }}"
+
+      - name: Unmatched-action monitor
+        id: monitor
+        env:
+          INJECT: ${{ github.event.inputs.inject_test_action }}
+        run: |
+          set +e
+          ARGS=(--format json)
+          if [ -n "$INJECT" ]; then
+            ARGS+=(--inject-test-action "$INJECT")
+          fi
+          uv run python -m pipeline.monitor.report "${ARGS[@]}" > monitor.json
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat monitor.json
+          # Only 0 (clean) and 20 (new unmatched -> issue step) are expected.
+          # Anything else is a monitor crash and MUST fail the job — otherwise
+          # the alert channel goes dark silently. The data is already pushed;
+          # the corpus checks and the fail steps below still run.
+          if [ "$rc" != "0" ] && [ "$rc" != "20" ]; then
+            echo "monitor crashed with unexpected exit code $rc" >&2
+            exit "$rc"
+          fi
 
       # Tell the server upstream matched this data tree as of the scrape
       # (mcp_server.freshness -> _meta.upstream_checked_at). A run that
@@ -195,10 +251,203 @@ jobs:
       # build-db.yml builds the DB for the new commit, publishes it, and pings
       # the server only once the artifact is there to download (issue #4).
 
+      - name: Open/append pinned issue on new unmatched strings
+        if: steps.monitor.outputs.exit_code == '20'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Unmatched action strings"
+          BODY_FILE=issue-body.md
+          # One comment per change, not one per run (48 a day in session). The
+          # body ends in a marker carrying a hash of the new strings, and the
+          # comment is skipped while the newest marker on the issue is the
+          # same. If jq fails the step stops here: hashing nothing would give
+          # every later run the same marker and keep them all quiet.
+          NEW=$(jq -cS '.new' monitor.json)
+          MARKER="<!-- unmatched:$(printf '%s' "$NEW" | sha256sum | cut -c1-16) -->"
+          {
+            echo "The unmatched-action monitor found action descriptions not in the"
+            echo "committed baseline (\`pipeline/monitor/unmatched-baseline.json\`)."
+            echo ""
+            echo "New strings:"
+            echo ""
+            echo '```json'
+            uv run python -c "import json,sys; d=json.load(open('monitor.json')); print(json.dumps(d['new'], indent=2))"
+            echo '```'
+            echo ""
+            echo "Totals: $(uv run python -c "import json; d=json.load(open('monitor.json')); print(f\"{d['total_unmatched']}/{d['total_actions']} actions unmatched ({d['rate']*100:.4f}%)\")")"
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+            echo ""
+            echo "$MARKER"
+          } > "$BODY_FILE"
+
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            # Only the issue's own text and the bot's comments are read for
+            # the marker. Anyone can comment on a public repository, and a
+            # pasted marker must not be able to keep an alert quiet. If the
+            # read fails, LAST is empty and the comment is posted.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- unmatched:[0-9a-f]\{16\} -->' | tail -n1 || true)
+            if [ "$LAST" = "$MARKER" ]; then
+              echo "Issue #$EXISTING already reports these strings; not commenting again."
+            else
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+
+      # The marker keeps a repeat of the same strings quiet, which is only
+      # right while they are still there. Exit 20 does not turn the run red,
+      # so the comment is the whole alert: strings that went away and came
+      # back the same, on an issue left open in between, would be reported by
+      # nothing. The first clean run after a report therefore adds one
+      # comment ending in a marker no report can carry, and whatever is found
+      # next differs from the newest marker and is posted. An issue with no
+      # marker needs no note, since any report differs from none; that is
+      # also what an unreadable issue looks like, and the next clean run
+      # tries again.
+      - name: Note on the unmatched issue when the strings are gone
+        if: steps.monitor.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Unmatched action strings"
+          BODY_FILE=unmatched-clear.md
+          CLEAR="<!-- unmatched:0000000000000000 -->"
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            # As in the step above: only the bot's own text is read.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- unmatched:[0-9a-f]\{16\} -->' | tail -n1 || true)
+            if [ -n "$LAST" ] && [ "$LAST" != "$CLEAR" ]; then
+              {
+                echo "The unmatched-action monitor no longer finds any new string."
+                echo "If one appears again, the same or another, it is reported here as a"
+                echo "new comment. Close this issue once the strings above are dealt with."
+                echo ""
+                echo "_Run: ${RUN_URL}_"
+                echo ""
+                echo "$CLEAR"
+              } > "$BODY_FILE"
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
+          fi
+
+      # The corpus-level tests (derived vocabulary against the record, and no
+      # unmatched action on the live plane) read all of data/, so a data
+      # commit can break them with no code change, and test.yml does not run
+      # on data commits. They run here on every commit this job pushed.
+      # This is an ALERT, never a gate: the data is already on main and
+      # build-db.yml publishes it whatever happens here. A failure opens or
+      # updates an issue and turns the run red. always(): a failed alert step
+      # above must not skip the check.
+      - name: Corpus checks on the committed data (alert only)
+        id: corpus
+        if: always() && steps.commit.outputs.committed == 'true'
+        run: |
+          rc=0
+          uv run pytest -q -p no:cacheprovider tests/test_vocabulary_concordance.py tests/test_unmatched_gate.py > corpus-checks.log 2>&1 || rc=$?
+          tail -n 60 corpus-checks.log
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Open/append issue when the corpus checks fail
+        if: always() && steps.corpus.outputs.exit_code != '' && steps.corpus.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RC: ${{ steps.corpus.outputs.exit_code }}
+          SHA: ${{ steps.commit.outputs.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Corpus checks failing on committed data"
+          BODY_FILE=corpus-body.md
+          # The failing test ids without their messages, so the marker below
+          # changes when the set of failing tests does and not when a count
+          # inside a message moves. Empty when pytest itself broke.
+          FAILED=$(grep -E '^(FAILED|ERROR) ' corpus-checks.log | sed 's/ - .*//' | tr '`' "'" | sort -u || true)
+          MARKER="<!-- corpus:$(printf 'exit=%s\n%s\n' "$RC" "$FAILED" | sha256sum | cut -c1-16) -->"
+          {
+            echo "The corpus-level tests fail on the data committed in $SHA"
+            echo "(pytest exit code $RC). The data was committed and is being"
+            echo "published as usual; this is an alert, not a gate."
+            echo ""
+            echo "Failing tests:"
+            echo ""
+            echo '```'
+            echo "${FAILED:-(none listed; see the log below)}"
+            echo '```'
+            echo ""
+            echo "End of the log:"
+            echo ""
+            echo '```'
+            # Test output quotes upstream text. Without backticks (here and
+            # in FAILED above) no line of it can close the fence; the cut
+            # keeps the body under GitHub's size limit whatever a message
+            # holds.
+            tail -n 60 corpus-checks.log | tr '`' "'" | cut -c1-500
+            echo '```'
+            echo ""
+            echo "To reproduce: \`uv run pytest -q -p no:cacheprovider tests/test_vocabulary_concordance.py tests/test_unmatched_gate.py\`"
+            echo ""
+            echo "_Run: ${RUN_URL}_"
+            echo ""
+            echo "$MARKER"
+          } > "$BODY_FILE"
+
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            # As in the unmatched-strings step: one comment per change, and
+            # only the bot's own text is read for the marker.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- corpus:[0-9a-f]\{16\} -->' | tail -n1 || true)
+            if [ "$LAST" = "$MARKER" ]; then
+              echo "Issue #$EXISTING already reports these failures; not commenting again."
+            else
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+
+      # The marker keeps a repeat of the same failing tests quiet, which is
+      # only right within one episode. Closing the issue when the checks pass
+      # makes the next failure open a new one, even if it is the same tests.
+      - name: Close the corpus issue when the checks pass again
+        if: always() && steps.corpus.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          TITLE="Corpus checks failing on committed data"
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "The corpus-level tests pass again on the data committed in $SHA. Closing."
+            gh issue close "$EXISTING"
+          fi
+
+      # The fail steps. Each carries always() so that one failure, or a failed
+      # alert step above, does not hide another; the `!= ''` keeps a step that
+      # never ran from counting as a failure.
       - name: Fail the run if the README table could not be refreshed
-        if: steps.readme.outputs.exit_code != '0'
+        if: always() && steps.readme.outputs.exit_code != '0' && steps.readme.outputs.exit_code != ''
         run: |
           echo "::error::The README coverage table was not refreshed (see that step). Data was committed as usual. Restore the coverage-table markers in README.md, then run: uv run python -m pipeline.monitor.coverage_table --write-readme"
+          exit 1
+
+      - name: Fail the run if the corpus checks failed
+        if: always() && steps.corpus.outputs.exit_code != '' && steps.corpus.outputs.exit_code != '0'
+        run: |
+          echo "::error::The corpus-level tests fail on the data this run committed (see that step and the issue it opened). The data was committed and is published as usual."
           exit 1
 
       # Last on purpose: everything that succeeded is already on main.

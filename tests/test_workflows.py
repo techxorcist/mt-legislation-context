@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -152,22 +153,59 @@ def test_scrape_monitor_step_fails_on_unexpected_exit_code():
     assert 'exit "$rc"' in run
 
 
+# The document step runs its job under coreutils timeout(1), which a GitHub
+# runner has and a bare macOS does not.
+needs_timeout = pytest.mark.skipif(shutil.which("timeout") is None, reason="timeout(1) not installed")
+
+DOCUMENT_STEP = "Sync documents (incremental)"
+
+
+def _run_scrape_job_step(tmp_path, step: str, uv_body: str, edit=lambda run: run):
+    """Runs the step's real shell (as Actions does, with -e) on a stub uv."""
+    uv = tmp_path / "uv"
+    uv.write_text(f"#!/bin/sh\n{uv_body}\n")
+    uv.chmod(0o755)
+    out = tmp_path / "out"
+    out.write_text("")
+    done = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", edit(_step_run(_load("scrape.yml"), "scrape", step))],
+        env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out)},
+        capture_output=True,
+        text=True,
+    )
+    return done, out.read_text()
+
+
 @pytest.mark.parametrize(
-    "step", ["Scrape live session (incremental)", "Sync documents (incremental)"]
+    "step",
+    ["Scrape live session (incremental)", pytest.param(DOCUMENT_STEP, marks=needs_timeout)],
 )
 @pytest.mark.parametrize("job_rc, step_rc", [(0, 0), (40, 0), (1, 1), (3, 3)])
 def test_scrape_steps_let_only_a_partial_run_through(tmp_path, step, job_rc, step_rc):
-    """Runs the step's real shell (as Actions does, with -e) on a stub uv."""
-    uv = tmp_path / "uv"
-    uv.write_text(f"#!/bin/sh\nexit {job_rc}\n")
-    uv.chmod(0o755)
-    out = tmp_path / "out"
-    done = subprocess.run(
-        ["bash", "-eo", "pipefail", "-c", _step_run(_load("scrape.yml"), "scrape", step)],
-        env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out)},
-    )
+    done, output = _run_scrape_job_step(tmp_path, step, f"exit {job_rc}")
     assert done.returncode == step_rc
-    assert out.read_text() == f"exit_code={job_rc}\n"
+    assert output == f"exit_code={job_rc}\n"
+
+
+@needs_timeout
+def test_document_sync_that_runs_out_of_time_is_a_partial_run(tmp_path):
+    """timeout(1) exits 124 when it had to stop the sync. That is a partial
+    run (40): what was indexed is committed and the last step turns the run
+    red. Any other exit code, 124 from the scrape step included, is still a
+    crash."""
+    done, output = _run_scrape_job_step(tmp_path, DOCUMENT_STEP, "exit 124")
+    assert (done.returncode, output) == (0, "exit_code=40\n")
+    assert "::warning::" in done.stdout
+    done, output = _run_scrape_job_step(tmp_path, "Scrape live session (incremental)", "exit 124")
+    assert (done.returncode, output) == (124, "exit_code=124\n")
+
+    # The limit for real, shortened from 25 minutes to one second.
+    run = _step_run(_load("scrape.yml"), "scrape", DOCUMENT_STEP)
+    assert run.count("timeout 1500 uv run") == 1
+    done, output = _run_scrape_job_step(
+        tmp_path, DOCUMENT_STEP, "sleep 30", lambda run: run.replace("timeout 1500", "timeout 1")
+    )
+    assert (done.returncode, output) == (0, "exit_code=40\n")
 
 
 def test_partial_scrape_is_committed_then_fails_the_run():
@@ -580,5 +618,683 @@ def test_data_workflows_refresh_the_readme_table_in_the_data_commit(name: str, j
     assert 'echo "exit_code=$rc"' in steps[refresh]["run"]
     assert "git add data/ README.md" in steps[commit]["run"]
     assert "if" not in steps[commit]
-    assert steps[fail]["if"] == "steps.readme.outputs.exit_code != '0'"
+    # always(): in scrape.yml alerting steps now sit between the commit and
+    # this one, and a failure there must not hide it. `!= ''`: with always()
+    # the step is also reached when the job crashed before the refresh ran.
+    assert steps[fail]["if"] == (
+        "always() && steps.readme.outputs.exit_code != '0' "
+        "&& steps.readme.outputs.exit_code != ''"
+    )
     assert "exit 1" in steps[fail]["run"]
+
+
+# --- scrape.yml: commit first, alert afterwards ----------------------------
+# The data commit used to come after the monitor and the issue step, so a
+# failed `gh issue comment` or a monitor crash ended the run with the scrape
+# uncommitted. Everything that only reports now comes after the push.
+
+COMMIT_STEP = "Commit and push data changes"
+GATE_STEP = "Decide whether this run lists documents"
+UNMATCHED_ISSUE_STEP = "Open/append pinned issue on new unmatched strings"
+UNMATCHED_CLEAR_STEP = "Note on the unmatched issue when the strings are gone"
+CORPUS_STEP = "Corpus checks on the committed data (alert only)"
+CORPUS_ISSUE_STEP = "Open/append issue when the corpus checks fail"
+CORPUS_CLOSE_STEP = "Close the corpus issue when the checks pass again"
+CORPUS_FAIL_STEP = "Fail the run if the corpus checks failed"
+PARTIAL_FAIL_STEP = "Fail the run if anything was left out"
+
+
+def _scrape_steps() -> tuple[list[dict], list[str]]:
+    steps = _load("scrape.yml")["jobs"]["scrape"]["steps"]
+    return steps, [s.get("name", "") for s in steps]
+
+
+def test_scrape_step_order():
+    _, names = _scrape_steps()
+    order = [
+        "Note when upstream was read",
+        "Scrape live session (incremental)",
+        GATE_STEP,
+        "Sync documents (incremental)",
+        "Refresh the README coverage table",
+        COMMIT_STEP,
+        "Place a junction tag if this data commit is one",
+        "Unmatched-action monitor",
+        "Report the upstream check to the MCP server",
+        UNMATCHED_ISSUE_STEP,
+        UNMATCHED_CLEAR_STEP,
+        CORPUS_STEP,
+        CORPUS_ISSUE_STEP,
+        CORPUS_CLOSE_STEP,
+        "Fail the run if the README table could not be refreshed",
+        CORPUS_FAIL_STEP,
+        PARTIAL_FAIL_STEP,
+    ]
+    # Relative order, so a step added later does not have to edit this list.
+    assert [n for n in names if n in order] == order
+    assert names[-1] == PARTIAL_FAIL_STEP
+
+
+def test_scrape_commits_before_anything_that_alerts():
+    steps, names = _scrape_steps()
+    commit = names.index(COMMIT_STEP)
+    assert "if" not in steps[commit]
+    for position, step in enumerate(steps):
+        run = step.get("run") or ""
+        alerts = "gh issue" in run or "pipeline.monitor.report" in run or "pytest" in run
+        if alerts or step.get("name", "").startswith("Fail the run"):
+            assert position > commit, f"{step['name']!r} can fail the job before the data is pushed"
+    # What runs from the scrape to the commit records its result instead of
+    # failing (the two job steps stop only on a crash).
+    for step in steps[names.index("Scrape live session (incremental)") : commit]:
+        assert "GITHUB_OUTPUT" in step["run"], step["name"]
+
+
+def test_scrape_fail_steps_survive_a_failed_alert_step():
+    """A failed issue comment or a monitor crash is itself a red run, and
+    must not skip the steps that report what else went wrong."""
+    steps, names = _scrape_steps()
+    fails = [s for s in steps if s.get("name", "").startswith("Fail the run")]
+    # However many there come to be, they are the end of the job: a fail step
+    # with anything after it that can itself fail would hide that step.
+    assert len(fails) >= 3
+    assert steps[-len(fails) :] == fails
+    assert fails[-1]["name"] == PARTIAL_FAIL_STEP
+    for step in fails:
+        assert step["if"].startswith("always() && "), step["name"]
+        assert "exit 1" in step["run"]
+    for name in (CORPUS_STEP, CORPUS_ISSUE_STEP, CORPUS_CLOSE_STEP):
+        assert steps[names.index(name)]["if"].startswith("always() && "), name
+
+
+# --- job timeouts ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("name", ALL_WORKFLOWS)
+def test_every_job_has_a_timeout(name: str):
+    # Without one a hung job runs for GitHub's six-hour default; for the two
+    # data workflows that also holds the shared `scrape` concurrency group.
+    for job_id, job in _load(name)["jobs"].items():
+        assert isinstance(job.get("timeout-minutes"), int), f"{name}: job {job_id!r}"
+
+
+@pytest.mark.parametrize(
+    "name, job, minutes",
+    [
+        ("scrape.yml", "scrape", 60),
+        ("backfill.yml", "backfill", 300),
+        ("uptime.yml", "probe", 5),
+        ("watch-session.yml", "watch", 10),
+    ],
+)
+def test_job_timeouts(name: str, job: str, minutes: int):
+    assert _load(name)["jobs"][job]["timeout-minutes"] == minutes
+
+
+def test_document_sync_limit_leaves_room_to_commit():
+    """The job timeout commits nothing, the document limit commits what is
+    there, so the second has to come well before the first."""
+    doc = _load("scrape.yml")
+    (seconds,) = re.findall(r"\btimeout (\d+) uv run", _step_run(doc, "scrape", DOCUMENT_STEP))
+    assert int(seconds) == 1500
+    assert int(seconds) <= doc["jobs"]["scrape"]["timeout-minutes"] * 60 / 2
+
+
+# --- the document gate -----------------------------------------------------
+
+
+def _document_gate(tmp_path, mode, started=None, stub_date=None) -> tuple[str, str]:
+    """Runs the gate step's shell. The clock is the run's start as an earlier
+    step noted it (SCRAPE_STARTED_AT), or failing that a stub `date`."""
+    out = tmp_path / "out"
+    out.write_text("")
+    env = {"PATH": os.environ["PATH"], "GITHUB_OUTPUT": str(out)}
+    if mode is not None:
+        env["DOCUMENTS"] = mode
+    if started is not None:
+        env["SCRAPE_STARTED_AT"] = started
+    if stub_date is not None:
+        date = tmp_path / "date"
+        date.write_text(f"#!/bin/sh\necho {stub_date}\n")
+        date.chmod(0o755)
+        env["PATH"] = f"{tmp_path}:{env['PATH']}"
+    done = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", _step_run(_load("scrape.yml"), "scrape", GATE_STEP)],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0, done.stderr  # it runs before the commit
+    return out.read_text(), done.stdout
+
+
+@pytest.mark.parametrize(
+    "mode, clock, lists",
+    [
+        ("auto", "02:10", True),
+        ("auto", "02:40", False),
+        ("auto", "12:17", True),  # the daily canary
+        ("auto", "13:00", False),
+        ("always", "13:00", True),
+        ("never", "02:10", False),
+        ("auto", "10:08", True),  # 08 is not read as octal
+        ("auto", "19:29", True),
+        ("auto", "19:30", False),
+        ("auto", "00:10", False),
+        ("auto", "20:00", False),
+        ("", "02:00", True),  # no input at all reads as auto
+        (None, "02:30", False),
+    ],
+)
+def test_document_gate(tmp_path, mode, clock, lists):
+    output, _ = _document_gate(tmp_path, mode, started=f"2027-01-04T{clock}:05Z")
+    assert output == f"list={'true' if lists else 'false'}\n"
+
+
+def test_document_gate_reads_the_clock_when_the_start_was_not_noted(tmp_path):
+    output, _ = _document_gate(tmp_path, "auto", stub_date="2027-01-04T02:10:00Z")
+    assert output == "list=true\n"
+    output, _ = _document_gate(tmp_path, "auto", stub_date="2027-01-04T02:40:00Z")
+    assert output == "list=false\n"
+    output, _ = _document_gate(tmp_path, "always", stub_date="2027-01-04T13:00:00Z")
+    assert output == "list=true\n"
+    output, _ = _document_gate(tmp_path, "never", stub_date="2027-01-04T02:10:00Z")
+    assert output == "list=false\n"
+
+
+def test_document_gate_never_fails_the_run_before_the_commit(tmp_path):
+    output, log = _document_gate(tmp_path, "sometimes", started="2027-01-04T02:10:00Z")
+    assert output == "list=true\n" and "::warning::" in log  # read as auto
+    output, _ = _document_gate(tmp_path, "auto", started="not a time")
+    assert output == "list=false\n"
+
+
+def test_document_gate_wiring():
+    doc = _load("scrape.yml")
+    choice = _triggers(doc)["workflow_dispatch"]["inputs"]["documents"]
+    assert (choice["type"], choice["default"]) == ("choice", "auto")
+    assert choice["options"] == ["auto", "always", "never"]
+    # The dispatcher sends no inputs, so the input cannot be required and its
+    # default has to be the gated mode.
+    assert choice["required"] is False
+    gate = _step(doc, "scrape", GATE_STEP)
+    assert gate["env"] == {"DOCUMENTS": "${{ github.event.inputs.documents }}"}
+    assert "if" not in gate
+    assert _step(doc, "scrape", DOCUMENT_STEP)["if"] == f"steps.{gate['id']}.outputs.list == 'true'"
+    # The clock the gate reads is noted before the scrape starts.
+    names = _scrape_steps()[1]
+    assert names.index("Note when upstream was read") < names.index(GATE_STEP)
+    assert "SCRAPE_STARTED_AT=" in _step_run(doc, "scrape", "Note when upstream was read")
+    # The decision stays out of the two job steps, whose shell is run as is
+    # by test_scrape_steps_let_only_a_partial_run_through.
+    for name in ("Scrape live session (incremental)", DOCUMENT_STEP):
+        assert "DOCUMENTS" not in _step_run(doc, "scrape", name)
+        assert "env" not in _step(doc, "scrape", name)
+
+
+def test_every_scrape_cadence_still_lists_documents(tmp_path):
+    """The gate's hours are tied to the dispatcher's table: whichever scrape
+    entry is enabled, a day of its runs must include a full listing, and no
+    entry may bring back a listing on every run (about 10,800 requests to the
+    state API each)."""
+    from datetime import UTC, datetime, timedelta
+
+    from pipeline.jobs import dispatch_workflows as dw
+
+    crons = {j.cron for j in dw.load_schedule().jobs if j.workflow == "scrape.yml"}
+    assert crons
+    monday = datetime(2027, 1, 4, tzinfo=UTC)
+    # The table as committed, plus the round-the-clock half-hourly cadence
+    # whether or not the table carries it yet.
+    for cron in sorted(crons | {"*/30 * * * *"}):
+        spec = dw.parse_cron(cron)
+        fired = [
+            when
+            for when in (monday + timedelta(minutes=m) for m in range(24 * 60))
+            if spec.matches(when)
+        ]
+        assert fired, cron
+        passes = [
+            when
+            for when in fired
+            # A dispatched run starts a minute or so after its slot.
+            if _document_gate(tmp_path, "auto", started=f"{when + timedelta(seconds=75):%FT%TZ}")[0]
+            == "list=true\n"
+        ]
+        assert 1 <= len(passes) <= 4, f"{cron}: {len(passes)} document listings a day"
+
+
+def test_a_stopped_document_sync_cannot_commit_its_temp_file():
+    """sync_documents writes `.NAME.tmp-PID` beside a file and renames it.
+    The time limit can stop it between the two, and the commit step then
+    runs `git add data/`."""
+    root = WORKFLOWS.parents[1]
+    if shutil.which("git") is None or not (root / ".git").exists():
+        pytest.skip("not a git checkout")
+    leftovers = ["data/raw/20271/.documents-index.json.tmp-4242", "data/.sessions.json.tmp-4242"]
+    done = subprocess.run(
+        ["git", "check-ignore", *leftovers], cwd=root, capture_output=True, text=True
+    )
+    assert done.stdout.split() == leftovers
+    kept = ["data/raw/20271/documents-index.json", "data/sessions.json"]
+    done = subprocess.run(["git", "check-ignore", *kept], cwd=root, capture_output=True, text=True)
+    assert done.stdout.split() == []
+
+
+# --- scrape.yml: alert issues ------------------------------------------------
+# The steps' shell is run against a stub `gh` that applies the step's own
+# --jq programs to canned JSON with the real jq, and a stub `uv` that runs
+# the inline python. A string check on the YAML would not show a comment
+# posted on every run, or an alert kept quiet by someone else's comment.
+
+needs_alert_tools = pytest.mark.skipif(
+    shutil.which("jq") is None or shutil.which("sha256sum") is None,
+    reason="jq or sha256sum not installed",
+)
+
+BOT = "app/github-actions"  # how `gh issue list --json author` spells the Actions bot
+
+_STUB_GH = r"""#!/usr/bin/env bash
+echo "$*" >> gh.log
+prog=.
+prev=
+for arg in "$@"; do
+  if [ "$prev" = "--jq" ]; then prog="$arg"; fi
+  prev="$arg"
+done
+case "$1 $2" in
+  "issue list") jq -r "$prog" issues.json ;;
+  "issue view") jq -r "$prog" issue.json ;;
+  *) exit "${GH_WRITE_RC:-0}" ;;
+esac
+"""
+
+
+@pytest.fixture
+def run_alert_step(tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name, body in (
+        ("gh", _STUB_GH),
+        ("uv", f'#!/bin/sh\nshift 2\nexec "{sys.executable}" "$@"\n'),  # uv run python ...
+    ):
+        (bin_dir / name).write_text(body)
+        (bin_dir / name).chmod(0o755)
+
+    def run(step, *, title, issue=None, files=None, shell=("-e",), **env):
+        """``issue``: the open alert issue as ``gh issue view --json
+        body,comments`` returns it, or None when there is none. Returns the
+        exit code, the gh calls, and the body file the step wrote."""
+        # A same-titled issue from someone else is always there to be ignored.
+        issues = [{"number": 7, "title": title, "author": {"login": "stranger"}}]
+        if issue is not None:
+            issues.append({"number": 9, "title": title, "author": {"login": BOT}})
+            (tmp_path / "issue.json").write_text(json.dumps(issue))
+        (tmp_path / "issues.json").write_text(json.dumps(issues))
+        for name, text in (files or {}).items():
+            (tmp_path / name).write_text(text)
+        (tmp_path / "gh.log").write_text("")
+        run_text = _step_run(_load("scrape.yml"), "scrape", step)
+        body_file = "".join(re.findall(r"BODY_FILE=(\S+)", run_text)) or "no-body-file"
+        done = subprocess.run(
+            ["bash", *shell, "-c", re.sub(r"\$\{\{.*?\}\}", "X", run_text)],
+            cwd=tmp_path,
+            env={"PATH": f"{bin_dir}:{os.environ['PATH']}", **env},
+            capture_output=True,
+            text=True,
+        )
+        body = tmp_path / body_file
+        return (
+            done.returncode,
+            (tmp_path / "gh.log").read_text(),
+            body.read_text() if body.exists() else "",
+        )
+
+    return run
+
+
+def _marker(body: str, kind: str) -> str:
+    (marker,) = re.findall(rf"<!-- {kind}:[0-9a-f]{{16}} -->", body)
+    return marker
+
+
+def _comment(body: str, login: str = "github-actions") -> dict:
+    return {"author": {"login": login}, "body": body}
+
+
+def _monitor_json(*descriptions: str) -> str:
+    return json.dumps(
+        {
+            "new": [{"description": d, "count": 1} for d in descriptions],
+            "known": [],
+            "total_actions": 200,
+            "total_unmatched": len(descriptions),
+            "rate": len(descriptions) / 200,
+        }
+    )
+
+
+@pytest.fixture
+def unmatched(run_alert_step):
+    def run(*descriptions, issue=None, **kwargs):
+        return run_alert_step(
+            UNMATCHED_ISSUE_STEP,
+            title="Unmatched action strings",
+            issue=issue,
+            files={"monitor.json": _monitor_json(*descriptions)},
+            **kwargs,
+        )
+
+    return run
+
+
+@needs_alert_tools
+def test_unmatched_issue_is_opened_with_a_marker(unmatched):
+    rc, gh, body = unmatched("Hearing Canceled Again")
+    assert rc == 0
+    # The stranger's same-titled issue (number 7) is not taken for the alert.
+    assert "issue create" in gh and "issue comment" not in gh and "issue view" not in gh
+    assert "Hearing Canceled Again" in body and "1/200 actions unmatched" in body
+    assert body.rstrip().endswith(_marker(body, "unmatched"))
+
+
+# Comment authors are matched on any spelling gh has used for the bot; none
+# of them is a name a person can register or comment under.
+@needs_alert_tools
+@pytest.mark.parametrize("login", ["github-actions", "app/github-actions", "github-actions[bot]"])
+def test_unmatched_issue_gets_one_comment_per_change_not_one_per_run(unmatched, login):
+    _, _, body = unmatched("A")
+    same = _marker(body, "unmatched")
+    _, _, body = unmatched("A", "B")
+    other = _marker(body, "unmatched")
+    assert same != other
+
+    # The issue that was open before the marker existed: one comment, once.
+    rc, gh, _ = unmatched("A", issue={"body": "no marker here", "comments": []})
+    assert rc == 0 and "issue comment 9" in gh and "issue create" not in gh
+    # The run that opened the issue left the marker in its body.
+    _, gh, _ = unmatched("A", issue={"body": f"text\n{same}", "comments": []})
+    assert "issue comment" not in gh and "issue create" not in gh
+    # The same strings again after a comment: quiet.
+    seen = {"body": "no marker here", "comments": [_comment(f"text\n{same}", login)]}
+    _, gh, _ = unmatched("A", issue=seen)
+    assert "issue view 9" in gh
+    assert "issue comment" not in gh and "issue create" not in gh
+    # The strings changed: comment.
+    _, gh, _ = unmatched("A", "B", issue=seen)
+    assert "issue comment 9" in gh
+    # Back to an earlier set: the newest marker decides, not any marker.
+    back = {"body": same, "comments": [_comment(same, login), _comment(other, login)]}
+    _, gh, _ = unmatched("A", issue=back)
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_unmatched_strings_that_come_back_are_reported_again(unmatched, run_alert_step):
+    """Exit 20 leaves the run green, so the comment is the only alert. The
+    strings go away, nobody closes the issue, and the same strings come back:
+    the marker on the issue is the one the new report would carry."""
+    title = "Unmatched action strings"
+    _, _, body = unmatched("Hearing Canceled Again")
+    reported = _marker(body, "unmatched")
+    left_open = {
+        "body": f"first report\n{reported}",
+        "comments": [_comment("fixed upstream", "owner")],
+    }
+    # Without the note in between, the recurrence is quiet.
+    _, gh, _ = unmatched("Hearing Canceled Again", issue=left_open)
+    assert "issue comment" not in gh and "issue create" not in gh
+
+    # The first clean run says so once, under a marker no report can carry.
+    rc, gh, note = run_alert_step(
+        UNMATCHED_CLEAR_STEP, title=title, issue=left_open, RUN_URL="https://example.invalid/run/2"
+    )
+    assert rc == 0 and "issue comment 9 --body-file unmatched-clear.md" in gh
+    assert "issue close" not in gh and "issue create" not in gh
+    clear = _marker(note, "unmatched")
+    assert clear == "<!-- unmatched:0000000000000000 -->" != reported
+    assert note.rstrip().endswith(clear) and "https://example.invalid/run/2" in note
+    noted = {**left_open, "comments": [*left_open["comments"], _comment(note)]}
+    # Later clean runs add nothing.
+    rc, gh, _ = run_alert_step(UNMATCHED_CLEAR_STEP, title=title, issue=noted, RUN_URL="X")
+    assert rc == 0 and "issue view 9" in gh and "issue comment" not in gh
+
+    # The same strings again: reported, because the newest marker is the note's.
+    rc, gh, _ = unmatched("Hearing Canceled Again", issue=noted)
+    assert rc == 0 and "issue comment 9" in gh
+    # And the clean run after that report notes it again.
+    again = {**noted, "comments": [*noted["comments"], _comment(f"text\n{reported}")]}
+    _, gh, _ = run_alert_step(UNMATCHED_CLEAR_STEP, title=title, issue=again, RUN_URL="X")
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_the_note_on_the_unmatched_issue_is_posted_only_when_it_is_needed(run_alert_step):
+    title = "Unmatched action strings"
+    reported = "<!-- unmatched:0123456789abcdef -->"
+    clear = "<!-- unmatched:0000000000000000 -->"
+
+    def note(issue=None, **env):
+        return run_alert_step(UNMATCHED_CLEAR_STEP, title=title, issue=issue, RUN_URL="X", **env)
+
+    # Nothing open, or only a stranger's same-titled issue: one lookup, no more.
+    rc, gh, _ = note()
+    assert rc == 0 and gh.splitlines()[0].startswith("issue list") and len(gh.splitlines()) == 1
+    # An issue that carries no marker (opened before there were any): any
+    # report differs from none, so there is nothing to break.
+    rc, gh, _ = note({"body": "no marker here", "comments": []})
+    assert rc == 0 and "issue comment" not in gh
+    # A stranger cannot post the note's marker to stop the bot's own note...
+    rc, gh, _ = note({"body": reported, "comments": [_comment(clear, "stranger")]})
+    assert rc == 0 and "issue comment 9" in gh
+    # ...nor draw a second note by pasting a report's marker after it.
+    pasted = [_comment(clear), _comment(reported, "stranger")]
+    rc, gh, _ = note({"body": reported, "comments": pasted})
+    assert rc == 0 and "issue comment" not in gh
+    # An issue that cannot be read reads as no marker: quiet, and not a failure.
+    for shell in (("-e",), ("-eo", "pipefail")):
+        rc, gh, _ = note([reported], shell=shell)
+        assert rc == 0 and "issue view 9" in gh and "issue comment" not in gh
+    # A note that could not be posted is a red run, like any other alert call.
+    rc, gh, _ = note({"body": reported, "comments": []}, GH_WRITE_RC="1")
+    assert rc != 0 and "issue comment 9" in gh
+
+    doc = _load("scrape.yml")
+    step = _step(doc, "scrape", UNMATCHED_CLEAR_STEP)
+    # Only a monitor that ran and found nothing: not a crash, not a skipped one.
+    assert step["if"] == "steps.monitor.outputs.exit_code == '0'"
+    # The report step has to be able to read the note's marker as a marker.
+    assert re.fullmatch(r"<!-- unmatched:[0-9a-f]{16} -->", clear)
+    assert f'CLEAR="{clear}"' in step["run"]
+    assert "<!-- unmatched:[0-9a-f]\\{16\\} -->" in _step_run(doc, "scrape", UNMATCHED_ISSUE_STEP)
+
+
+@needs_alert_tools
+def test_a_strangers_comment_cannot_keep_the_unmatched_alert_quiet(unmatched):
+    _, _, body = unmatched("A")
+    old = _marker(body, "unmatched")
+    _, _, body = unmatched("A", "B")
+    current = _marker(body, "unmatched")
+    issue = {
+        "body": old,
+        "comments": [
+            _comment(old),
+            _comment(current, "stranger"),
+            _comment(current, "github-actions-fan"),
+            _comment(current, "not-github-actions"),
+        ],
+    }
+    _, gh, _ = unmatched("A", "B", issue=issue)
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+@pytest.mark.parametrize("shell", [("-e",), ("-eo", "pipefail")])
+def test_unmatched_alert_is_posted_when_the_issue_cannot_be_read(unmatched, shell):
+    _, _, body = unmatched("A")
+    same = _marker(body, "unmatched")
+    rc, gh, _ = unmatched("A", issue={"body": same, "comments": []}, shell=shell)
+    assert rc == 0 and "issue comment" not in gh  # readable: quiet
+    # `gh issue view` fails (here: an answer its --jq program cannot read).
+    rc, gh, _ = unmatched("A", issue=[same], shell=shell)
+    assert rc == 0 and "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_a_failed_issue_call_fails_the_step(unmatched):
+    """After the commit this costs nothing but a red run, which is the point:
+    an alert that could not be posted must not pass for a clean run."""
+    rc, gh, _ = unmatched("A", GH_WRITE_RC="1")
+    assert rc != 0 and "issue create" in gh
+    rc, gh, _ = unmatched("A", issue={"body": "", "comments": []}, GH_WRITE_RC="1")
+    assert rc != 0 and "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_unmatched_issue_step_stops_on_an_unreadable_monitor_report(run_alert_step):
+    """Hashing nothing would give every later run the same marker."""
+    rc, gh, _ = run_alert_step(
+        UNMATCHED_ISSUE_STEP,
+        title="Unmatched action strings",
+        files={"monitor.json": "Traceback (most recent call last):"},
+    )
+    assert rc != 0 and gh == ""
+
+
+_CORPUS_LOG = """\
+F.F.....                                                                 [100%]
+=================================== FAILURES ===================================
+E       AssertionError: {{'3rd Reading': {count}}}
+E       a line with ``` in it
+```
+=========================== short test summary info ============================
+FAILED tests/test_vocabulary_concordance.py::test_every_live_action_resolves - AssertionError: {{'3rd Reading': {count}}}
+FAILED tests/test_unmatched_gate.py::test_unmatched_rate_per_plane{extra}
+2 failed, 6 passed in 3.21s
+"""
+
+
+@pytest.fixture
+def corpus(run_alert_step):
+    def run(log, issue=None, **kwargs):
+        return run_alert_step(
+            CORPUS_ISSUE_STEP,
+            title="Corpus checks failing on committed data",
+            issue=issue,
+            files={"corpus-checks.log": log},
+            RC="1",
+            SHA="0123abc",
+            RUN_URL="https://example.invalid/run/1",
+            **kwargs,
+        )
+
+    return run
+
+
+@needs_alert_tools
+def test_corpus_issue_names_the_failing_tests(corpus):
+    rc, gh, body = corpus(_CORPUS_LOG.format(count=14, extra=""))
+    assert rc == 0
+    assert "issue create --title Corpus checks failing on committed data" in gh
+    assert "issue comment" not in gh
+    assert "FAILED tests/test_vocabulary_concordance.py::test_every_live_action_resolves\n" in body
+    assert "FAILED tests/test_unmatched_gate.py::test_unmatched_rate_per_plane\n" in body
+    assert "0123abc" in body and "https://example.invalid/run/1" in body
+    assert "not a gate" in body
+    # Nothing from the log can close a code fence: the only fences left are
+    # the step's own two pairs.
+    assert body.count("```") == 4 and "a line with ''' in it" in body
+    assert body.rstrip().endswith(_marker(body, "corpus"))
+
+
+@needs_alert_tools
+def test_corpus_issue_gets_one_comment_per_change_not_one_per_run(corpus):
+    _, _, body = corpus(_CORPUS_LOG.format(count=14, extra=""))
+    seen = {"body": _marker(body, "corpus"), "comments": []}
+    # The same tests fail with a different count in the message: quiet.
+    rc, gh, _ = corpus(_CORPUS_LOG.format(count=15, extra=""), issue=seen)
+    assert rc == 0 and "issue view 9" in gh
+    assert "issue comment" not in gh and "issue create" not in gh
+    # A different set of failing tests: comment.
+    another = "\nFAILED tests/test_unmatched_gate.py::test_live_plane"
+    rc, gh, _ = corpus(_CORPUS_LOG.format(count=14, extra=another), issue=seen)
+    assert rc == 0 and "issue comment 9" in gh
+    # Someone else's comment does not count.
+    theirs = {"body": "", "comments": [_comment(_marker(body, "corpus"), "stranger")]}
+    _, gh, _ = corpus(_CORPUS_LOG.format(count=14, extra=""), issue=theirs)
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_corpus_issue_is_still_opened_when_pytest_itself_broke(corpus):
+    rc, gh, body = corpus("ImportError while loading conftest\n")
+    assert rc == 0 and "issue create" in gh
+    assert "(none listed; see the log below)" in body and "ImportError" in body
+
+
+@needs_alert_tools
+def test_corpus_issue_is_closed_when_the_checks_pass_again(run_alert_step):
+    """Otherwise the marker would keep the next failure of the same tests
+    quiet on an issue left open from the last one."""
+    title = "Corpus checks failing on committed data"
+    rc, gh, _ = run_alert_step(CORPUS_CLOSE_STEP, title=title, issue={}, SHA="0123abc")
+    assert rc == 0
+    assert "issue comment 9 --body The corpus-level tests pass again" in gh
+    assert gh.rstrip().endswith("issue close 9")
+    # Nothing open, or only someone else's same-titled issue: nothing to do.
+    rc, gh, _ = run_alert_step(CORPUS_CLOSE_STEP, title=title, SHA="0123abc")
+    assert rc == 0 and "issue list" in gh
+    assert "issue close" not in gh and "issue comment" not in gh
+    doc = _load("scrape.yml")
+    assert _step(doc, "scrape", CORPUS_CLOSE_STEP)["if"] == (
+        "always() && steps.corpus.outputs.exit_code == '0'"
+    )
+
+
+def test_corpus_checks_are_an_alert_and_never_a_gate(tmp_path):
+    doc = _load("scrape.yml")
+    names = _scrape_steps()[1]
+    check = _step(doc, "scrape", CORPUS_STEP)
+    # always(): a failed alert step earlier must not skip it. committed: the
+    # tests read data/, which a run that pushed nothing did not change.
+    assert check["if"] == "always() && steps.commit.outputs.committed == 'true'"
+    commit = _step_run(doc, "scrape", COMMIT_STEP)
+    assert 'echo "committed=true" >> "$GITHUB_OUTPUT"' in commit
+    assert 'echo "committed=false" >> "$GITHUB_OUTPUT"' in commit
+    assert (
+        "uv run pytest -q -p no:cacheprovider tests/test_vocabulary_concordance.py "
+        "tests/test_unmatched_gate.py"
+    ) in check["run"]
+    for path in re.findall(r"tests/\S+\.py", check["run"]):
+        assert (WORKFLOWS.parents[1] / path).exists(), path
+
+    # The step records the result and does not fail, whatever pytest says.
+    (tmp_path / "uv").write_text("#!/bin/sh\necho 'FAILED tests/x.py::test_y'\nexit 1\n")
+    (tmp_path / "uv").chmod(0o755)
+    out = tmp_path / "out"
+    done = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", check["run"]],
+        cwd=tmp_path,
+        env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out)},
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0
+    assert out.read_text() == "exit_code=1\n"
+    assert "FAILED tests/x.py::test_y" in done.stdout
+    assert "FAILED tests/x.py::test_y" in (tmp_path / "corpus-checks.log").read_text()
+
+    failing = (
+        "always() && steps.corpus.outputs.exit_code != '' "
+        "&& steps.corpus.outputs.exit_code != '0'"
+    )
+    assert _step(doc, "scrape", CORPUS_ISSUE_STEP)["if"] == failing
+    fail = _step(doc, "scrape", CORPUS_FAIL_STEP)
+    assert fail["if"] == failing and "exit 1" in fail["run"]
+    assert names.index(CORPUS_STEP) < names.index(CORPUS_ISSUE_STEP) < names.index(CORPUS_FAIL_STEP)
+    assert names.index(CORPUS_STEP) < names.index(CORPUS_CLOSE_STEP) < names.index(CORPUS_FAIL_STEP)
+    assert names.index(CORPUS_FAIL_STEP) < names.index(PARTIAL_FAIL_STEP) == len(names) - 1
+    # Not a gate: the build still runs after a red scrape (asserted on its
+    # trigger in test_partial_scrape_is_committed_then_fails_the_run), and
+    # build-db.yml does not run the suite itself.
+    assert "pytest" not in (WORKFLOWS / "build-db.yml").read_text()
