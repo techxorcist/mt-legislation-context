@@ -1154,7 +1154,7 @@ After the change merges, deploy from the `main` checkout, **dispatcher first**:
 ```sh
 git checkout main && git pull --ff-only
 fly deploy --config deploy/dispatch/fly.toml --ha=false
-fly logs -a mt-legislation-dispatch       # "dispatcher up: 6 jobs ..." must list "*/30 * * * *" for scrape.yml
+fly logs -a mt-legislation-dispatch       # "dispatcher up: 6 jobs ..." must list "scrape.yml @ */30 * * * *"
 gh run list --workflow scrape.yml --limit 3   # wait for a run on the new cadence to finish green
 ```
 
