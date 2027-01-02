@@ -4,18 +4,40 @@ name: Dispatcher heartbeat
 #
 # Every other cadence in this repository is fired by the Fly dispatcher
 # (RUNBOOK-2027 section 12). That makes a dead dispatcher silent: nothing in
-# the table runs until the Machine is back. GitHub's schedule:
-# trigger fires five to nine hours late here, which is useless for a
-# 30-minute cadence and perfectly adequate for a once-a-day question:
+# the table runs until the Machine is back. So this runs on the one clock the
+# dispatcher does not control, and asks the Actions API, not Fly, three
+# questions:
 #
-#   "Has the dispatcher fired anything recently?"
+#   1. "Has the dispatcher fired anything recently?" uptime.yml is dispatched
+#      every 30 minutes, so a workflow_dispatch run of it created within the
+#      last LOOKBACK_HOURS proves the dispatcher is alive. None means it is
+#      not (or its token is not).
+#   2. "Is it firing the scrape on the cadence main asks for?" The Machine
+#      runs the schedule baked into its image, not the repository's, so a
+#      cadence change that was merged and never deployed leaves uptime.yml
+#      dispatched on time and the scrape on the old clock. The enabled
+#      scrape.yml entry of pipeline/config/dispatch_schedule.json is read
+#      from main here, at run time, and a dispatched scrape is expected
+#      within twice its longest gap plus an hour (two hours at */30, three
+#      when hourly, 49 for the daily canary): one missed dispatch is never
+#      an alert. The same check catches GitHub refusing that one workflow.
+#   3. "Is the dispatcher's token about to expire?" Expiry is the one
+#      scheduled way to arrive at question 1. The date is in
+#      pipeline/config/dispatch_token.json; from TOKEN_WARN_DAYS before it
+#      a second issue is open. That one never turns the run red.
 #
-# Answered from the Actions API, not from Fly: uptime.yml is dispatched every
-# 30 minutes, so a workflow_dispatch run of it created within the last
-# LOOKBACK_HOURS proves the dispatcher is alive. None means it is not (or its
-# token is not), and the job opens or appends to one issue and goes red. On
-# recovery it comments once and closes the issue, the same shape uptime.yml
-# uses for the server.
+# When 1 or 2 fails the job opens one issue, or comments on it when what is
+# failing has changed (not on every run: that would be twelve comments a
+# day), and goes red. On recovery it comments once and closes the issue, the
+# same shape uptime.yml uses for the server.
+#
+# About the clock. The cron asks for every two hours. GitHub's schedule:
+# trigger fires late on this repository, five to nine hours late when it was
+# measured, and a */30 cron ran every 3.5 to 8 hours, so count on a run every
+# few hours and not on twelve a day: a stopped dispatcher is noticed in
+# roughly 6 to 11 hours (it was 24 to 30 on the daily cron this replaced).
+# Lateness cannot raise a false alarm: each window is measured back from the
+# moment the run actually starts, not from its nominal time.
 #
 # This workflow must never appear in pipeline/config/dispatch_schedule.json:
 # a heartbeat the dispatcher fires cannot notice the dispatcher stopping.
@@ -24,21 +46,28 @@ name: Dispatcher heartbeat
 
 on:
   schedule:
-    # Daily. The nominal time is irrelevant: GitHub will run it hours late,
-    # and any time of day answers the question.
-    - cron: "11 6 * * *"
+    # Every two hours, nominally. The minute is irrelevant: GitHub will run
+    # it late, and any time answers the questions.
+    - cron: "11 */2 * * *"
   workflow_dispatch:
 
 permissions:
   actions: read
+  contents: read # the sparse checkout of the schedule and the token date
   issues: write
 
 env:
   WITNESS_WORKFLOW: uptime.yml
-  LOOKBACK_HOURS: "6" # twelve expected dispatches; one is enough
+  LOOKBACK_HOURS: "2" # four expected dispatches; one is enough
+  SCRAPE_WORKFLOW: scrape.yml
   ISSUE_TITLE: "Fly dispatcher is not firing workflows"
-  # No checkout here: `gh issue ...` infers its target from a local clone and
-  # fails with "not a git repository" unless GH_REPO names it (see uptime.yml).
+  TOKEN_FILE: pipeline/config/dispatch_token.json
+  TOKEN_WARN_DAYS: "14"
+  TOKEN_ISSUE_TITLE: "Dispatcher token expires soon"
+  # `gh issue ...` infers its target from a local clone and fails with "not a
+  # git repository" without one (see uptime.yml). There is a checkout here
+  # now, but only for two config files; naming the repository keeps the
+  # alerts working if that step is what failed.
   GH_REPO: ${{ github.repository }}
 
 jobs:
@@ -46,6 +75,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Only the dispatcher's own module and its config: a full checkout
+      # would pull all of data/ every two hours to read two small files.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            pipeline/config
+            pipeline/jobs
+
       - name: Look for a recent dispatched run of the witness workflow
         id: look
         env:
@@ -53,8 +91,8 @@ jobs:
         run: |
           since=$(date -u -d "-${LOOKBACK_HOURS} hours" +%FT%TZ)
           runs="repos/${{ github.repository }}/actions/workflows/${WITNESS_WORKFLOW}/runs"
-          # Only runs the dispatcher started count: a manual or scheduled run
-          # of the witness would otherwise vouch for a dispatcher that is down.
+          # Only workflow_dispatch runs count: a run started by a push or a
+          # schedule would otherwise vouch for a dispatcher that is down.
           count=$(gh api -X GET "$runs" -f event=workflow_dispatch -f created=">=${since}" -F per_page=1 --jq '.total_count')
           latest=$(gh api -X GET "$runs" -f event=workflow_dispatch -F per_page=1 --jq '.workflow_runs[0].created_at // "never"')
           echo "since=$since dispatched_runs=$count latest_dispatched=$latest"
@@ -66,47 +104,206 @@ jobs:
             echo "alive=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Open or append the alert issue
-        if: steps.look.outputs.alive == 'false'
+      # The window is sized from the schedule on main, with the dispatcher's
+      # own cron parser (standard library only, so the runner's python3 will
+      # do): the longest gap between two dispatches of the enabled scrape
+      # entry over the last 14 days, doubled, plus an hour. A schedule with
+      # no enabled scrape, or one rarer than weekly, stops the step, and the
+      # run is red until someone looks.
+      - name: Look for a recent dispatched scrape
+        id: scrape
+        if: always()
         env:
-          LOOK_LATEST: ${{ steps.look.outputs.latest }}
-          LOOK_SINCE: ${{ steps.look.outputs.since }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          plan=$(python3 -c '
+          import sys
+          from datetime import UTC, datetime, timedelta
+          from pipeline.jobs import dispatch_workflows as dw
+          jobs = [j for j in dw.load_schedule().jobs if j.enabled and j.workflow == sys.argv[1]]
+          now = dw.floor_minute(datetime.now(UTC))
+          fired = [m for m in range(14 * 1440) if any(j.spec.matches(now - timedelta(minutes=m)) for j in jobs)]
+          if len(fired) < 2:
+              sys.exit(sys.argv[1] + ": fewer than two dispatches scheduled in 14 days; cannot size a window")
+          print(max(b - a for a, b in zip(fired, fired[1:])), " ".join(sorted({j.cron for j in jobs})))
+          ' "$SCRAPE_WORKFLOW")
+          gap=${plan%% *}
+          cron=${plan#* }
+          window=$(( gap * 2 + 60 ))
+          since=$(date -u -d "-${window} minutes" +%FT%TZ)
+          runs="repos/${{ github.repository }}/actions/workflows/${SCRAPE_WORKFLOW}/runs"
+          count=$(gh api -X GET "$runs" -f event=workflow_dispatch -f created=">=${since}" -F per_page=1 --jq '.total_count')
+          latest=$(gh api -X GET "$runs" -f event=workflow_dispatch -F per_page=1 --jq '.workflow_runs[0].created_at // "never"')
+          echo "cron=$cron longest_gap_minutes=$gap window_minutes=$window since=$since dispatched_runs=$count latest_dispatched=$latest"
+          echo "cron=$cron" >> "$GITHUB_OUTPUT"
+          echo "since=$since" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [ "${count:-0}" -gt 0 ]; then
+            echo "dispatched=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dispatched=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or append the alert issue
+        if: always() && (steps.look.outputs.alive == 'false' || steps.scrape.outputs.dispatched == 'false')
+        env:
+          LOOK_ALIVE: ${{ steps.look.outputs.alive }}
+          LOOK_LATEST: ${{ steps.look.outputs.latest }}
+          LOOK_SINCE: ${{ steps.look.outputs.since }}
+          SCRAPE_DISPATCHED: ${{ steps.scrape.outputs.dispatched }}
+          SCRAPE_CRON: ${{ steps.scrape.outputs.cron }}
+          SCRAPE_LATEST: ${{ steps.scrape.outputs.latest }}
+          SCRAPE_SINCE: ${{ steps.scrape.outputs.since }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY_FILE=issue-body.md
+          # One comment per change, not one per run, as in scrape.yml: the
+          # body ends in a marker carrying a hash of which checks failed, and
+          # the comment is skipped while the newest marker on the issue is
+          # the same. The times in the body are left out of the hash, or
+          # every run would differ.
+          MARKER="<!-- heartbeat:$(printf '%s' "witness=$LOOK_ALIVE scrape=$SCRAPE_DISPATCHED" | sha256sum | cut -c1-16) -->"
           {
-            echo "No \`workflow_dispatch\` run of \`$WITNESS_WORKFLOW\` has been created since ${LOOK_SINCE} (it is due every 30 minutes). The last one the dispatcher started was at \`${LOOK_LATEST}\`."
-            echo ""
-            echo "The Fly dispatcher (\`mt-legislation-dispatch\`) is the clock for every scheduled workflow in this repository, so while it is down nothing in \`pipeline/config/dispatch_schedule.json\` runs: no scrape, no uptime probe."
-            echo ""
+            if [ "$LOOK_ALIVE" = "false" ]; then
+              echo "No \`workflow_dispatch\` run of \`$WITNESS_WORKFLOW\` has been created since ${LOOK_SINCE} (it is due every 30 minutes). The last one the dispatcher started was at \`${LOOK_LATEST}\`."
+              echo ""
+              echo "The Fly dispatcher (\`mt-legislation-dispatch\`) is the clock for every scheduled workflow in this repository, so while it is down nothing in \`pipeline/config/dispatch_schedule.json\` runs: no scrape, no uptime probe."
+              echo ""
+            elif [ "$LOOK_ALIVE" != "true" ]; then
+              echo "The check on \`$WITNESS_WORKFLOW\` did not finish in this run, so whether the dispatcher is firing at all is not known from it."
+              echo ""
+            fi
+            if [ "$SCRAPE_DISPATCHED" = "false" ]; then
+              echo "No \`workflow_dispatch\` run of \`$SCRAPE_WORKFLOW\` has been created since ${SCRAPE_SINCE}, though the schedule on \`main\` has it at \`${SCRAPE_CRON}\`. The last one the dispatcher started was at \`${SCRAPE_LATEST}\`."
+              echo ""
+              if [ "$LOOK_ALIVE" = "true" ]; then
+                echo "The dispatcher is alive (\`$WITNESS_WORKFLOW\` is being dispatched), so it is most likely running an older schedule baked into its image: redeploy it from \`main\` (RUNBOOK-2027.md section 12.2) and check \`fly logs -a mt-legislation-dispatch\` for the cadence it lists at startup. If the log shows GitHub refusing the scrape dispatch, the workflow or its \`workflow_dispatch\` trigger is what changed."
+                echo ""
+              fi
+            elif [ "$SCRAPE_DISPATCHED" != "true" ]; then
+              echo "The check on \`$SCRAPE_WORKFLOW\` did not finish in this run; its log says why."
+              echo ""
+            fi
             echo "Playbook: RUNBOOK-2027.md section 12.4. Start with \`fly status -a mt-legislation-dispatch\` and \`fly logs -a mt-legislation-dispatch\`; a \`configuration error, exiting\` line means the \`GH_DISPATCH_TOKEN\` secret is expired, revoked or mis-scoped (section 12.1)."
             echo ""
             echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
-          } > issue-body.md
-          existing=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
+            echo ""
+            echo "$MARKER"
+          } > "$BODY_FILE"
+          EXISTING=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
             --jq ".[] | select(.title == \"$ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body-file issue-body.md
+          if [ -n "$EXISTING" ]; then
+            # Only the issue's own text and the bot's comments are read for
+            # the marker: anyone can comment on a public repository, and a
+            # pasted marker must not keep an alert quiet. If the read fails,
+            # LAST is empty and the comment is posted.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- heartbeat:[0-9a-f]\{16\} -->' | tail -n1 || true)
+            if [ "$LAST" = "$MARKER" ]; then
+              echo "Issue #$EXISTING already reports this; not commenting again."
+            else
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
           else
-            gh issue create --title "$ISSUE_TITLE" --body-file issue-body.md
+            gh issue create --title "$ISSUE_TITLE" --body-file "$BODY_FILE"
           fi
 
       - name: Close the alert issue on recovery
-        if: steps.look.outputs.alive == 'true'
+        if: steps.look.outputs.alive == 'true' && steps.scrape.outputs.dispatched == 'true'
         env:
           LOOK_LATEST: ${{ steps.look.outputs.latest }}
+          SCRAPE_LATEST: ${{ steps.scrape.outputs.latest }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          existing=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
+          EXISTING=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
             --jq ".[] | select(.title == \"$ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "The dispatcher is firing again: a \`workflow_dispatch\` run of \`$WITNESS_WORKFLOW\` was created at ${LOOK_LATEST}. Closing. _Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
-            gh issue close "$existing"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "The dispatcher is firing again: the newest \`workflow_dispatch\` runs are \`$WITNESS_WORKFLOW\` at ${LOOK_LATEST} and \`$SCRAPE_WORKFLOW\` at ${SCRAPE_LATEST}. Closing. _Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+            gh issue close "$EXISTING"
           fi
 
-      - name: Fail the run while the dispatcher is silent
-        if: steps.look.outputs.alive == 'false'
+      # A reminder, not an alarm: the run stays green, and the issue is
+      # opened once (a second comment only when the token has actually
+      # expired, or the date in the file changed while still inside the
+      # warning). It closes itself once the date is moved past the warning,
+      # which is the last step of a rotation (RUNBOOK-2027 section 12.1). A
+      # date that cannot be read stops the step: a warning that can never
+      # fire must not look like one that has nothing to say.
+      - name: Warn before the dispatch token expires
+        if: always()
         env:
-          LOOK_SINCE: ${{ steps.look.outputs.since }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          echo "::error::no dispatched run of $WITNESS_WORKFLOW since ${LOOK_SINCE}; see the issue '$ISSUE_TITLE'"
+          BODY_FILE=token-body.md
+          expires=$(jq -er '.expires' "$TOKEN_FILE")
+          # `date -d` takes "" for today and words like "tomorrow".
+          case "$expires" in
+            [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+            *) echo "::error::$TOKEN_FILE: expires is not a YYYY-MM-DD date"; exit 1 ;;
+          esac
+          today=$(date -u +%F)
+          expires_s=$(date -u -d "$expires" +%s)
+          today_s=$(date -u -d "$today" +%s)
+          days=$(( (expires_s - today_s) / 86400 ))
+          echo "token_expires=$expires today=$today days_left=$days warn_from=$TOKEN_WARN_DAYS"
+          EXISTING=$(gh issue list --state open --search "$TOKEN_ISSUE_TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TOKEN_ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ "$days" -gt "$TOKEN_WARN_DAYS" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "\`$TOKEN_FILE\` now gives ${expires}, ${days} days away. Closing. _Run: ${RUN_URL}_"
+              gh issue close "$EXISTING"
+            fi
+            exit 0
+          fi
+          if [ "$days" -ge 0 ]; then
+            stage=soon
+            when="expires on ${expires}, in ${days} days"
+          else
+            stage=expired
+            when="expired on ${expires}"
+          fi
+          MARKER="<!-- token-expires:${expires} ${stage} -->"
+          {
+            echo "The token the Fly dispatcher uses to start workflows (the \`GH_DISPATCH_TOKEN\` secret on \`mt-legislation-dispatch\`) ${when}, going by \`$TOKEN_FILE\`."
+            echo ""
+            echo "Once it has expired GitHub answers 401, the dispatcher exits, and nothing in \`pipeline/config/dispatch_schedule.json\` runs: no scrape, no uptime probe."
+            echo ""
+            echo "Rotate it as RUNBOOK-2027.md section 12.1 describes, then put the new date in \`$TOKEN_FILE\` and in the table there. This issue is closed by the first heartbeat run after that change reaches \`main\`."
+            echo ""
+            echo "_Run: ${RUN_URL}_"
+            echo ""
+            echo "$MARKER"
+          } > "$BODY_FILE"
+          if [ -n "$EXISTING" ]; then
+            # As in the alert step: only the bot's own text is read.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- token-expires:[0-9-]\{10\} [a-z]* -->' | tail -n1 || true)
+            if [ "$LAST" = "$MARKER" ]; then
+              echo "Issue #$EXISTING already says this; not commenting again."
+            else
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
+          else
+            gh issue create --title "$TOKEN_ISSUE_TITLE" --body-file "$BODY_FILE"
+          fi
+
+      # always(): a failed issue call above is itself a red run, and must not
+      # skip the line that says what the heartbeat found.
+      - name: Fail the run while the dispatcher is silent
+        if: always() && (steps.look.outputs.alive == 'false' || steps.scrape.outputs.dispatched == 'false')
+        env:
+          LOOK_ALIVE: ${{ steps.look.outputs.alive }}
+          LOOK_SINCE: ${{ steps.look.outputs.since }}
+          SCRAPE_DISPATCHED: ${{ steps.scrape.outputs.dispatched }}
+          SCRAPE_SINCE: ${{ steps.scrape.outputs.since }}
+        run: |
+          if [ "$LOOK_ALIVE" = "false" ]; then
+            echo "::error::no dispatched run of $WITNESS_WORKFLOW since ${LOOK_SINCE}; see the issue '$ISSUE_TITLE'"
+          fi
+          if [ "$SCRAPE_DISPATCHED" = "false" ]; then
+            echo "::error::no dispatched run of $SCRAPE_WORKFLOW since ${SCRAPE_SINCE}; see the issue '$ISSUE_TITLE'"
+          fi
           exit 1
