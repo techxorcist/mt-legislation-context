@@ -375,13 +375,13 @@ def test_uptime_alerts_on_the_artifact_fallback():
     the same off-box probe, keyed on the provenance /healthz reports."""
     doc = _load("uptime.yml")
     assert doc["env"]["FALLBACK_ISSUE_TITLE"] == "DB artifact path fell back to a local rebuild"
-    assert doc["env"]["ARTIFACT_GRACE_SECONDS"] == "7200"  # == refresh.DEFAULT_ARTIFACT_GRACE
     probe = _step_run(doc, "probe", "Probe /healthz")
     for key in ("last_refresh.status", "last_local_build.at", "last_local_build.reason", "db_source"):
         assert key in probe
     decide = _step_run(doc, "probe", "Decide on the artifact path")
     assert "FALLBACK_WINDOW_SECONDS" in decide
-    assert "artifact_pending|artifact_failed" in decide
+    assert "artifact_pending|artifact_failed|pull_failed|head_unknown)" in decide
+    assert "ARTIFACT_GRACE_SECONDS" in decide
     assert "artifact_schema_mismatch" in decide
     opener = _step(doc, "probe", "Open or append the fallback issue")
     assert opener["if"] == "steps.artifact.outputs.fallback == 'true'"

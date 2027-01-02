@@ -10,19 +10,35 @@ name: Uptime check
 #      ("building" is the honest first-ever-build state from RUNBOOK §9, not an
 #      outage.)
 #   2. Freshness: the commit the server reports in `git_commit` is the tip of
-#      `main`, OR `main` moved less than FRESHNESS_GRACE ago. build-db.yml
-#      pings /refresh once each commit's artifact is published and the server
-#      polls every 15 minutes, so a server more than a few hours behind main
-#      is stuck, even if it is answering.
-#   3. The artifact path (issue #4): the server should install the prebuilt
+#      `main`, OR the server has been behind for less than FRESHNESS_GRACE.
+#      "Behind for" is counted from the oldest commit on main the server
+#      lacks, that is, from the moment main moved past what is being served.
+#      It used to be the age of main's tip, which a data commit resets every
+#      30 minutes in session, so a stuck server could never be reported.
+#      build-db.yml pings /refresh once each commit's artifact is published
+#      and the server polls every 15 minutes, so a healthy server is a few
+#      minutes behind after each commit and no more.
+#   3. The scrape: the last four completed runs of scrape.yml on main, from
+#      the Actions API. None started within SCRAPE_MAX_AGE means runs are not
+#      being made or are not finishing (a dispatcher on an old schedule, a
+#      refused dispatch, a queue behind a hung run). All four red means they
+#      finish and never succeed. One or two red runs say nothing: scrape.yml
+#      turns a run red on purpose for things it has already committed past
+#      and reported in an issue of its own (the corpus checks, a partial
+#      document sync). These reasons go to the same issue as 1 and 2.
+#   4. The artifact path (issue #4): the server should install the prebuilt
 #      DB, never build one itself. A second issue is raised when /healthz
-#      shows a fallback build in the last FALLBACK_WINDOW, a server stuck
-#      waiting for an artifact past the grace the server itself uses, or an
-#      artifact built for another schema (a merged schema bump that has not
-#      been deployed). This is how an operator learns the build workflow is
-#      broken: its own failed runs are triggered by the bot's pushes, and
-#      GitHub does not notify anyone about those.
-#   4. Stuck clients: GET /auth-stats shows a client throttled for rejected
+#      shows a fallback build in the last FALLBACK_WINDOW, a server that has
+#      been behind for ARTIFACT_GRACE while its last refresh got no artifact
+#      (or could not pull, or could not read its checkout), or an artifact
+#      built for another schema (a merged schema bump that has not been
+#      deployed). GitHub's own failed-run notice (if the owner's notification
+#      settings have it on) does cover a red build: every run here, a build
+#      started by a scrape's completion included, is attributed to the
+#      account whose token the dispatcher uses. It says nothing when a build
+#      never starts, or when the build is green and the server does not
+#      install it; this issue covers those.
+#   5. Stuck clients: GET /auth-stats shows a client throttled for rejected
 #      requests longer than THROTTLE_ALERT_SECONDS, usually a connector still
 #      holding a retired token. A third issue is opened once (no comment per
 #      probe) and closed when it stops. It does not turn the run red: the
@@ -30,30 +46,56 @@ name: Uptime check
 #      issue and the log carry counts only, never client addresses, because
 #      both are public once the repository is.
 #
-# On failure the job opens (or appends to) one pinned-style issue per
-# condition, the same pattern scrape.yml uses for the unmatched-action
-# monitor, and exits nonzero so the run itself is red. On recovery it
-# comments once and closes the issue.
+# On failure the job opens one pinned-style issue per condition, the same
+# pattern scrape.yml uses for the unmatched-action monitor, and exits nonzero
+# so the run itself is red. While the issue is open a probe comments on it
+# only when the set of reasons has changed, not every 30 minutes: each body
+# ends in a marker naming the reasons, as scrape.yml's does. On recovery it
+# comments once and closes the issue. A probe that could not check something
+# (a GitHub API call failed) is red as well, and neither opens nor closes an
+# issue on what it could not see.
 
 on:
-  # Fired every 30 minutes (one HTTP request and a git ls-remote) by the Fly dispatcher
+  # Fired every 30 minutes (two requests to the server and a few GitHub API
+  # calls) by the Fly dispatcher
   # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
   # only clock for this repository since 2026-10-17. There is no GitHub
   # `schedule:` block on purpose: it fires five to nine hours late here.
   workflow_dispatch:
 
 permissions:
+  actions: read # the scrape's recent runs
   contents: read
   issues: write
 
 env:
   HEALTHZ_URL: https://mt-legislation-mcp.fly.dev/healthz
-  FRESHNESS_GRACE_SECONDS: "14400" # 4 h; the refresh ping + hourly poll should land well inside this
+  # How long the server may be behind main, counted from when main moved past
+  # the commit it serves. In session a data commit lands every 30 minutes;
+  # the build takes about two minutes and the install about two more, or up
+  # to ~19 when build-db's ping is lost and the 15-minute poll finds the
+  # artifact. A lost build is repaired by the next commit's artifact, so this
+  # probe can read ~35 minutes after one lost build and ~65 after two in a
+  # row, and both mend themselves. 75 minutes is past that and short of the
+  # ~95 a third miss reads, so the alert does not hang on which side of a
+  # probe a commit landed.
+  FRESHNESS_GRACE_SECONDS: "4500"
   ISSUE_TITLE: "MCP server health check failing"
-  # Mirrors the server's MT_LEG_ARTIFACT_GRACE default (mcp_server/refresh.py).
-  ARTIFACT_GRACE_SECONDS: "7200"
+  # The same clock and the same length as FRESHNESS_GRACE_SECONDS, so the
+  # probe that reports a stuck server also says when the artifact is why.
+  # Shorter on purpose than the server's own MT_LEG_ARTIFACT_GRACE (two
+  # hours, mcp_server/refresh.py): the issue should arrive before the server
+  # gives up waiting and builds on its own throttled CPU.
+  ARTIFACT_GRACE_SECONDS: "4500"
   FALLBACK_WINDOW_SECONDS: "21600" # 6 h: long enough to be seen, short enough to self-clear
   FALLBACK_ISSUE_TITLE: "DB artifact path fell back to a local rebuild"
+  SCRAPE_WORKFLOW: scrape.yml
+  # Three missed 30-minute slots. Runs start on the minute and this probe
+  # runs at :07 and :37, so the newest completed run reads 7 or 37 minutes
+  # old on a normal day, and 67 while one run sits at its 60-minute timeout
+  # with the next queued behind it. tests/test_workflows.py ties this to the
+  # enabled scrape cadence: change it with dispatch_schedule.json.
+  SCRAPE_MAX_AGE_SECONDS: "5400"
   AUTH_STATS_URL: https://mt-legislation-mcp.fly.dev/auth-stats
   THROTTLE_ALERT_SECONDS: "3600"
   THROTTLE_ISSUE_TITLE: "A client is stuck sending rejected requests to the MCP server"
@@ -80,64 +122,192 @@ jobs:
           echo "curl_exit=$rc" >> "$GITHUB_OUTPUT"
           echo "http_code=$code" >> "$GITHUB_OUTPUT"
           echo "healthz=$json"
-          status=$(printf '%s' "$json" | jq -r '.status // empty' 2>/dev/null)
-          commit=$(printf '%s' "$json" | jq -r '.git_commit // empty' 2>/dev/null)
-          echo "status=$status" >> "$GITHUB_OUTPUT"
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          # What the server reports goes to $GITHUB_OUTPUT as one capped line
+          # per key. The file is read line by line: an error message with a
+          # newline in it either fails this step, which skips every step
+          # below and the alert with them, or sets another output.
+          out() {
+            local value
+            # Captured first: that drops jq's own trailing newline, which tr
+            # would otherwise turn into a space on the end of every value.
+            value=$(printf '%s' "$json" | jq -r "$2 // empty" 2>/dev/null)
+            printf '%s=%s\n' "$1" "$(printf '%s' "$value" | tr '\r\n' '  ' | cut -c1-500)" >> "$GITHUB_OUTPUT"
+          }
+          out status '.status'
+          out commit '.git_commit'
+          out built_at '.built_at'
           # Artifact-path provenance (mcp_server/refresh.py); empty on older images.
-          {
-            echo "db_source=$(printf '%s' "$json" | jq -r '.db_source // empty' 2>/dev/null)"
-            echo "last_status=$(printf '%s' "$json" | jq -r '.last_refresh.status // empty' 2>/dev/null)"
-            echo "last_error=$(printf '%s' "$json" | jq -r '.last_refresh.error // empty' 2>/dev/null)"
-            echo "local_build_at=$(printf '%s' "$json" | jq -r '.last_local_build.at // empty' 2>/dev/null)"
-            echo "local_build_commit=$(printf '%s' "$json" | jq -r '.last_local_build.commit // empty' 2>/dev/null)"
-            echo "local_build_reason=$(printf '%s' "$json" | jq -r '.last_local_build.reason // empty' 2>/dev/null)"
-          } >> "$GITHUB_OUTPUT"
+          out db_source '.db_source'
+          out last_status '.last_refresh.status'
+          out last_error '.last_refresh.error'
+          out local_build_at '.last_local_build.at'
+          out local_build_commit '.last_local_build.commit'
+          out local_build_reason '.last_local_build.reason'
 
+      # "Behind for" is the age of the oldest commit on main the server
+      # lacks: GitHub's compare lists the commits from the served one to
+      # main oldest first, so one entry is enough. Nothing here may fail the
+      # step, because the steps below are the alert. When the compare has no
+      # answer (GitHub does not know the served commit, as after a history
+      # rewrite, or the call failed) the age of the DB being served stands
+      # in. A DB is built within minutes of its commit, so that is about as
+      # long as the server can have been behind: a server that stays that
+      # way is still reported once it passes the grace, and one failed call
+      # on a server that is a few minutes behind is not. When main itself
+      # cannot be read nothing can be said, and the answer is "unknown".
       - name: Compare against main
         id: fresh
         env:
+          PROBE_BUILT_AT: ${{ steps.probe.outputs.built_at }}
           PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          main_sha=$(gh api "repos/${{ github.repository }}/commits/main" --jq '.sha')
-          main_date=$(gh api "repos/${{ github.repository }}/commits/main" --jq '.commit.committer.date')
-          main_age=$(( $(date -u +%s) - $(date -u -d "$main_date" +%s) ))
+          now=$(date -u +%s)
+          # Read once. The compare names this commit, not "main", so a push
+          # between the two calls cannot make them disagree.
+          main=$(gh api "repos/$GH_REPO/commits/main" --jq '[.sha, .commit.committer.date] | @tsv') || main=""
+          read -r main_sha main_date <<< "$main" || true
+          [[ "$main_sha" =~ ^[0-9a-f]{40}$ ]] || main_sha=""
+          behind_by=unknown
+          behind_age=unknown
+          if [ -z "$main_sha" ]; then
+            echo "::warning::could not read main's tip from the GitHub API."
+          elif [ -z "${PROBE_COMMIT}" ]; then
+            # No DB is being served (down, or the first build). It lacks at
+            # least main's tip; the artifact check below uses that age.
+            if [ -n "$main_date" ] && ts=$(date -u -d "$main_date" +%s 2>/dev/null); then
+              behind_age=$(( now - ts ))
+            fi
+          elif [ "${PROBE_COMMIT}" = "$main_sha" ]; then
+            behind_by=0
+            behind_age=0
+          else
+            ahead=""
+            first=""
+            # The served commit is the server's word, and it goes into a URL.
+            if [[ "${PROBE_COMMIT}" =~ ^[0-9a-f]{40}$ ]]; then
+              cmp=$(gh api "repos/$GH_REPO/compare/${PROBE_COMMIT}...${main_sha}?per_page=1" \
+                --jq '[.ahead_by, .commits[0].commit.committer.date] | @tsv') || cmp=""
+              read -r ahead first <<< "$cmp" || true
+            fi
+            if [[ "$ahead" =~ ^[1-9][0-9]*$ ]] && [ -n "$first" ] && ts=$(date -u -d "$first" +%s 2>/dev/null); then
+              behind_by=$ahead
+              behind_age=$(( now - ts ))
+            elif [ -n "${PROBE_BUILT_AT}" ] && ts=$(date -u -d "${PROBE_BUILT_AT}" +%s 2>/dev/null); then
+              echo "::warning::could not compare the served commit with main; using the age of the served DB instead."
+              behind_age=$(( now - ts ))
+            else
+              echo "::warning::could not compare the served commit with main, and /healthz gave no usable built_at."
+            fi
+          fi
+          case "$behind_age" in
+            -*) behind_age=0 ;;
+          esac
           echo "main_sha=$main_sha" >> "$GITHUB_OUTPUT"
-          echo "main_age=$main_age" >> "$GITHUB_OUTPUT"
-          echo "main=$main_sha age=${main_age}s server=${PROBE_COMMIT}"
+          echo "behind_by=$behind_by" >> "$GITHUB_OUTPUT"
+          echo "behind_age=$behind_age" >> "$GITHUB_OUTPUT"
+          echo "main=$main_sha server=${PROBE_COMMIT} behind_by=$behind_by behind_age=${behind_age}s"
+
+      # jq does the arithmetic so that a failed call writes no output at all,
+      # which the next step reads as "could not check", never as "no runs".
+      - name: Look at the recent scrape runs
+        id: scrape
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! summary=$(gh api -X GET "repos/$GH_REPO/actions/workflows/$SCRAPE_WORKFLOW/runs" \
+              -f branch=main -f status=completed -F per_page=4 --jq '
+              .workflow_runs[:4] as $runs
+              | ([$runs[] | (.run_started_at // .created_at) | fromdateiso8601] | max) as $newest
+              | "age=\(if $newest then (now - $newest | floor) else "none" end)",
+                "runs=\($runs | length)",
+                "green=\([$runs[] | select(.conclusion == "success")] | length)",
+                "conclusions=\([$runs[] | .conclusion // "none"] | join(","))"'); then
+            echo "::warning::could not list the runs of $SCRAPE_WORKFLOW from the Actions API."
+            exit 0
+          fi
+          echo "$summary" | tee -a "$GITHUB_OUTPUT"
 
       - name: Decide
         id: decide
         env:
-          FRESH_MAIN_AGE: ${{ steps.fresh.outputs.main_age }}
+          FRESH_BEHIND_AGE: ${{ steps.fresh.outputs.behind_age }}
+          FRESH_BEHIND_BY: ${{ steps.fresh.outputs.behind_by }}
           FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
           PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
           PROBE_CURL_EXIT: ${{ steps.probe.outputs.curl_exit }}
           PROBE_HTTP_CODE: ${{ steps.probe.outputs.http_code }}
           PROBE_STATUS: ${{ steps.probe.outputs.status }}
+          SCRAPE_AGE: ${{ steps.scrape.outputs.age }}
+          SCRAPE_CONCLUSIONS: ${{ steps.scrape.outputs.conclusions }}
+          SCRAPE_GREEN: ${{ steps.scrape.outputs.green }}
+          SCRAPE_RUNS: ${{ steps.scrape.outputs.runs }}
         run: |
           reasons=""
+          # One word per kind of reason, without the numbers that change on
+          # every probe: the alert step comments again only when this changes.
+          kinds=""
+          # What this probe could not check. It is no reason to open an
+          # issue, and no proof that an open one can be closed.
+          unknown=""
           if [ "${PROBE_CURL_EXIT}" != "0" ] || [ "${PROBE_HTTP_CODE}" != "200" ]; then
             reasons="$reasons- /healthz unreachable or non-200 (curl exit ${PROBE_CURL_EXIT}, HTTP ${PROBE_HTTP_CODE})"$'\n'
+            kinds="$kinds,unreachable"
           fi
           case "${PROBE_STATUS}" in
             ok|building) ;;
-            *) reasons="$reasons- status is '${PROBE_STATUS}', expected ok or building"$'\n' ;;
+            *) reasons="$reasons- status is '${PROBE_STATUS}', expected ok or building"$'\n'
+               kinds="$kinds,status" ;;
           esac
-          if [ -n "${PROBE_COMMIT}" ] \
-             && [ "${PROBE_COMMIT}" != "${FRESH_MAIN_SHA}" ] \
-             && [ "${FRESH_MAIN_AGE}" -gt "$FRESHNESS_GRACE_SECONDS" ]; then
-            reasons="$reasons- server is on ${PROBE_COMMIT} but main has been at ${FRESH_MAIN_SHA} for ${FRESH_MAIN_AGE}s (> ${FRESHNESS_GRACE_SECONDS}s)"$'\n'
+          if [ -n "${PROBE_COMMIT}" ]; then
+            case "${FRESH_BEHIND_AGE}" in
+              ''|*[!0-9]*)
+                unknown="$unknown, whether the server is behind main" ;;
+              *)
+                if [ "${FRESH_BEHIND_AGE}" -gt "$FRESHNESS_GRACE_SECONDS" ]; then
+                  if [ "${FRESH_BEHIND_BY}" = "unknown" ]; then
+                    reasons="$reasons- server is on ${PROBE_COMMIT}, which could not be compared with main ${FRESH_MAIN_SHA} (GitHub does not know that commit, or the compare call failed), and the DB it serves was built ${FRESH_BEHIND_AGE}s ago (> ${FRESHNESS_GRACE_SECONDS}s)"$'\n'
+                  else
+                    reasons="$reasons- server is on ${PROBE_COMMIT}, ${FRESH_BEHIND_BY} commit(s) behind main ${FRESH_MAIN_SHA}: main moved past it ${FRESH_BEHIND_AGE}s ago (> ${FRESHNESS_GRACE_SECONDS}s)"$'\n'
+                  fi
+                  kinds="$kinds,behind"
+                fi ;;
+            esac
+          fi
+          case "${SCRAPE_AGE}" in
+            '')
+              unknown="$unknown, whether the scrape is running" ;;
+            *[!0-9]*)
+              reasons="$reasons- no completed run of ${SCRAPE_WORKFLOW} on main was found"$'\n'
+              kinds="$kinds,scrape-stale" ;;
+            *)
+              if [ "${SCRAPE_AGE}" -gt "$SCRAPE_MAX_AGE_SECONDS" ]; then
+                reasons="$reasons- no recent scrape: the newest completed run of ${SCRAPE_WORKFLOW} started ${SCRAPE_AGE}s ago (> ${SCRAPE_MAX_AGE_SECONDS}s). The dispatcher is on an old schedule, its dispatch is being refused, or runs are queued behind one that hangs"$'\n'
+                kinds="$kinds,scrape-stale"
+              fi
+              # Four, not one: a run is red on purpose when it committed the
+              # data and then found something to report.
+              if [ "${SCRAPE_RUNS}" = "4" ] && [ "${SCRAPE_GREEN}" = "0" ]; then
+                reasons="$reasons- the last four scrape runs all failed (${SCRAPE_CONCLUSIONS}, newest first). A run can be red on purpose after it has committed its data, but this is four in a row without one clean run"$'\n'
+                kinds="$kinds,scrape-failing"
+              fi ;;
+          esac
+          if [ -n "$unknown" ]; then
+            echo "inconclusive=true" >> "$GITHUB_OUTPUT"
+            echo "::error::could not check${unknown#,} (a GitHub API call failed). No issue is opened or closed on that."
           fi
           if [ -n "$reasons" ]; then
             echo "healthy=false" >> "$GITHUB_OUTPUT"
+            echo "kinds=${kinds#,}" >> "$GITHUB_OUTPUT"
             {
               echo "reasons<<EOF"
               printf '%s' "$reasons"
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
             printf 'UNHEALTHY\n%s' "$reasons"
+          elif [ -n "$unknown" ]; then
+            echo "healthy=unknown" >> "$GITHUB_OUTPUT"
+            echo "nothing wrong in what could be checked"
           else
             echo "healthy=true" >> "$GITHUB_OUTPUT"
             echo "healthy"
@@ -147,11 +317,17 @@ jobs:
         if: steps.decide.outputs.healthy == 'false'
         env:
           FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
+          KINDS: ${{ steps.decide.outputs.kinds }}
           PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
           PROBE_STATUS: ${{ steps.probe.outputs.status }}
           GH_TOKEN: ${{ github.token }}
           REASONS: ${{ steps.decide.outputs.reasons }}
         run: |
+          # One comment per change in the reasons, not one per probe (48 a
+          # day). The body ends in a marker naming the kinds of reason, and
+          # the comment is skipped while the newest marker on the issue is
+          # the same: the approach of scrape.yml's unmatched-strings issue.
+          MARKER="<!-- reasons:${KINDS} -->"
           {
             echo "The external uptime probe found the remote MCP server unhealthy at $(date -u +%FT%TZ)."
             echo ""
@@ -159,14 +335,29 @@ jobs:
             echo ""
             echo "Server reported: status=\`${PROBE_STATUS}\` git_commit=\`${PROBE_COMMIT}\`; main is \`${FRESH_MAIN_SHA}\`."
             echo ""
-            echo "Playbook: RUNBOOK-2027.md §9 (Fly server), §6 (recovery). Check \`fly status\` and \`fly logs\` first."
+            echo "Playbook: RUNBOOK-2027.md §9 (Fly server), §6 (recovery). Check \`fly status\` and \`fly logs\` first. For a reason about the scrape, start at its runs: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/${SCRAPE_WORKFLOW}"
+            echo ""
+            echo "A new comment is added only when the reasons change, and the issue closes itself on the first healthy probe."
             echo ""
             echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+            echo ""
+            echo "$MARKER"
           } > issue-body.md
           existing=$(gh issue list --state open --search "$ISSUE_TITLE in:title" --json number,title,author \
             --jq ".[] | select(.title == \"$ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body-file issue-body.md
+            # Only the issue's own text and the bot's comments are read for
+            # the marker: anyone can comment on a public repository, and a
+            # pasted marker must not keep an alert quiet. If the read fails,
+            # last is empty and the comment is posted.
+            last=$(gh issue view "$existing" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- reasons:[a-z_,-]* -->' | tail -n1 || true)
+            if [ "$last" = "$MARKER" ]; then
+              echo "Issue #$existing already reports these reasons; not commenting again."
+            else
+              gh issue comment "$existing" --body-file issue-body.md
+            fi
           else
             gh issue create --title "$ISSUE_TITLE" --body-file issue-body.md
           fi
@@ -188,8 +379,10 @@ jobs:
       - name: Decide on the artifact path
         id: artifact
         env:
-          FRESH_MAIN_AGE: ${{ steps.fresh.outputs.main_age }}
+          FRESH_BEHIND_AGE: ${{ steps.fresh.outputs.behind_age }}
+          FRESH_BEHIND_BY: ${{ steps.fresh.outputs.behind_by }}
           FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
+          PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
           PROBE_LAST_ERROR: ${{ steps.probe.outputs.last_error }}
           PROBE_LAST_STATUS: ${{ steps.probe.outputs.last_status }}
           PROBE_LOCAL_BUILD_AT: ${{ steps.probe.outputs.local_build_at }}
@@ -197,30 +390,67 @@ jobs:
           PROBE_LOCAL_BUILD_REASON: ${{ steps.probe.outputs.local_build_reason }}
         run: |
           reasons=""
+          kinds=""
+          unknown=""
           now=$(date -u +%s)
           at="${PROBE_LOCAL_BUILD_AT}"
           if [ -n "$at" ]; then
-            age=$(( now - $(date -u -d "$at" +%s) ))
-            if [ "$age" -lt "$FALLBACK_WINDOW_SECONDS" ]; then
-              reasons="$reasons- the server built the DB locally ${age}s ago for \`${PROBE_LOCAL_BUILD_COMMIT}\` (reason: \`${PROBE_LOCAL_BUILD_REASON}\`); the artifact for that commit was not usable"$'\n'
+            if built=$(date -u -d "$at" +%s 2>/dev/null); then
+              age=$(( now - built ))
+              if [ "$age" -lt "$FALLBACK_WINDOW_SECONDS" ]; then
+                reasons="$reasons- the server built the DB locally ${age}s ago for \`${PROBE_LOCAL_BUILD_COMMIT}\` (reason: \`${PROBE_LOCAL_BUILD_REASON}\`); the artifact for that commit was not usable"$'\n'
+                kinds="$kinds,local-build"
+              fi
+            else
+              echo "::warning::last_local_build.at is not a time this step can read: '${at}'"
             fi
           fi
           case "${PROBE_LAST_STATUS}" in
-            artifact_pending|artifact_failed)
-              if [ "${FRESH_MAIN_AGE}" -gt "$ARTIFACT_GRACE_SECONDS" ]; then
-                reasons="$reasons- last refresh is \`${PROBE_LAST_STATUS}\` while main has been at \`${FRESH_MAIN_SHA}\` for ${FRESH_MAIN_AGE}s (> ${ARTIFACT_GRACE_SECONDS}s): no artifact for it has been published${PROBE_LAST_ERROR:+ (${PROBE_LAST_ERROR})}"$'\n'
-              fi ;;
+            artifact_pending|artifact_failed|pull_failed|head_unknown)
+              # A status that is normal for a few minutes after every commit
+              # (or after one failed pull) and a fault once the server has
+              # been behind for the grace: the clock is how long it has been
+              # behind, not how old main's tip is.
+              case "${PROBE_LAST_STATUS}" in
+                pull_failed) why="it cannot pull main (the origin is unreachable from the machine, or its checkout cannot fast-forward), so it never gets as far as asking for an artifact" ;;
+                head_unknown) why="it cannot read its own checkout (the volume is not mounted, or the clone is damaged)" ;;
+                *) why="no usable artifact has been published for the commit it is waiting on" ;;
+              esac
+              case "${FRESH_BEHIND_AGE}" in
+                ''|*[!0-9]*)
+                  unknown=true ;;
+                *)
+                  if [ "${FRESH_BEHIND_AGE}" -gt "$ARTIFACT_GRACE_SECONDS" ]; then
+                    # The three things the compare step's number can be.
+                    if [ -z "${PROBE_COMMIT}" ]; then
+                      how="the server serves no DB while main's tip (\`${FRESH_MAIN_SHA}\`) is ${FRESH_BEHIND_AGE}s old"
+                    elif [ "${FRESH_BEHIND_BY}" = "unknown" ]; then
+                      how="the server could not be compared with main (\`${FRESH_MAIN_SHA}\`) and the DB it serves was built ${FRESH_BEHIND_AGE}s ago"
+                    else
+                      how="the server has been behind main (\`${FRESH_MAIN_SHA}\`) for ${FRESH_BEHIND_AGE}s"
+                    fi
+                    reasons="$reasons- last refresh is \`${PROBE_LAST_STATUS}\` and ${how} (> ${ARTIFACT_GRACE_SECONDS}s): ${why}${PROBE_LAST_ERROR:+ (${PROBE_LAST_ERROR})}"$'\n'
+                    kinds="$kinds,${PROBE_LAST_STATUS}"
+                  fi ;;
+              esac ;;
             artifact_schema_mismatch)
-              reasons="$reasons- the artifact for \`${FRESH_MAIN_SHA}\` was built for another schema version than the running image: a schema change merged and \`fly deploy\` has not happened (${PROBE_LAST_ERROR})"$'\n' ;;
+              reasons="$reasons- the artifact for \`${FRESH_MAIN_SHA}\` was built for another schema version than the running image: a schema change merged and \`fly deploy\` has not happened (${PROBE_LAST_ERROR})"$'\n'
+              kinds="$kinds,artifact_schema_mismatch" ;;
           esac
           if [ -n "$reasons" ]; then
             echo "fallback=true" >> "$GITHUB_OUTPUT"
+            echo "kinds=${kinds#,}" >> "$GITHUB_OUTPUT"
             {
               echo "reasons<<EOF"
               printf '%s' "$reasons"
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
             printf 'ARTIFACT PATH DEGRADED\n%s' "$reasons"
+          elif [ -n "$unknown" ]; then
+            # The health decision above has already turned the run red for
+            # the failed lookup; here it only means: leave the issue alone.
+            echo "fallback=unknown" >> "$GITHUB_OUTPUT"
+            echo "last_refresh=${PROBE_LAST_STATUS}, and how long the server has been behind is not known"
           else
             echo "fallback=false" >> "$GITHUB_OUTPUT"
             echo "artifact path healthy (last_refresh=${PROBE_LAST_STATUS})"
@@ -230,12 +460,15 @@ jobs:
         if: steps.artifact.outputs.fallback == 'true'
         env:
           FRESH_MAIN_SHA: ${{ steps.fresh.outputs.main_sha }}
+          KINDS: ${{ steps.artifact.outputs.kinds }}
           PROBE_COMMIT: ${{ steps.probe.outputs.commit }}
           PROBE_DB_SOURCE: ${{ steps.probe.outputs.db_source }}
           PROBE_LAST_STATUS: ${{ steps.probe.outputs.last_status }}
           GH_TOKEN: ${{ github.token }}
           REASONS: ${{ steps.artifact.outputs.reasons }}
         run: |
+          # As in the alert step above: one comment per change in the reasons.
+          MARKER="<!-- reasons:${KINDS} -->"
           {
             echo "The server is not installing the prebuilt DB the way issue #4 intends (probe at $(date -u +%FT%TZ))."
             echo ""
@@ -245,14 +478,23 @@ jobs:
             echo ""
             echo "Look first at the build runs: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/build-db.yml — a red or missing run for the commit above is the usual cause. Then \`fly logs -a mt-legislation-mcp\` for the refresh lines. Playbook: RUNBOOK-2027.md section 9, \"The artifact path\"."
             echo ""
-            echo "This comment repeats on every probe while the condition holds and the issue closes itself once an artifact installs and the window passes."
+            echo "A new comment is added only when the reasons change, and the issue closes itself once an artifact installs and the window passes."
             echo ""
             echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+            echo ""
+            echo "$MARKER"
           } > fallback-body.md
           existing=$(gh issue list --state open --search "$FALLBACK_ISSUE_TITLE in:title" --json number,title,author \
             --jq ".[] | select(.title == \"$FALLBACK_ISSUE_TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body-file fallback-body.md
+            last=$(gh issue view "$existing" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- reasons:[a-z_,-]* -->' | tail -n1 || true)
+            if [ "$last" = "$MARKER" ]; then
+              echo "Issue #$existing already reports these reasons; not commenting again."
+            else
+              gh issue comment "$existing" --body-file fallback-body.md
+            fi
           else
             gh issue create --title "$FALLBACK_ISSUE_TITLE" --body-file fallback-body.md
           fi
@@ -347,6 +589,8 @@ jobs:
             gh issue close "$existing"
           fi
 
+      # inconclusive: a check that could not be made must not pass for a
+      # clean probe, or a lookup that never works would never be noticed.
       - name: Fail the run when unhealthy
-        if: steps.decide.outputs.healthy == 'false' || steps.artifact.outputs.fallback == 'true' || steps.throttle.outputs.misconfigured == 'true'
+        if: steps.decide.outputs.healthy == 'false' || steps.decide.outputs.inconclusive == 'true' || steps.artifact.outputs.fallback == 'true' || steps.throttle.outputs.misconfigured == 'true'
         run: exit 1
