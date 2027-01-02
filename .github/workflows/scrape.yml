@@ -16,8 +16,8 @@ on:
   # enabled at a time (RUNBOOK section 2):
   #   daily canary   17 12 * * *              interim; a red run is the alert
   #                                           that the scrape/doc-sync path broke
-  #   in-session     */30 12-23,0-5 * * 1-6   Jan–Apr of odd years, Mon–Sat,
-  #                                           ~05:00–23:59 America/Denver
+  #   in-session     */30 * * * *             Jan–Apr of odd years, around the
+  #                                           clock, seven days
   #   post-session   0 * * * *                sine die until the archive move
 
 permissions:
