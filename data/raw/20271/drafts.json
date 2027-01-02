@@ -78733,11 +78733,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "17",
+        "committee_id": null,
+        "date": "2027-01-02T13:05:45.640619",
+        "description": "(LC) Draft in Input/Proofing",
+        "id": 109334,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 7570,
-    "draft_status": "(LC) Draft in Edit",
-    "draft_status_date": "2027-01-02T08:05:13.335541",
+    "draft_status": "(LC) Draft in Input/Proofing",
+    "draft_status_date": "2027-01-02T13:05:45.640619",
     "drafter_staff_id": 1263,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC2088",
