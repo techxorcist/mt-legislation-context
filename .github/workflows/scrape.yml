@@ -123,10 +123,22 @@ jobs:
           echo "list=$list" >> "$GITHUB_OUTPUT"
 
       # Bounded at 25 minutes (an honest pass takes 5 to 10): timeout(1) stops
-      # the sync and exits 124, which is treated as a partial run. The index
-      # is rewritten atomically after each bill, so what is on disk is
-      # consistent; it is committed, the run ends red, and the next pass
-      # resumes where this one stopped.
+      # the sync and exits 124, which is treated as a partial run. What is on
+      # disk is committed, the run ends red, and the next pass resumes where
+      # this one stopped.
+      # The stop is a signal, not a checkpoint. The index file itself is
+      # whole (it is renamed into place after each bill), but the tree need
+      # not agree with it: the sync overwrites a replaced document's text
+      # while it works on the bill and records the bill only when all of its
+      # documents are done. Caught in between, the new text is committed
+      # under the old index entry and with no changelog line. The next pass
+      # finds the new words already on disk, takes the replacement for the
+      # same words re-rendered, and updates the index without a changelog
+      # line either: the served text is right, but the "(replaced)" notice
+      # for that document is never written. A new document caught the same
+      # way is indexed and announced by the next pass. This is accepted
+      # until the sync can stop itself between bills, after which this limit
+      # is only the backstop.
       - name: Sync documents (incremental)
         id: documents
         if: steps.docgate.outputs.list == 'true'
