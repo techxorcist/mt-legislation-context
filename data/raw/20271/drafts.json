@@ -856,11 +856,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "24",
+        "committee_id": null,
+        "date": "2027-01-02T06:52:25.519219",
+        "description": "(LC) Draft in Assembly",
+        "id": 109306,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 5499,
-    "draft_status": "(LC) Draft in Final Drafter Review",
-    "draft_status_date": "2027-01-01T20:47:44.361207",
+    "draft_status": "(LC) Draft in Assembly",
+    "draft_status_date": "2027-01-02T06:52:25.519219",
     "drafter_staff_id": 1263,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0019",
@@ -3942,11 +3956,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "8",
+        "committee_id": null,
+        "date": "2027-01-02T09:22:12.736976",
+        "description": "(LC) Draft On Hold",
+        "id": 109320,
+        "progress_category": null,
+        "result": null,
+        "stage": "Progress Stopped",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 5575,
-    "draft_status": "(LC) Draft Taken Off Hold",
-    "draft_status_date": "2026-12-22T09:24:35.594336",
+    "draft_status": "(LC) Draft On Hold",
+    "draft_status_date": "2027-01-02T09:22:12.736976",
     "drafter_staff_id": 1263,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0097",
@@ -21385,9 +21413,10 @@
     "session_ordinal": 20271,
     "sponsor_id": null,
     "subjects": [
-      "Agriculture"
+      "Agriculture",
+      "Livestock"
     ],
-    "title": "Generally revise local food choice laws"
+    "title": "Revise local food choice laws to allow inspected meat under certain conditions"
   },
   {
     "actions": [
@@ -24153,11 +24182,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "13",
+        "committee_id": null,
+        "date": "2027-01-02T07:55:49.519811",
+        "description": "(LC) Draft in Edit",
+        "id": 109310,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6285,
-    "draft_status": "(LC) Draft in Legal Review",
-    "draft_status_date": "2027-01-01T09:37:02.498834",
+    "draft_status": "(LC) Draft in Edit",
+    "draft_status_date": "2027-01-02T07:55:49.519811",
     "drafter_staff_id": 1263,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0803",
@@ -50136,11 +50179,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "13",
+        "committee_id": null,
+        "date": "2027-01-02T08:25:40.239417",
+        "description": "(LC) Draft in Edit",
+        "id": 109313,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6898,
-    "draft_status": "(LC) Draft in Legal Review",
-    "draft_status_date": "2026-12-30T15:59:25.442835",
+    "draft_status": "(LC) Draft in Edit",
+    "draft_status_date": "2027-01-02T08:25:40.239417",
     "drafter_staff_id": 80,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC1416",
@@ -53545,11 +53602,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "12",
+        "committee_id": null,
+        "date": "2027-01-02T07:34:40.751800",
+        "description": "(LC) Draft in Legal Review",
+        "id": 109308,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6973,
-    "draft_status": "(LC) Draft Taken Off Hold",
-    "draft_status_date": "2026-12-31T16:04:20.639840",
+    "draft_status": "(LC) Draft in Legal Review",
+    "draft_status_date": "2027-01-02T07:34:40.751800",
     "drafter_staff_id": 58,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC1491",
@@ -55632,11 +55703,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "13",
+        "committee_id": null,
+        "date": "2027-01-02T08:00:16.465168",
+        "description": "(LC) Draft in Edit",
+        "id": 109311,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 7026,
-    "draft_status": "(LC) Draft in Legal Review",
-    "draft_status_date": "2027-01-01T09:48:42.748916",
+    "draft_status": "(LC) Draft in Edit",
+    "draft_status_date": "2027-01-02T08:00:16.465168",
     "drafter_staff_id": 1263,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC1544",
@@ -55646,7 +55731,8 @@
     "sponsor_id": null,
     "subjects": [
       "Law Enforcement",
-      "Criminal Procedure"
+      "Criminal Procedure",
+      "Health Care Services"
     ],
     "title": "Permitting investigative access in hospitals and healthcare facilities"
   },
@@ -56011,11 +56097,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "18",
+        "committee_id": null,
+        "date": "2027-01-02T08:58:26.856701",
+        "description": "(LC) Draft in Final Drafter Review",
+        "id": 109317,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 7036,
-    "draft_status": "(LC) Draft in Input/Proofing",
-    "draft_status_date": "2026-12-28T15:38:42.737855",
+    "draft_status": "(LC) Draft in Final Drafter Review",
+    "draft_status_date": "2027-01-02T08:58:26.856701",
     "drafter_staff_id": 58,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC1554",
@@ -68369,11 +68469,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "18",
+        "committee_id": null,
+        "date": "2027-01-02T08:28:24.878647",
+        "description": "(LC) Draft in Final Drafter Review",
+        "id": 109314,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 7320,
-    "draft_status": "(LC) Draft in Input/Proofing",
-    "draft_status_date": "2026-12-14T10:31:59.450263",
+    "draft_status": "(LC) Draft in Final Drafter Review",
+    "draft_status_date": "2027-01-02T08:28:24.878647",
     "drafter_staff_id": 67,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC1838",
@@ -73658,11 +73772,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "18",
+        "committee_id": null,
+        "date": "2027-01-02T09:02:10.030764",
+        "description": "(LC) Draft in Final Drafter Review",
+        "id": 109319,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 7446,
-    "draft_status": "(LC) Draft in Input/Proofing",
-    "draft_status_date": "2026-12-23T13:54:42.641904",
+    "draft_status": "(LC) Draft in Final Drafter Review",
+    "draft_status_date": "2027-01-02T09:02:10.030764",
     "drafter_staff_id": 58,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC1964",
@@ -78437,11 +78565,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "13",
+        "committee_id": null,
+        "date": "2027-01-02T08:05:13.335541",
+        "description": "(LC) Draft in Edit",
+        "id": 109312,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 7570,
-    "draft_status": "(LC) Draft in Legal Review",
-    "draft_status_date": "2027-01-01T20:58:29.692564",
+    "draft_status": "(LC) Draft in Edit",
+    "draft_status_date": "2027-01-02T08:05:13.335541",
     "drafter_staff_id": 1263,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC2088",
@@ -78450,7 +78592,8 @@
     "session_ordinal": 20271,
     "sponsor_id": null,
     "subjects": [
-      "Crimes"
+      "Crimes",
+      "Drugs"
     ],
     "title": "Revising persistent felony offender predicate offenses"
   },
@@ -95451,11 +95594,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "18",
+        "committee_id": null,
+        "date": "2027-01-02T08:30:05.681330",
+        "description": "(LC) Draft in Final Drafter Review",
+        "id": 109315,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 7980,
-    "draft_status": "(LC) Draft in Input/Proofing",
-    "draft_status_date": "2026-12-24T11:44:27.247767",
+    "draft_status": "(LC) Draft in Final Drafter Review",
+    "draft_status_date": "2027-01-02T08:30:05.681330",
     "drafter_staff_id": 67,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC2498",
@@ -115076,11 +115233,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "17",
+        "committee_id": null,
+        "date": "2027-01-02T09:00:01.147252",
+        "description": "(LC) Draft in Input/Proofing",
+        "id": 109318,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 8472,
-    "draft_status": "(LC) Draft in Edit",
-    "draft_status_date": "2027-01-01T15:45:38.012411",
+    "draft_status": "(LC) Draft in Input/Proofing",
+    "draft_status_date": "2027-01-02T09:00:01.147252",
     "drafter_staff_id": 58,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC2990",
@@ -118834,9 +119005,10 @@
     "sponsor_id": null,
     "subjects": [
       "Information Technology",
-      "Privacy"
+      "Privacy",
+      "Rule Making"
     ],
-    "title": "Generally revise digital privacy laws"
+    "title": "Require internet browsers to provide consumer data privacy  opt-out options"
   },
   {
     "actions": [
@@ -119504,11 +119676,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "13",
+        "committee_id": null,
+        "date": "2027-01-02T07:50:24.885468",
+        "description": "(LC) Draft in Edit",
+        "id": 109309,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 8593,
-    "draft_status": "(LC) Draft in Legal Review",
-    "draft_status_date": "2027-01-01T10:56:37.876947",
+    "draft_status": "(LC) Draft in Edit",
+    "draft_status_date": "2027-01-02T07:50:24.885468",
     "drafter_staff_id": 30,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC3111",
@@ -155030,11 +155216,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "18",
+        "committee_id": null,
+        "date": "2027-01-02T08:31:28.818994",
+        "description": "(LC) Draft in Final Drafter Review",
+        "id": 109316,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 9440,
-    "draft_status": "(LC) Draft in Input/Proofing",
-    "draft_status_date": "2026-12-29T08:57:42.832361",
+    "draft_status": "(LC) Draft in Final Drafter Review",
+    "draft_status_date": "2027-01-02T08:31:28.818994",
     "drafter_staff_id": 67,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC3958",
@@ -180555,11 +180755,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "24",
+        "committee_id": null,
+        "date": "2027-01-02T06:57:01.008335",
+        "description": "(LC) Draft in Assembly",
+        "id": 109307,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 10055,
-    "draft_status": "(LC) Draft in Final Drafter Review",
-    "draft_status_date": "2027-01-01T20:22:01.267340",
+    "draft_status": "(LC) Draft in Assembly",
+    "draft_status_date": "2027-01-02T06:57:01.008335",
     "drafter_staff_id": 30,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC4573",
@@ -182918,7 +183132,8 @@
     "session_ordinal": 20271,
     "sponsor_id": null,
     "subjects": [
-      "Wildlife"
+      "Wildlife",
+      "Revenue, State"
     ],
     "title": "Generally revise preference points for nonresident hunters"
   },
@@ -185596,5 +185811,69 @@
       "Administrative Rules"
     ],
     "title": "Generally revise laws related to administrative rulemaking"
+  },
+  {
+    "actions": [
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "1",
+        "committee_id": null,
+        "date": "2027-01-02T06:34:17.806749",
+        "description": "(LC) Drafter Assigned",
+        "id": 109304,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
+      }
+    ],
+    "api_bill_id": 11202,
+    "draft_status": "(LC) Drafter Assigned",
+    "draft_status_date": "2027-01-02T06:34:17.806749",
+    "drafter_staff_id": 71,
+    "fiscal_analyst_staff_id": null,
+    "lc_identifier": "LC4719",
+    "requester_id": 307,
+    "requester_type": "LEGISLATOR",
+    "session_ordinal": 20271,
+    "sponsor_id": null,
+    "subjects": [
+      "Taxation--Property"
+    ],
+    "title": "Provide for long term rental property tax refund"
+  },
+  {
+    "actions": [
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "1",
+        "committee_id": null,
+        "date": "2027-01-02T06:36:38.725431",
+        "description": "(LC) Drafter Assigned",
+        "id": 109305,
+        "progress_category": null,
+        "result": null,
+        "stage": "Drafting",
+        "vote_no": null,
+        "vote_yes": null
+      }
+    ],
+    "api_bill_id": 11203,
+    "draft_status": "(LC) Drafter Assigned",
+    "draft_status_date": "2027-01-02T06:36:38.725431",
+    "drafter_staff_id": 71,
+    "fiscal_analyst_staff_id": null,
+    "lc_identifier": "LC4720",
+    "requester_id": 307,
+    "requester_type": "LEGISLATOR",
+    "session_ordinal": 20271,
+    "sponsor_id": null,
+    "subjects": [
+      "Taxation--Property"
+    ],
+    "title": "Provide for contiguous commonly owned lots assessment act"
   }
 ]
