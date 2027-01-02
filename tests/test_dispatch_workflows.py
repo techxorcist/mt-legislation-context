@@ -288,8 +288,9 @@ def test_no_workflow_is_on_githubs_schedule_except_the_heartbeat():
     the only clock. A workflow that wants a cadence goes in the table.
 
     The one exception is the heartbeat that watches the dispatcher. It has
-    to run on a clock the dispatcher does not control, and for a daily
-    "did anything fire today?" a late clock is fine."""
+    to run on a clock the dispatcher does not control, and for "did anything
+    fire in the last couple of hours?", asked several times a day, a late
+    clock is fine."""
     for path in sorted(WORKFLOWS.glob("*.yml")):
         if path.name == HEARTBEAT:
             continue
