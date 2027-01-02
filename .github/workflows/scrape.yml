@@ -8,6 +8,15 @@ on:
         required: false
         type: string
         default: ""
+      documents:
+        description: "Full document listing: auto (only at the set hours), always, never"
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - always
+          - never
   # Fired by the Fly dispatcher
   # (pipeline/config/dispatch_schedule.json, RUNBOOK-2027 section 12), the
   # only clock for this repository since 2026-10-17. There is no GitHub
@@ -34,7 +43,8 @@ jobs:
     # A backstop, not a budget: a hung run would otherwise hold the `scrape`
     # concurrency group for GitHub's six-hour default. It is longer than the
     # 30-minute cadence on purpose, because a job that is cut off here commits
-    # nothing.
+    # nothing; the document step below carries its own, shorter limit so a
+    # slow listing ends as a partial run instead.
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,11 +78,65 @@ jobs:
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" != "0" ] && [ "$rc" != "40" ]; then exit "$rc"; fi
 
+      # The document sync lists five categories for every bill of every live
+      # session, whether or not the bill changed: about 10,800 requests to the
+      # state API per pass. Once a day that is fine. At the in-session cadence
+      # of a run every 30 minutes it would be about half a million requests a
+      # day, so only some runs do it:
+      #   auto    (every dispatched run) the runs that start in the first half
+      #           of 02, 10, 12 and 19 UTC. 12 is there for the daily canary at
+      #           12:17, so documents keep syncing under either schedule; on the
+      #           30-minute schedule the four :00 runs make four passes a day.
+      #   always  this run lists (a manual run after a fix, or to catch up).
+      #   never   this run does not.
+      # A document published between two passes is therefore picked up at the
+      # next one, up to eight hours later. This is an interim measure until
+      # the sync can list only the bills a run changed; the gate goes then.
+      # The decision is a step of its own so the two job steps around it stay
+      # plain: exit code in, exit code out.
+      - name: Decide whether this run lists documents
+        id: docgate
+        env:
+          DOCUMENTS: ${{ github.event.inputs.documents }}
+        run: |
+          mode="${DOCUMENTS:-auto}"
+          case "$mode" in
+            auto|always|never) ;;
+            # Never fail here: the scrape above is not committed yet.
+            *) echo "::warning::unknown documents mode '$mode'; using auto"; mode=auto ;;
+          esac
+          # The start of the run as noted above, not the time now, so a slow
+          # scrape cannot carry a due pass past the half hour.
+          now="${SCRAPE_STARTED_AT:-$(date -u +%FT%TZ)}"
+          hour="${now:11:2}"
+          minute="${now:14:2}"
+          list=false
+          case "$mode" in
+            always) list=true ;;
+            auto)
+              case "$hour" in
+                02|10|12|19) if [ "$minute" -lt 30 ]; then list=true; fi ;;
+              esac
+              ;;
+          esac
+          echo "documents=$mode, run started ${hour}:${minute} UTC: list=$list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+      # Bounded at 25 minutes (an honest pass takes 5 to 10): timeout(1) stops
+      # the sync and exits 124, which is treated as a partial run. The index
+      # is rewritten atomically after each bill, so what is on disk is
+      # consistent; it is committed, the run ends red, and the next pass
+      # resumes where this one stopped.
       - name: Sync documents (incremental)
         id: documents
+        if: steps.docgate.outputs.list == 'true'
         run: |
           rc=0
-          uv run python -m pipeline.jobs.sync_documents --all-live || rc=$?
+          timeout 1500 uv run python -m pipeline.jobs.sync_documents --all-live || rc=$?
+          if [ "$rc" = "124" ]; then
+            echo "::warning::The document sync was stopped after 25 minutes; what it had indexed is committed and the next full pass resumes."
+            rc=40
+          fi
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" != "0" ] && [ "$rc" != "40" ]; then exit "$rc"; fi
 

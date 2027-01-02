@@ -153,22 +153,59 @@ def test_scrape_monitor_step_fails_on_unexpected_exit_code():
     assert 'exit "$rc"' in run
 
 
+# The document step runs its job under coreutils timeout(1), which a GitHub
+# runner has and a bare macOS does not.
+needs_timeout = pytest.mark.skipif(shutil.which("timeout") is None, reason="timeout(1) not installed")
+
+DOCUMENT_STEP = "Sync documents (incremental)"
+
+
+def _run_scrape_job_step(tmp_path, step: str, uv_body: str, edit=lambda run: run):
+    """Runs the step's real shell (as Actions does, with -e) on a stub uv."""
+    uv = tmp_path / "uv"
+    uv.write_text(f"#!/bin/sh\n{uv_body}\n")
+    uv.chmod(0o755)
+    out = tmp_path / "out"
+    out.write_text("")
+    done = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", edit(_step_run(_load("scrape.yml"), "scrape", step))],
+        env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out)},
+        capture_output=True,
+        text=True,
+    )
+    return done, out.read_text()
+
+
 @pytest.mark.parametrize(
-    "step", ["Scrape live session (incremental)", "Sync documents (incremental)"]
+    "step",
+    ["Scrape live session (incremental)", pytest.param(DOCUMENT_STEP, marks=needs_timeout)],
 )
 @pytest.mark.parametrize("job_rc, step_rc", [(0, 0), (40, 0), (1, 1), (3, 3)])
 def test_scrape_steps_let_only_a_partial_run_through(tmp_path, step, job_rc, step_rc):
-    """Runs the step's real shell (as Actions does, with -e) on a stub uv."""
-    uv = tmp_path / "uv"
-    uv.write_text(f"#!/bin/sh\nexit {job_rc}\n")
-    uv.chmod(0o755)
-    out = tmp_path / "out"
-    done = subprocess.run(
-        ["bash", "-eo", "pipefail", "-c", _step_run(_load("scrape.yml"), "scrape", step)],
-        env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out)},
-    )
+    done, output = _run_scrape_job_step(tmp_path, step, f"exit {job_rc}")
     assert done.returncode == step_rc
-    assert out.read_text() == f"exit_code={job_rc}\n"
+    assert output == f"exit_code={job_rc}\n"
+
+
+@needs_timeout
+def test_document_sync_that_runs_out_of_time_is_a_partial_run(tmp_path):
+    """timeout(1) exits 124 when it had to stop the sync. That is a partial
+    run (40): what was indexed is committed and the last step turns the run
+    red. Any other exit code, 124 from the scrape step included, is still a
+    crash."""
+    done, output = _run_scrape_job_step(tmp_path, DOCUMENT_STEP, "exit 124")
+    assert (done.returncode, output) == (0, "exit_code=40\n")
+    assert "::warning::" in done.stdout
+    done, output = _run_scrape_job_step(tmp_path, "Scrape live session (incremental)", "exit 124")
+    assert (done.returncode, output) == (124, "exit_code=124\n")
+
+    # The limit for real, shortened from 25 minutes to one second.
+    run = _step_run(_load("scrape.yml"), "scrape", DOCUMENT_STEP)
+    assert run.count("timeout 1500 uv run") == 1
+    done, output = _run_scrape_job_step(
+        tmp_path, DOCUMENT_STEP, "sleep 30", lambda run: run.replace("timeout 1500", "timeout 1")
+    )
+    assert (done.returncode, output) == (0, "exit_code=40\n")
 
 
 def test_partial_scrape_is_committed_then_fails_the_run():
@@ -597,6 +634,7 @@ def test_data_workflows_refresh_the_readme_table_in_the_data_commit(name: str, j
 # uncommitted. Everything that only reports now comes after the push.
 
 COMMIT_STEP = "Commit and push data changes"
+GATE_STEP = "Decide whether this run lists documents"
 UNMATCHED_ISSUE_STEP = "Open/append pinned issue on new unmatched strings"
 PARTIAL_FAIL_STEP = "Fail the run if anything was left out"
 
@@ -611,6 +649,7 @@ def test_scrape_step_order():
     order = [
         "Note when upstream was read",
         "Scrape live session (incremental)",
+        GATE_STEP,
         "Sync documents (incremental)",
         "Refresh the README coverage table",
         COMMIT_STEP,
@@ -675,6 +714,156 @@ def test_every_job_has_a_timeout(name: str):
 )
 def test_job_timeouts(name: str, job: str, minutes: int):
     assert _load(name)["jobs"][job]["timeout-minutes"] == minutes
+
+
+def test_document_sync_limit_leaves_room_to_commit():
+    """The job timeout commits nothing, the document limit commits what is
+    there, so the second has to come well before the first."""
+    doc = _load("scrape.yml")
+    (seconds,) = re.findall(r"\btimeout (\d+) uv run", _step_run(doc, "scrape", DOCUMENT_STEP))
+    assert int(seconds) == 1500
+    assert int(seconds) <= doc["jobs"]["scrape"]["timeout-minutes"] * 60 / 2
+
+
+# --- the document gate -----------------------------------------------------
+
+
+def _document_gate(tmp_path, mode, started=None, stub_date=None) -> tuple[str, str]:
+    """Runs the gate step's shell. The clock is the run's start as an earlier
+    step noted it (SCRAPE_STARTED_AT), or failing that a stub `date`."""
+    out = tmp_path / "out"
+    out.write_text("")
+    env = {"PATH": os.environ["PATH"], "GITHUB_OUTPUT": str(out)}
+    if mode is not None:
+        env["DOCUMENTS"] = mode
+    if started is not None:
+        env["SCRAPE_STARTED_AT"] = started
+    if stub_date is not None:
+        date = tmp_path / "date"
+        date.write_text(f"#!/bin/sh\necho {stub_date}\n")
+        date.chmod(0o755)
+        env["PATH"] = f"{tmp_path}:{env['PATH']}"
+    done = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", _step_run(_load("scrape.yml"), "scrape", GATE_STEP)],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0, done.stderr  # it runs before the commit
+    return out.read_text(), done.stdout
+
+
+@pytest.mark.parametrize(
+    "mode, clock, lists",
+    [
+        ("auto", "02:10", True),
+        ("auto", "02:40", False),
+        ("auto", "12:17", True),  # the daily canary
+        ("auto", "13:00", False),
+        ("always", "13:00", True),
+        ("never", "02:10", False),
+        ("auto", "10:08", True),  # 08 is not read as octal
+        ("auto", "19:29", True),
+        ("auto", "19:30", False),
+        ("auto", "00:10", False),
+        ("auto", "20:00", False),
+        ("", "02:00", True),  # no input at all reads as auto
+        (None, "02:30", False),
+    ],
+)
+def test_document_gate(tmp_path, mode, clock, lists):
+    output, _ = _document_gate(tmp_path, mode, started=f"2027-01-04T{clock}:05Z")
+    assert output == f"list={'true' if lists else 'false'}\n"
+
+
+def test_document_gate_reads_the_clock_when_the_start_was_not_noted(tmp_path):
+    output, _ = _document_gate(tmp_path, "auto", stub_date="2027-01-04T02:10:00Z")
+    assert output == "list=true\n"
+    output, _ = _document_gate(tmp_path, "auto", stub_date="2027-01-04T02:40:00Z")
+    assert output == "list=false\n"
+    output, _ = _document_gate(tmp_path, "always", stub_date="2027-01-04T13:00:00Z")
+    assert output == "list=true\n"
+    output, _ = _document_gate(tmp_path, "never", stub_date="2027-01-04T02:10:00Z")
+    assert output == "list=false\n"
+
+
+def test_document_gate_never_fails_the_run_before_the_commit(tmp_path):
+    output, log = _document_gate(tmp_path, "sometimes", started="2027-01-04T02:10:00Z")
+    assert output == "list=true\n" and "::warning::" in log  # read as auto
+    output, _ = _document_gate(tmp_path, "auto", started="not a time")
+    assert output == "list=false\n"
+
+
+def test_document_gate_wiring():
+    doc = _load("scrape.yml")
+    choice = _triggers(doc)["workflow_dispatch"]["inputs"]["documents"]
+    assert (choice["type"], choice["default"]) == ("choice", "auto")
+    assert choice["options"] == ["auto", "always", "never"]
+    # The dispatcher sends no inputs, so the input cannot be required and its
+    # default has to be the gated mode.
+    assert choice["required"] is False
+    gate = _step(doc, "scrape", GATE_STEP)
+    assert gate["env"] == {"DOCUMENTS": "${{ github.event.inputs.documents }}"}
+    assert "if" not in gate
+    assert _step(doc, "scrape", DOCUMENT_STEP)["if"] == f"steps.{gate['id']}.outputs.list == 'true'"
+    # The clock the gate reads is noted before the scrape starts.
+    names = _scrape_steps()[1]
+    assert names.index("Note when upstream was read") < names.index(GATE_STEP)
+    assert "SCRAPE_STARTED_AT=" in _step_run(doc, "scrape", "Note when upstream was read")
+    # The decision stays out of the two job steps, whose shell is run as is
+    # by test_scrape_steps_let_only_a_partial_run_through.
+    for name in ("Scrape live session (incremental)", DOCUMENT_STEP):
+        assert "DOCUMENTS" not in _step_run(doc, "scrape", name)
+        assert "env" not in _step(doc, "scrape", name)
+
+
+def test_every_scrape_cadence_still_lists_documents(tmp_path):
+    """The gate's hours are tied to the dispatcher's table: whichever scrape
+    entry is enabled, a day of its runs must include a full listing, and no
+    entry may bring back a listing on every run (about 10,800 requests to the
+    state API each)."""
+    from datetime import UTC, datetime, timedelta
+
+    from pipeline.jobs import dispatch_workflows as dw
+
+    crons = {j.cron for j in dw.load_schedule().jobs if j.workflow == "scrape.yml"}
+    assert crons
+    monday = datetime(2027, 1, 4, tzinfo=UTC)
+    # The table as committed, plus the round-the-clock half-hourly cadence
+    # whether or not the table carries it yet.
+    for cron in sorted(crons | {"*/30 * * * *"}):
+        spec = dw.parse_cron(cron)
+        fired = [
+            when
+            for when in (monday + timedelta(minutes=m) for m in range(24 * 60))
+            if spec.matches(when)
+        ]
+        assert fired, cron
+        passes = [
+            when
+            for when in fired
+            # A dispatched run starts a minute or so after its slot.
+            if _document_gate(tmp_path, "auto", started=f"{when + timedelta(seconds=75):%FT%TZ}")[0]
+            == "list=true\n"
+        ]
+        assert 1 <= len(passes) <= 4, f"{cron}: {len(passes)} document listings a day"
+
+
+def test_a_stopped_document_sync_cannot_commit_its_temp_file():
+    """sync_documents writes `.NAME.tmp-PID` beside a file and renames it.
+    The time limit can stop it between the two, and the commit step then
+    runs `git add data/`."""
+    root = WORKFLOWS.parents[1]
+    if shutil.which("git") is None or not (root / ".git").exists():
+        pytest.skip("not a git checkout")
+    leftovers = ["data/raw/20271/.documents-index.json.tmp-4242", "data/.sessions.json.tmp-4242"]
+    done = subprocess.run(
+        ["git", "check-ignore", *leftovers], cwd=root, capture_output=True, text=True
+    )
+    assert done.stdout.split() == leftovers
+    kept = ["data/raw/20271/documents-index.json", "data/sessions.json"]
+    done = subprocess.run(["git", "check-ignore", *kept], cwd=root, capture_output=True, text=True)
+    assert done.stdout.split() == []
 
 
 # --- scrape.yml: alert issues ------------------------------------------------
