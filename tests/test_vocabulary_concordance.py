@@ -6,12 +6,14 @@ committed 2025 data.
    by bill, for status and progress.
 2. Action-level concordance: where the Legislature's ``result`` says an
    outcome and our resolved key says the opposite, the set of such rows
-   equals the accepted list (the two #44 corrections plus MTFP's own
+   equals the accepted list (the #44 and #11 corrections plus MTFP's own
    semantics), no more and no fewer.
 3. Bill-level concordance: our status and the stage of the bill's last
    staged action agree through pipeline/config/status_stage_concordance.json,
    except the listed bills.
-4. The corrections fire exactly as often as the inverted rows exist.
+4. The corrections fire exactly as often as the inverted and contradicted
+   rows exist, and the six 2025 rows upstream rewrote over a carried vote
+   (2027-01-01) resolve to what the roll call and the next step say.
 
 The expected lists live in tests/fixtures/oracle/expected_differences.json,
 as data, so a change to them is visible in the diff of the PR that makes it.
@@ -120,6 +122,46 @@ def test_corrections_fire_exactly_as_often_as_the_inverted_rows(derived, expecte
             for k, v in expected["action_level"]["corrections"].items()}
     got = {k: {"applied": c["applied"], "not_applied": c["not_applied"], "review": c["review"]} for k, c in seen.items()}
     assert got == want
+
+
+def test_contradicted_2025_rows_follow_the_bill(derived):
+    """The six third readings upstream recorded as failed on 2027-01-01 although
+    the vote carried and the bill went on, by action id, and one of the eleven
+    it corrected rightly. If upstream repairs a row its correction record
+    goes away and this fails: retire the pin with the expected-differences
+    entry."""
+    want = {
+        ("SB 20", 37690): "3rd Reading Passed",
+        ("SB 260", 69501): "3rd Reading Passed",
+        ("SB 286", 44722): "3rd Reading Passed",
+        ("HB 39", 37694): "3rd Reading Concurred",
+        ("HB 231", 83966): "3rd Reading Concurred",
+        ("HB 575", 85049): "3rd Reading Concurred",
+    }
+    for (bill_key, action_id), key in want.items():
+        ca = next(c for c in derived[bill_key].classified_actions if c.action.id == action_id)
+        assert (ca.key, ca.legacy_key) == (key, key), (bill_key, action_id)
+        assert ca.action.result in ("BILL_NOT_PASSED", "BILL_NOT_CONCURRED")  # upstream's value stays on the row
+        assert ca.correction["applied"] is True and ca.correction["review"] is False, (bill_key, ca.correction)
+        assert ca.correction["upstream_result"] == ca.action.result and ca.correction["issue"] == "#11"
+        assert ca.correction["evidence"].startswith("attached floor vote carried 25-")
+        assert "; followed by '" in ca.correction["evidence"]
+    # HB 231's first vote was a 25-25 tie, reconsidered: a genuine failure.
+    tie = next(c for c in derived["HB 231"].classified_actions if c.action.id == 83171)
+    assert tie.key == "3rd Reading Failed" and tie.flags.get("failed")
+    assert tie.correction["applied"] is False and tie.correction["review"] is False
+
+    def steps(bill_key: str) -> dict[str, str]:
+        return {p["step"]: p["status"] for p in derived[bill_key].progress}
+
+    # The bills end where they really ended: five became law, and SB 20
+    # passed the Senate and died in the House.
+    for bill_key in ("SB 260", "SB 286", "HB 39", "HB 231", "HB 575"):
+        assert derived[bill_key].status["status_key"] == "Became Law", bill_key
+        assert steps(bill_key)["governor"] == "passed", bill_key
+        assert steps(bill_key)["first chamber"] == steps(bill_key)["second chamber"] == "passed", bill_key
+    assert steps("SB 20")["first chamber"] == "passed" and steps("SB 20")["second chamber"] == "blocked"
+    assert derived["SB 20"].status["status_key"] != "Became Law"
 
 
 def test_action_level_disagreements_equal_the_accepted_list(derived, expected):

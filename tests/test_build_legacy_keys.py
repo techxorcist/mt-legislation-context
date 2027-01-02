@@ -41,7 +41,14 @@ def test_read_actions_keys_house_and_category(tmp_path):
     assert rows[3] == {"key": "Whatever", "result": "BILL_PASSED", "house": "first", "category": None}
 
 
-def test_join_and_build_table_take_unique_pairs_and_majority_categories():
+@pytest.fixture
+def no_manual_pairs(monkeypatch):
+    """The join tests below feed synthetic pairs and assert the whole table;
+    the module's own MANUAL_PAIRS would be appended to it, so they run without."""
+    monkeypatch.setattr(blk, "MANUAL_PAIRS", {})
+
+
+def test_join_and_build_table_take_unique_pairs_and_majority_categories(no_manual_pairs):
     old = {
         1: {"key": "First Reading", "result": None, "house": "first", "category": "In First House--Introduced"},
         2: {"key": "First Reading", "result": None, "house": "second", "category": "Transmitted to Second House"},
@@ -60,7 +67,7 @@ def test_join_and_build_table_take_unique_pairs_and_majority_categories():
     }
 
 
-def test_build_table_refuses_unresolved_ambiguity_and_unknown_keys():
+def test_build_table_refuses_unresolved_ambiguity_and_unknown_keys(no_manual_pairs):
     pairs = {("2nd Reading", "BILL_NOT_PASSED"): Counter({"2nd Reading Not Passed": 2, "2nd Reading Pass Motion Failed": 1})}
     table = blk.build_table({"pairs": pairs, "categories": {}}, load_actions())
     entry = table["pairs"]["2nd Reading|BILL_NOT_PASSED"]
@@ -105,11 +112,61 @@ def test_committed_table_is_consistent_with_the_other_configs():
     ids = {c["id"] for c in table["corrections"]}
     assert {p["correction"] for p in table["pairs"].values() if "correction" in p} == ids
     for c in table["corrections"]:
-        assert c["corrected_key"] in keys and c["fallback_key"] in keys and c["issue"] == "#44"
+        assert c["corrected_key"] in keys and c["fallback_key"] in keys and c["issue"] in {"#44", "#11"}
     for key, by_house in table["categories"].items():
         assert key in keys, key
         assert set(by_house) <= {"first", "second"}
         assert set(by_house.values()) <= statuses, key
+
+
+def test_module_constants_match_the_committed_table():
+    """The table is generated; until the oracle tree can be read again it is
+    edited by hand to what the generator would emit. The parts that come
+    straight from this module's constants must then agree exactly, so a
+    later regeneration cannot silently change what the classifier reads."""
+    table = load_legacy_keys()
+    assert table["corrections"] == blk.CORRECTIONS
+    for (name, result), (key, reason) in blk.MANUAL_PAIRS.items():
+        assert table["pairs"][blk.pair_id(name, result)] == {
+            "name": name, "result": result, "count": 0, "legacy_key": key, "manual": True, "resolution": reason}
+    assert {pid for pid, p in table["pairs"].items() if p.get("manual")} == {blk.pair_id(*k) for k in blk.MANUAL_PAIRS}
+    for pid, p in table["pairs"].items():
+        if "alternatives" in p:
+            assert blk.RESOLUTIONS[(p["name"], p["result"])] == (p["legacy_key"], p["resolution"]), pid
+            assert sum(p["alternatives"].values()) == p["count"], pid
+    assert table["provenance"]["pairs"] == len(table["pairs"])
+    assert table["provenance"]["ambiguous_pairs"] == sum(1 for p in table["pairs"].values() if "alternatives" in p)
+
+
+def test_build_keeps_the_recorded_oracle_commit_when_the_tag_is_gone(tmp_path, monkeypatch):
+    """The oracle tag is not in this repository, so `git rev-parse` on it
+    fails; the build must still run from --oracle-dir and keep naming the
+    commit the committed table records."""
+    real = blk._git_rev
+
+    def git_rev(ref: str) -> str:
+        if ref == blk.ORACLE_TAG:
+            raise subprocess.CalledProcessError(128, ["git", "rev-parse", ref])
+        return real(ref)
+
+    monkeypatch.setattr(blk, "_git_rev", git_rev)
+    bill = {"key": "HB 1", "actions": [{"id": 1, "description": "(H) First Reading", "chamber": "HOUSE",
+                                         "progress_category": "In First House--Introduced"}]}
+    new = {"key": "HB 1", "actions": [{"id": 1, "description": "(H) 1st Reading", "chamber": "HOUSE"}]}
+    (tmp_path / "old").mkdir()
+    (tmp_path / "new").mkdir()
+    _bills_dir(tmp_path / "old", "bills", [bill])
+    _bills_dir(tmp_path / "new", "bills", [new])
+    doc = blk.build(tmp_path / "old", tmp_path / "new")
+    committed = load_legacy_keys()["provenance"]
+    assert doc["provenance"]["oracle"] == blk.ORACLE_TAG
+    assert doc["provenance"]["oracle_commit"] == committed["oracle_commit"] == "371c4eaf"
+    assert doc["pairs"]["1st Reading|"]["legacy_key"] == "First Reading"
+
+    # With no committed table to fall back on, the original error stands.
+    monkeypatch.setattr(blk, "TABLE_PATH", tmp_path / "missing.json")
+    with pytest.raises(subprocess.CalledProcessError):
+        blk.build(tmp_path / "old", tmp_path / "new")
 
 
 def _tag_reachable() -> bool:

@@ -262,7 +262,10 @@ Two sanctioned outcomes, both a reviewed commit:
 The gate test (`tests/test_unmatched_gate.py`) enforces per-plane rates: **live
 < 2%** (strict), **archive < 5%** (historical drafting vocabulary is legitimately
 unmatched; see that file's docstring). If a live-session string pushes the live
-rate up, prefer outcome 1.
+rate up, prefer outcome 1. The same file holds the live plane to **zero**
+unresolved rows (`test_live_plane_has_no_unmatched_pair`); its failure message
+names each `(name|result)` pair and the bills that carry it. A live-plane row
+is therefore cleared by outcome 1 or outcome 3 below, not by the baseline.
 
 **The August 2026 vocabulary.** Since August 2026 the live API serves a short
 name plus a `result` enum ("3rd Reading" + `BILL_PASSED`) where it used to
@@ -279,22 +282,51 @@ be a third thing:
    with the reason, regenerate (`uv run python -m pipeline.jobs.build_legacy_keys`;
    the table marks the row `"manual": true`), run the tests, commit. Never
    hand-edit the table. If the pair stands for a key that does not exist,
-   that is outcome 1 first.
+   that is outcome 1 first. (The generator reads the July 2025 tree from a
+   git tag this repository does not hold. Until it can run without it, make
+   the `MANUAL_PAIRS` edit and add the identical entry to the table by hand
+   in the same commit, at the end of `pairs` with `"count": 0` and
+   `"manual": true`; `tests/test_build_legacy_keys.py` fails if the two
+   disagree.)
 
-The table also carries two corrections for the inverted rows of the August
-table (issue #44). Each decides per row on evidence and records the decision
-on the row (`actions.correction` in the database, `correction` in
-`get_bill_actions`). A row the guard could not decide is marked
-`review: true`; nothing opens an issue for those yet, so during the session
-check for them after a scrape:
+> **Do not baseline a name that carries a result.** The monitor's baseline
+> is keyed by the cleaned name alone. Closing an unmatched-strings issue for
+> a new pair such as `3rd Reading|BILL_NOT_CONCURRED` (the 2027-01-01 case,
+> this repository's issue #11) by adding `3rd Reading` to `unmatched-baseline.json` would mute
+> every future unseen `3rd Reading` result, while the rows stay unclassified
+> and the bills' statuses stop moving. Add the pair (outcome 3).
+
+The table also carries four corrections. Two are for the inverted rows of
+the August table (issue #44 of the earlier tracker). Two are for negative
+third readings (`3rd Reading` + `BILL_NOT_CONCURRED` or `BILL_NOT_PASSED`,
+this repository's issue #11): on
+2027-01-01 upstream rewrote 17 third-reading results of 2025 to the negative
+form, and six of those votes had carried and the bill had gone on. The guard
+(`floor-vote-carried-and-bill-proceeded`) overrides upstream only when the
+attached floor vote carried **and** a transmittal, return or enrolling row
+follows before any later third reading or reconsideration; otherwise the row
+keeps upstream's meaning (`3rd Reading Failed`). Each correction decides per
+row on evidence and records the decision on the row (`actions.correction` in
+the database, `correction` in `get_bill_actions`); the upstream `result`
+stays on the row unchanged. A row the guard could not decide is marked
+`review: true`. For a third reading that means one of: the vote carried on a
+simple-majority bill but nothing has followed yet (in session this is the
+window between the vote and the transmittal, during which the bill reads
+'Probably Dead'; in 2025 the next row was dated the same day for four of
+the six bills, the next day for HB 575 and two days later for SB 20), or a
+transmittal follows a vote that failed or has no roll call attached. Nothing opens an issue for review rows yet, so during
+the session check for them after a scrape:
 
 ```sh
 sqlite3 data/db/mt_legislation.db "select bill_key, action_id, date, description, result, correction from actions where json_extract(correction,'$.review') = 1"
 ```
 
-If Legislative Services fix the two rows upstream, the corrections stop
+If Legislative Services fix the rows upstream, the corrections stop
 applying and `tests/test_vocabulary_concordance.py` fails on its counts;
-retire the correction and the expected-differences entry together.
+update the expected-differences entry in the same change, and retire a
+correction only when its pair can no longer be wrong (the negative
+third-reading pairs stay: they are also the plain mapping for every genuine
+failed third reading).
 
 > **Plane caveat when vetting a hit.** The baseline is plane-blind: a string
 > baselined from *archive* vocabulary will silently mask that same string when it
