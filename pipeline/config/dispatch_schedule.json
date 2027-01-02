@@ -63,8 +63,8 @@
     },
     {
       "workflow": "test.yml",
-      "cron": "23 14 * * 1",
-      "note": "weekly full suite plus DB build against the committed corpus"
+      "cron": "23 14 * * *",
+      "note": "daily full suite plus DB build against the committed corpus, so a data commit that breaks either is seen within a day; set back to weekly (23 14 * * 1) at sine die"
     }
   ]
 }
