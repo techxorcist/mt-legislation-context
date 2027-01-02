@@ -583,6 +583,72 @@ def test_issue_lookup_ignores_an_issue_opened_by_someone_else(tmp_path):
     assert done.stdout.split() == ["9"]
 
 
+_SPEC_DRIFT_STEP = "Commit to a spec-drift branch and open or update the PR"
+
+
+def _spec_drift_pr_program(run: str) -> str:
+    (lookup,) = re.findall(r"EXISTING=\$\(gh pr list.*?\)\n", run, flags=re.S)
+    assert '--head "$BRANCH" --state open --limit 100' in lookup
+    assert "--json number,isCrossRepository,author" in lookup
+    (program,) = re.findall(r"--jq '(.*?)'\)", lookup)
+    return program
+
+
+def test_spec_drift_pr_lookup_takes_only_the_bots_same_repo_pr():
+    # `gh pr list --head spec-drift` also returns a fork's branch of that
+    # name. Adopting it would retitle a stranger's PR as the drift report and
+    # skip opening the real one.
+    run = _step_run(_load("spec-watch.yml"), "watch", _SPEC_DRIFT_STEP)
+    program = _spec_drift_pr_program(run)
+    assert ".isCrossRepository == false" in program
+    assert '.author.login == "app/github-actions"' in program
+    if shutil.which("jq") is None:
+        pytest.skip("jq not installed")
+
+    def chosen(prs: list[dict]) -> list[str]:
+        done = subprocess.run(
+            ["jq", "-r", program], input=json.dumps(prs), capture_output=True, text=True, check=True
+        )
+        return done.stdout.split()
+
+    fork = {"number": 7, "isCrossRepository": True, "author": {"login": "stranger"}}
+    fork_as_bot = {"number": 8, "isCrossRepository": True, "author": {"login": "app/github-actions"}}
+    same_repo_stranger = {"number": 9, "isCrossRepository": False, "author": {"login": "stranger"}}
+    ours = {"number": 11, "isCrossRepository": False, "author": {"login": "app/github-actions"}}
+    assert chosen([fork, fork_as_bot, same_repo_stranger, ours]) == ["11"]
+    assert chosen([fork]) == []
+    assert chosen([fork_as_bot, same_repo_stranger]) == []
+    assert chosen([]) == []
+
+
+def test_spec_watch_fetch_of_a_missing_branch_is_not_fatal():
+    # The repository deletes a branch when its PR merges. Under `set -e` a
+    # bare `git fetch origin spec-drift` would then fail the run; as an `if`
+    # condition it falls through to rebuilding the branch.
+    run = _step_run(_load("spec-watch.yml"), "watch", _SPEC_DRIFT_STEP)
+    assert 'if [ -n "$EXISTING" ] && git fetch -q --depth=1 origin "$BRANCH"; then' in run
+    assert len(re.findall(r"\bgit fetch\b", run)) == 1
+
+
+def test_spec_watch_commits_as_the_actions_bot():
+    # A made-up name's users.noreply address can be registered by anyone, who
+    # would then be shown as the author of these commits.
+    run = _step_run(_load("spec-watch.yml"), "watch", _SPEC_DRIFT_STEP)
+    assert 'git config user.name "github-actions[bot]"' in run
+    assert (
+        'git config user.email "41898282+github-actions[bot]@users.noreply.github.com"' in run
+    )
+    assert "mt-leg-bot" not in run
+
+
+def test_spec_watch_does_not_restore_a_dependency_cache():
+    # Same reasoning as the tag-pushing workflow below: this job holds
+    # contents: write and pull-requests: write.
+    doc = _load("spec-watch.yml")
+    (setup,) = [s for s in _all_steps(doc) if "setup-uv" in (s.get("uses") or "")]
+    assert setup["with"]["enable-cache"] is False
+
+
 def test_dependabot_proposes_updates_for_the_pinned_actions():
     # Pinning to commit ids is only safe with something watching for releases.
     doc = yaml.safe_load((WORKFLOWS.parent / "dependabot.yml").read_text())

@@ -53,7 +53,9 @@ jobs:
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          enable-cache: true
+          # This job holds a write token; a dependency cache shared with
+          # other workflows is one more thing that could be poisoned.
+          enable-cache: false
           python-version: "3.12"
 
       - name: Install dependencies
@@ -92,17 +94,27 @@ jobs:
           # One drift PR at a time. If it is open and its branch already has
           # these documents, this run found nothing new. CHANGELOG.md is left
           # out of the comparison because its entry is dated by the run.
-          EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$EXISTING" ]; then
-            git fetch -q --depth=1 origin "$BRANCH"
+          #
+          # Only this workflow's own PR is adopted: --head matches a fork's
+          # branch of the same name too, and editing a stranger's PR would
+          # put our title and body on their code and leave the real drift
+          # without a PR.
+          EXISTING=$(gh pr list --head "$BRANCH" --state open --limit 100 \
+            --json number,isCrossRepository,author \
+            --jq '[.[] | select(.isCrossRepository == false and .author.login == "app/github-actions")][0].number // empty')
+          # The branch is deleted when its PR merges, so a failed fetch means
+          # "rebuild it", not a failed run.
+          if [ -n "$EXISTING" ] && git fetch -q --depth=1 origin "$BRANCH"; then
             if git diff --quiet FETCH_HEAD -- "${VENDORED[@]}"; then
               echo "PR #$EXISTING already carries these documents; nothing new upstream."
               exit 0
             fi
           fi
 
-          git config user.name "mt-leg-bot"
-          git config user.email "mt-leg-bot@users.noreply.github.com"
+          # The Actions bot's own identity: its noreply address belongs to
+          # an account nobody else can register.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add docs/openapi docs/API-REFERENCE.md
           # Build the commit message in a file: a multi-line -m inside this
