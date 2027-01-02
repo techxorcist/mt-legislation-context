@@ -67,8 +67,11 @@ jobs:
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
 
+      # Same condition as scrape.yml: always() so a failed push does not hide
+      # it, and `!= ''` so a backfill that crashed before the refresh ran is
+      # not reported as a README problem.
       - name: Fail the run if the README table could not be refreshed
-        if: steps.readme.outputs.exit_code != '0'
+        if: always() && steps.readme.outputs.exit_code != '0' && steps.readme.outputs.exit_code != ''
         run: |
           echo "::error::The README coverage table was not refreshed (see that step). Data was committed as usual. Restore the coverage-table markers in README.md, then run: uv run python -m pipeline.monitor.coverage_table --write-readme"
           exit 1

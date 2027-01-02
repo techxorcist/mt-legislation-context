@@ -88,58 +88,10 @@ jobs:
           uv run python -m pipeline.monitor.coverage_table --write-readme || rc=$?
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
 
-      - name: Unmatched-action monitor
-        id: monitor
-        env:
-          INJECT: ${{ github.event.inputs.inject_test_action }}
-        run: |
-          set +e
-          ARGS=(--format json)
-          if [ -n "$INJECT" ]; then
-            ARGS+=(--inject-test-action "$INJECT")
-          fi
-          uv run python -m pipeline.monitor.report "${ARGS[@]}" > monitor.json
-          rc=$?
-          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
-          cat monitor.json
-          # Only 0 (clean) and 20 (new unmatched -> issue step) are expected.
-          # Anything else is a monitor crash and MUST fail the job — otherwise
-          # the alert channel goes dark silently.
-          if [ "$rc" != "0" ] && [ "$rc" != "20" ]; then
-            echo "monitor crashed with unexpected exit code $rc" >&2
-            exit "$rc"
-          fi
-
-      - name: Open/append pinned issue on new unmatched strings
-        if: steps.monitor.outputs.exit_code == '20'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TITLE="Unmatched action strings"
-          BODY_FILE=issue-body.md
-          {
-            echo "The unmatched-action monitor found action descriptions not in the"
-            echo "committed baseline (\`pipeline/monitor/unmatched-baseline.json\`)."
-            echo ""
-            echo "New strings:"
-            echo ""
-            echo '```json'
-            uv run python -c "import json,sys; d=json.load(open('monitor.json')); print(json.dumps(d['new'], indent=2))"
-            echo '```'
-            echo ""
-            echo "Totals: $(uv run python -c "import json; d=json.load(open('monitor.json')); print(f\"{d['total_unmatched']}/{d['total_actions']} actions unmatched ({d['rate']*100:.4f}%)\")")"
-            echo ""
-            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
-          } > "$BODY_FILE"
-
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
-            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
-          else
-            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
-          fi
-
+      # Everything from here to the end reports on data that is already on
+      # main. None of it may run before this step: an alert that could not be
+      # posted, or a monitor that crashed, used to end the run with the
+      # scrape uncommitted. Those failures still turn the run red.
       - name: Commit and push data changes
         id: commit
         run: |
@@ -168,6 +120,29 @@ jobs:
         run: |
           git fetch --tags origin
           uv run python -m pipeline.jobs.junction_tag data --commit "${{ steps.commit.outputs.sha }}"
+
+      - name: Unmatched-action monitor
+        id: monitor
+        env:
+          INJECT: ${{ github.event.inputs.inject_test_action }}
+        run: |
+          set +e
+          ARGS=(--format json)
+          if [ -n "$INJECT" ]; then
+            ARGS+=(--inject-test-action "$INJECT")
+          fi
+          uv run python -m pipeline.monitor.report "${ARGS[@]}" > monitor.json
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          cat monitor.json
+          # Only 0 (clean) and 20 (new unmatched -> issue step) are expected.
+          # Anything else is a monitor crash and MUST fail the job — otherwise
+          # the alert channel goes dark silently. The data is already pushed;
+          # the fail steps below still run.
+          if [ "$rc" != "0" ] && [ "$rc" != "20" ]; then
+            echo "monitor crashed with unexpected exit code $rc" >&2
+            exit "$rc"
+          fi
 
       # Tell the server upstream matched this data tree as of the scrape
       # (mcp_server.freshness -> _meta.upstream_checked_at). A run that
@@ -200,8 +175,41 @@ jobs:
       # build-db.yml builds the DB for the new commit, publishes it, and pings
       # the server only once the artifact is there to download (issue #4).
 
+      - name: Open/append pinned issue on new unmatched strings
+        if: steps.monitor.outputs.exit_code == '20'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Unmatched action strings"
+          BODY_FILE=issue-body.md
+          {
+            echo "The unmatched-action monitor found action descriptions not in the"
+            echo "committed baseline (\`pipeline/monitor/unmatched-baseline.json\`)."
+            echo ""
+            echo "New strings:"
+            echo ""
+            echo '```json'
+            uv run python -c "import json,sys; d=json.load(open('monitor.json')); print(json.dumps(d['new'], indent=2))"
+            echo '```'
+            echo ""
+            echo "Totals: $(uv run python -c "import json; d=json.load(open('monitor.json')); print(f\"{d['total_unmatched']}/{d['total_actions']} actions unmatched ({d['rate']*100:.4f}%)\")")"
+            echo ""
+            echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > "$BODY_FILE"
+
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+
+      # The fail steps. Each carries always() so that one failure, or a failed
+      # alert step above, does not hide another; the `!= ''` keeps a step that
+      # never ran from counting as a failure.
       - name: Fail the run if the README table could not be refreshed
-        if: steps.readme.outputs.exit_code != '0'
+        if: always() && steps.readme.outputs.exit_code != '0' && steps.readme.outputs.exit_code != ''
         run: |
           echo "::error::The README coverage table was not refreshed (see that step). Data was committed as usual. Restore the coverage-table markers in README.md, then run: uv run python -m pipeline.monitor.coverage_table --write-readme"
           exit 1

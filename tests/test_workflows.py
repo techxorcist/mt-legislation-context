@@ -580,8 +580,76 @@ def test_data_workflows_refresh_the_readme_table_in_the_data_commit(name: str, j
     assert 'echo "exit_code=$rc"' in steps[refresh]["run"]
     assert "git add data/ README.md" in steps[commit]["run"]
     assert "if" not in steps[commit]
-    assert steps[fail]["if"] == "steps.readme.outputs.exit_code != '0'"
+    # always(): in scrape.yml alerting steps now sit between the commit and
+    # this one, and a failure there must not hide it. `!= ''`: with always()
+    # the step is also reached when the job crashed before the refresh ran.
+    assert steps[fail]["if"] == (
+        "always() && steps.readme.outputs.exit_code != '0' "
+        "&& steps.readme.outputs.exit_code != ''"
+    )
     assert "exit 1" in steps[fail]["run"]
+
+
+# --- scrape.yml: commit first, alert afterwards ----------------------------
+# The data commit used to come after the monitor and the issue step, so a
+# failed `gh issue comment` or a monitor crash ended the run with the scrape
+# uncommitted. Everything that only reports now comes after the push.
+
+COMMIT_STEP = "Commit and push data changes"
+UNMATCHED_ISSUE_STEP = "Open/append pinned issue on new unmatched strings"
+PARTIAL_FAIL_STEP = "Fail the run if anything was left out"
+
+
+def _scrape_steps() -> tuple[list[dict], list[str]]:
+    steps = _load("scrape.yml")["jobs"]["scrape"]["steps"]
+    return steps, [s.get("name", "") for s in steps]
+
+
+def test_scrape_step_order():
+    _, names = _scrape_steps()
+    order = [
+        "Note when upstream was read",
+        "Scrape live session (incremental)",
+        "Sync documents (incremental)",
+        "Refresh the README coverage table",
+        COMMIT_STEP,
+        "Place a junction tag if this data commit is one",
+        "Unmatched-action monitor",
+        "Report the upstream check to the MCP server",
+        UNMATCHED_ISSUE_STEP,
+        "Fail the run if the README table could not be refreshed",
+        PARTIAL_FAIL_STEP,
+    ]
+    # Relative order, so a step added later does not have to edit this list.
+    assert [n for n in names if n in order] == order
+    assert names[-1] == PARTIAL_FAIL_STEP
+
+
+def test_scrape_commits_before_anything_that_alerts():
+    steps, names = _scrape_steps()
+    commit = names.index(COMMIT_STEP)
+    assert "if" not in steps[commit]
+    for position, step in enumerate(steps):
+        run = step.get("run") or ""
+        alerts = "gh issue" in run or "pipeline.monitor.report" in run or "pytest" in run
+        if alerts or step.get("name", "").startswith("Fail the run"):
+            assert position > commit, f"{step['name']!r} can fail the job before the data is pushed"
+    # What runs from the scrape to the commit records its result instead of
+    # failing (the two job steps stop only on a crash).
+    for step in steps[names.index("Scrape live session (incremental)") : commit]:
+        assert "GITHUB_OUTPUT" in step["run"], step["name"]
+
+
+def test_scrape_fail_steps_survive_a_failed_alert_step():
+    """A failed issue comment or a monitor crash is itself a red run, and
+    must not skip the steps that report what else went wrong."""
+    steps, _ = _scrape_steps()
+    fails = [s for s in steps if s.get("name", "").startswith("Fail the run")]
+    assert len(fails) == 2
+    assert steps[-2:] == fails
+    for step in fails:
+        assert step["if"].startswith("always() && "), step["name"]
+        assert "exit 1" in step["run"]
 
 
 # --- job timeouts ----------------------------------------------------------
