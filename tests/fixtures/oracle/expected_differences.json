@@ -10,14 +10,22 @@
     "_comment": [
       "Rows where the upstream `result` is a negative outcome but the MTFP key",
       "we resolved to carries no `failed` flag, or the reverse. Keyed by",
-      "'resolved key|result'. The two correction rows are the #44 inversions;",
-      "the rest are MTFP semantics: not concurring in the other chamber's",
+      "'resolved key|result'. The first two correction rows are the #44",
+      "inversions. On 2027-01-01 upstream rewrote 17 third-reading results to",
+      "the negative form: 11 of the 14 inverted BILL_CONCURRED rows (failed",
+      "votes, now recorded as such, so they no longer disagree and the #44",
+      "count falls from 14 to 3), and 6 rows whose vote had carried and whose",
+      "bill went on (this repository's issue #11: the two 'contradicted'",
+      "corrections, 3 rows each).",
+      "The rest are MTFP semantics: not concurring in the other chamber's",
       "amendments sends a bill to conference, it does not kill it, so MTFP",
       "never flagged those keys as failed."
     ],
     "corrections": {
       "committee-report-inverted": {"applied": 273, "not_applied": 0, "review": 0},
-      "third-reading-inverted": {"applied": 14, "not_applied": 888, "review": 0}
+      "third-reading-inverted": {"applied": 3, "not_applied": 885, "review": 0},
+      "third-reading-not-concurred-contradicted": {"applied": 3, "not_applied": 11, "review": 0},
+      "third-reading-not-passed-contradicted": {"applied": 3, "not_applied": 21, "review": 0}
     },
     "accepted": {
       "Committee Report--Bill Concurred as Amended|BILL_NOT_CONCURRED_AS_AMENDED": {
@@ -25,8 +33,16 @@
         "reason": "#44 correction applied: the upstream row is inverted; every instance follows an affirmative executive action"
       },
       "3rd Reading Failed|BILL_CONCURRED": {
-        "count": 14,
-        "reason": "#44 correction applied: the attached floor vote failed"
+        "count": 3,
+        "reason": "#44 correction applied: the attached floor vote failed. SB 15, SB 150 and SB 535 (House votes) are still inverted upstream; the other 11 of the original 14 were corrected to BILL_NOT_CONCURRED on 2027-01-01 and now agree"
+      },
+      "3rd Reading Concurred|BILL_NOT_CONCURRED": {
+        "count": 3,
+        "reason": "#11 correction applied: upstream's 2027-01-01 edit recorded BILL_NOT_CONCURRED on HB 39 (25-23), HB 231 (second vote, 25-24) and HB 575 (25-24); each vote carried and the bill was returned to the House or sent to enrolling, and all three became law"
+      },
+      "3rd Reading Passed|BILL_NOT_PASSED": {
+        "count": 3,
+        "reason": "#11 correction applied: upstream's 2027-01-01 edit recorded BILL_NOT_PASSED on SB 20 (25-23), SB 260 (25-23) and SB 286 (25-24); each vote carried and the bill was transmitted to the House"
       },
       "2nd Reading Senate Amendments Not Concurred|BILL_NOT_CONCURRED_AS_AMENDED": {
         "count": 10,

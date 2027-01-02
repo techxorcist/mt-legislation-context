@@ -12,7 +12,7 @@ Each ``load_*()`` function reads its JSON file from this package's directory
   semantics, including string-or-list ``prefix`` values).
 - ``legacy_keys.json`` — generated: (new cleaned name, result) -> the
   ``actions.json`` key it stood for in 2025, plus the progress category per
-  (old key, house) and the two #44 corrections. Regenerate with
+  (old key, house) and the corrections (#44, #11). Regenerate with
   ``pipeline.jobs.build_legacy_keys``; never hand-edit.
 """
 

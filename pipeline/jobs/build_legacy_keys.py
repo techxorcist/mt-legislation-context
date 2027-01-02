@@ -19,8 +19,10 @@ Both carry the API's action ids, so the join is exact. Every pair that maps
 to one old key is taken as is. Pairs that map to several old keys are
 resolved here, by name, with a reason (``RESOLUTIONS``); an unresolved
 ambiguity stops the build so a new one cannot slip through silently. Two
-pairs are the inverted rows of the August table (issue #44); the table marks
-them as corrections and the classifier applies the guard.
+pairs are the inverted rows of the August table (issue #44), and two are the
+negative third readings upstream wrote over carried votes on 2027-01-01
+(this repository's issue #11); the table marks them as corrections and the
+classifier applies the guard.
 
 The table also carries the progress category per ``(old key, house)``, where
 house is "first" or "second" by comparing the action's chamber with the
@@ -111,7 +113,22 @@ RESOLUTIONS: dict[tuple[str, str | None], tuple[str, str]] = {
     ),
     ("3rd Reading", "BILL_CONCURRED"): (
         "3rd Reading Concurred",
-        "inverted row (#44): 14 rows on failed votes carried BILL_CONCURRED",
+        "inverted row (#44): rows on failed votes carried BILL_CONCURRED; upstream "
+        "corrected 11 of the 14 on 2027-01-01 and 3 remain",
+    ),
+    # Upstream's correction of 2027-01-01 (#11) rewrote 17 third-reading
+    # results to the negative form. Most were failed votes; six had carried
+    # and the bill had gone on. The majority old key is what the pair means,
+    # and the classifier's guard picks out the contradicted rows.
+    ("3rd Reading", "BILL_NOT_CONCURRED"): (
+        "3rd Reading Failed",
+        "upstream correction of 2027-01-01: 11 rows are failed votes; 3 carried and "
+        "the bill proceeded (guarded correction)",
+    ),
+    ("3rd Reading", "BILL_NOT_PASSED"): (
+        "3rd Reading Failed",
+        "21 failed votes; 3 rows flipped upstream on 2027-01-01 carried and were "
+        "transmitted (guarded correction)",
     ),
 }
 
@@ -120,7 +137,27 @@ RESOLUTIONS: dict[tuple[str, str | None], tuple[str, str]] = {
 # (RUNBOOK-2027 section 4). Each maps to an existing actions.json key with
 # the reason; the generator adds them to the table marked ``"manual": true``
 # and refuses one that conflicts with a joined pair.
-MANUAL_PAIRS: dict[tuple[str, str | None], tuple[str, str]] = {}
+MANUAL_PAIRS: dict[tuple[str, str | None], tuple[str, str]] = {
+    # Added ahead of need: if upstream un-inverts the committee report the
+    # way it did the third readings, every amended bill leaving a
+    # second-chamber committee would otherwise go unmatched and its status
+    # would stop moving (273 rows in 2025). The negative committee-report
+    # pairs are deliberately NOT pre-added: their keys carry no category, so
+    # adding them would silence the monitor without fixing the status.
+    ("Committee Report", "BILL_CONCURRED_AS_AMENDED"): (
+        "Committee Report--Bill Concurred as Amended",
+        "the un-inverted form of the #44 row; upstream began correcting inverted rows on 2027-01-01",
+    ),
+}
+
+_CONTRADICTED_GUARD_TEXT = (
+    "apply only when the floor vote attached to the action carried (yes > no, "
+    "effective tally) AND a transmittal, return or enrolling row follows before "
+    "any later 3rd Reading or reconsideration; otherwise keep the upstream "
+    "meaning, '3rd Reading Failed', and flag the row for review when the vote "
+    "carried on a simple-majority bill with no such row yet, or when such a row "
+    "follows a vote that failed or is not attached"
+)
 
 CORRECTIONS: list[dict[str, Any]] = [
     {
@@ -156,6 +193,28 @@ CORRECTIONS: list[dict[str, Any]] = [
         "fallback_key": "3rd Reading Concurred",
         "issue": "#44",
     },
+    {
+        "id": "third-reading-not-concurred-contradicted",
+        "name": "3rd Reading",
+        "result": "BILL_NOT_CONCURRED",
+        "upstream_means": "the second chamber did not concur on third reading",
+        "corrected_key": "3rd Reading Concurred",
+        "guard": "floor-vote-carried-and-bill-proceeded",
+        "guard_text": _CONTRADICTED_GUARD_TEXT,
+        "fallback_key": "3rd Reading Failed",
+        "issue": "#11",
+    },
+    {
+        "id": "third-reading-not-passed-contradicted",
+        "name": "3rd Reading",
+        "result": "BILL_NOT_PASSED",
+        "upstream_means": "the first chamber did not pass the bill on third reading",
+        "corrected_key": "3rd Reading Passed",
+        "guard": "floor-vote-carried-and-bill-proceeded",
+        "guard_text": _CONTRADICTED_GUARD_TEXT,
+        "fallback_key": "3rd Reading Failed",
+        "issue": "#11",
+    },
 ]
 
 
@@ -176,6 +235,21 @@ def _git_rev(ref: str) -> str:
         ["git", "-C", str(REPO_ROOT), "rev-parse", "--short=8", ref],
         capture_output=True, text=True, check=True,
     ).stdout.strip()
+
+
+def _oracle_commit() -> str:
+    """The oracle tag's commit, or the one the committed table records.
+
+    The tag exists only in clones that still hold it; without it the build
+    can still run from ``--oracle-dir``, and the provenance keeps naming the
+    commit the extracted tree came from.
+    """
+    try:
+        return _git_rev(ORACLE_TAG)
+    except subprocess.CalledProcessError:
+        if not TABLE_PATH.exists():
+            raise
+        return json.loads(TABLE_PATH.read_text(encoding="utf-8"))["provenance"]["oracle_commit"]
 
 
 def house_of(action_chamber: str | None, bill_key: str) -> str:
@@ -275,8 +349,8 @@ def render(table: dict[str, Any], provenance: dict[str, Any]) -> dict[str, Any]:
             "Generated by `uv run python -m pipeline.jobs.build_legacy_keys`; do not hand-edit.",
             "pairs: (new cleaned name | result) -> the actions.json key it stood for in 2025;",
             "  `alternatives` lists every old key the pair stood for when there were several,",
-            "  `resolution` says why this one was taken, `correction` names an #44 correction",
-            "  the classifier applies with its guard (see `corrections`).",
+            "  `resolution` says why this one was taken, `correction` names a correction the",
+            "  classifier applies with its guard (see `corrections`; each names its issue).",
             "categories: old key -> progress category by house ('first' = the action happened",
             "  in the bill's origin chamber), the majority in the July data; minorities are",
             "  listed under category_minorities for inspection.",
@@ -297,7 +371,7 @@ def build(oracle_root: Path, current_root: Path) -> dict[str, Any]:
     table = build_table(joined, load_actions())
     provenance = {
         "oracle": ORACLE_TAG,
-        "oracle_commit": _git_rev(ORACLE_TAG),
+        "oracle_commit": _oracle_commit(),
         "current_commit": _git_rev("HEAD"),
         "generated": datetime.now().date().isoformat(),
         "old_actions": len(old),
