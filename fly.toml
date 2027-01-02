@@ -13,6 +13,12 @@ primary_region = "sjc"
   # Token NAMES (not tokens) from MCP_AUTH_TOKENS that may read GET
   # /auth-stats, which lists client addresses. uptime.yml uses github-actions.
   MT_LEG_AUTH_STATS_CLIENTS = "jason,github-actions"
+  # How old the last upstream check may be before `_meta.stale` is true
+  # (mcp_server/freshness.py; its default, 26, suits a daily scrape). In
+  # session the scrape runs every 30 minutes. 3 rather than 2 for the first
+  # week, so one red run plus queueing does not mark everything stale. Change
+  # it with the scrape cadence (pipeline/config/dispatch_schedule.json).
+  MT_LEG_STALE_AFTER_HOURS = "3"
 
 [[mounts]]
   source = "mt_leg_data"
