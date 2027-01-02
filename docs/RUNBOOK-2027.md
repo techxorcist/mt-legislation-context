@@ -1110,8 +1110,9 @@ can start workflows must never sit on the public MCP server's Machine.
 Machine in `sjc`, with no volume. Its liveness alert is
 [`dispatcher-heartbeat.yml`](../.github/workflows/dispatcher-heartbeat.yml),
 the one workflow that stays on GitHub's own `schedule:` — a clock this process
-does not control, and whose lateness does not matter for a daily "did anything
-fire today?" — see [§12.4](#124-failure-modes).
+does not control. It is asked for every two hours and runs when GitHub gets to
+it, which is late but still several times a day — see
+[§12.4](#124-failure-modes).
 
 ### 12.1 Token
 
@@ -1121,8 +1122,13 @@ A **fine-grained personal access token**, scoped as narrowly as GitHub allows:
   repositories* → `mt-legislation-context`.
 - Repository permissions: **Actions: Read and write**. Nothing else
   (Metadata read is added automatically).
-- Expiration: 2027-05-31 (a month past the expected sine die, so it outlives
-  the session; set a calendar reminder a week before)
+- Expiration: the last row of the table below, a month past the expected
+  sine die so it outlives the session. The same date is in
+  [`pipeline/config/dispatch_token.json`](../pipeline/config/dispatch_token.json),
+  which is what the heartbeat reads: from 14 days before it, the issue
+  **"Dispatcher token expires soon"** is open. A calendar reminder a week
+  before is still worth setting; the issue depends on GitHub running the
+  heartbeat.
 
 Set it from a terminal, never from a file, and never paste it into a shell
 history you keep:
@@ -1132,7 +1138,13 @@ fly secrets set GH_DISPATCH_TOKEN=<token> -a mt-legislation-dispatch
 ```
 
 Rotating: create the new token, run the same command, then revoke the old
-one. The process restarts on the secret change.
+one. The process restarts on the secret change. Then record it, in one
+commit: add a row to the table below and put the new expiry in
+`pipeline/config/dispatch_token.json` (`tests/test_workflows.py` fails while
+the two disagree). No redeploy is needed for that file; nothing on the
+Machine reads it. The first heartbeat run after the commit reaches `main`
+closes the expiry issue. Choose an expiry that clears the veto period after
+sine die, not only the session.
 
 | Token created | Expires | Set on Fly |
 | --- | --- | --- |
@@ -1190,6 +1202,17 @@ fly logs -a mt-legislation-dispatch       # "dispatcher up: 6 jobs ..." must lis
 gh run list --workflow scrape.yml --limit 3   # wait for a run on the new cadence to finish green
 ```
 
+Do not leave the merge undeployed. The heartbeat
+([§12.4](#124-failure-modes)) reads the enabled scrape cadence from `main`
+and expects a dispatched scrape inside a window sized for it, so after a
+merge to a faster cadence the last dispatched scrape is measured against the
+new, shorter window (two hours for `*/30`) at once. **"Fly dispatcher is not
+firing workflows"** can therefore appear on the first heartbeat run after the
+merge, even with the deploy minutes behind it; it clears on the first run
+after the redeployed dispatcher has fired a scrape, and stays open for as long
+as the Machine runs the previous table. Deploy straight after merging. A slower cadence merged and not deployed is not
+caught: the old image dispatches more often than `main` asks.
+
 Then the server, and only once that scrape has reported to `/checked` (its
 "Report the upstream check" step). Deployed first, the lower threshold is
 compared with the last daily check and `_meta.stale` reads true.
@@ -1209,18 +1232,35 @@ Any tool call's `_meta` then shows `stale_after_hours` and `stale`.
   up to ten times (`[[restart]]` in `fly.toml`) and then leaves the Machine
   stopped. **A dead dispatcher is silent**: no workflow in the table runs
   until the Machine is back.
-  **The alert is the heartbeat.** `dispatcher-heartbeat.yml` runs daily on
-  GitHub's own `schedule:` (hours late, which is fine for this), asks the
-  Actions API for `workflow_dispatch` runs of `uptime.yml` in the last six
-  hours (twelve are due), and when there are none opens the issue **"Fly
-  dispatcher is not firing workflows"** and goes red; it comments and closes
-  the issue once dispatched runs reappear. Expect the issue within about a
-  day of the dispatcher stopping. To confirm by hand, the symptom is an
-  empty run list: `gh run list --limit 3` showing nothing newer than an hour
-  means the dispatcher is down. Check `fly status -a mt-legislation-dispatch`
-  and `fly logs -a mt-legislation-dispatch`; a config exit names the cause.
+  **The alert is the heartbeat.** `dispatcher-heartbeat.yml` is on GitHub's
+  own `schedule:`, every two hours by its cron. GitHub runs that clock late
+  here (five to nine hours when measured, and a `*/30` cron every 3.5 to 8
+  hours), so count on a run every few hours. Each run asks the Actions API
+  two things, measured back from the moment it actually starts, so a late
+  run cannot raise a false alarm:
+  - a `workflow_dispatch` run of `uptime.yml` in the last two hours (four
+    are due): none means the dispatcher is down;
+  - a `workflow_dispatch` run of `scrape.yml` within twice the longest gap
+    of the scrape cadence enabled on `main`, plus an hour (two hours at
+    `*/30`, three when hourly, 49 for the daily canary): none, while
+    `uptime.yml` is being dispatched, means the Machine is running an older
+    table than `main` ([§12.3](#123-changing-the-cadence-session-open-and-close))
+    or GitHub is refusing that one dispatch.
+
+  When either fails it opens the issue **"Fly dispatcher is not firing
+  workflows"** and goes red, adding a comment only when what is failing
+  changes, not on every run; it comments and closes the issue once both are
+  seen again. Expect the issue roughly 6 to 11 hours after the dispatcher
+  stops (it was a day or more while the heartbeat ran daily). Both checks
+  count any `workflow_dispatch` run, so one started by hand from the Actions
+  tab vouches for the dispatcher for the length of a window. To confirm by
+  hand: `gh run list --workflow uptime.yml --event workflow_dispatch --limit 1`
+  showing nothing newer than 40 minutes means the dispatcher is down. Check
+  `fly status -a mt-legislation-dispatch` and
+  `fly logs -a mt-legislation-dispatch`; a config exit names the cause.
   Rotate the token before its expiry date ([§12.1](#121-token)), since that
-  is the one scheduled way to arrive here.
+  is the one scheduled way to arrive here. The same workflow opens
+  **"Dispatcher token expires soon"** 14 days ahead, without going red.
 - **A workflow renamed or its `workflow_dispatch` trigger removed.** GitHub
   answers 404 or 422; same path as above. The schedule test catches this at
   PR time, so it should only happen if a deploy was skipped.

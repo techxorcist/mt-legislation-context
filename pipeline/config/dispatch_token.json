@@ -1,0 +1,16 @@
+{
+  "_comment": [
+    "The day the Fly dispatcher's GitHub token (the GH_DISPATCH_TOKEN secret",
+    "on mt-legislation-dispatch, RUNBOOK-2027 section 12.1) stops working.",
+    "dispatcher-heartbeat.yml reads it and opens the issue 'Dispatcher token",
+    "expires soon' 14 days ahead. This is the one place the date is kept for",
+    "a machine: when the token is rotated, change it here and add a row to",
+    "the table in section 12.1 (tests/test_workflows.py compares the two).",
+    "",
+    "It is not a secret: the date says when a token dies, not what it is.",
+    "It is a file of its own, not a field of dispatch_schedule.json, because",
+    "that file is baked into the dispatcher's image and every edit to it",
+    "asks for a redeploy; nothing in the dispatcher reads this one."
+  ],
+  "expires": "2027-05-31"
+}
