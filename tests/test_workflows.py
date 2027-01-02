@@ -83,11 +83,12 @@ _REPO_INFERRING_GH = re.compile(r"\bgh (issue|pr|release|label|run)\b")
 
 @pytest.mark.parametrize("name", ALL_WORKFLOWS)
 def test_gh_has_a_repository_without_a_checkout(name: str):
-    """uptime.yml and dispatcher-heartbeat.yml never check out the repo, so
-    every `gh issue` call failed with "not a git repository" and their alert
-    issues were never opened (found 2026-10-23). A job that runs such a gh
-    command must either check out the repo or set GH_REPO at workflow, job or
-    step level."""
+    """uptime.yml never checks out the repo, and dispatcher-heartbeat.yml did
+    not until it needed the schedule, so every `gh issue` call failed with
+    "not a git repository" and their alert issues were never opened (found
+    2026-10-23). A job that runs such a gh command must either check out the
+    repo or set GH_REPO at workflow, job or step level. (The heartbeat has a
+    checkout now and is skipped here; its own test pins GH_REPO.)"""
     doc = _load(name)
     for job_id, job in doc["jobs"].items():
         steps = job.get("steps") or []
@@ -261,6 +262,14 @@ def test_dispatcher_heartbeat_runs_on_githubs_clock_and_watches_dispatched_runs(
     assert "LOOKBACK_HOURS" in _step_run(
         doc, "heartbeat", "Look for a recent dispatched run of the witness workflow"
     )
+    # Both checks and the issue calls must survive a failed checkout: the
+    # witness needs nothing from it, and gh needs the repository named.
+    for step in (
+        "Look for a recent dispatched run of the witness workflow",
+        "Look for a recent dispatched scrape",
+    ):
+        assert _step(doc, "heartbeat", step)["if"] == "always()", step
+    assert "GH_REPO" in doc["env"]
     steps = doc["jobs"]["heartbeat"]["steps"]
     fail = steps[-1]
     assert fail["name"] == "Fail the run while the dispatcher is silent"
@@ -1416,7 +1425,9 @@ def heartbeat(tmp_path):
     real_date = shutil.which("date")
     for name, body in (
         ("gh", _HEARTBEAT_GH),
-        ("python3", f'#!/bin/sh\nexec "{sys.executable}" "$@"\n'),
+        # -I -S when the checkout failed: neither the working directory nor
+        # an installed copy of this repository may supply `pipeline`.
+        ("python3", f'#!/bin/sh\nexec "{sys.executable}" $STUB_PYTHON_FLAGS "$@"\n'),
         # Only "what day is it" is canned; the windows use the real clock.
         (
             "date",
@@ -1444,11 +1455,14 @@ def heartbeat(tmp_path):
         today="2027-01-04",
         scrape_cron=None,
         expires=None,
+        checkout_failed=False,
         **env,
     ):
         """``uptime`` and ``scrape``: the workflows' runs. ``alert_issue`` and
         ``token_issue``: the open issue as ``gh issue view --json
-        body,comments`` returns it, or None. Returns which steps ran with what
+        body,comments`` returns it, or None. ``checkout_failed``: the job
+        starts failed with no files, as after a failed actions/checkout (call
+        it last: the files are not put back). Returns which steps ran with what
         exit code, whether the job failed, the gh calls and the body files."""
         (tmp_path / "runs-uptime.yml.json").write_text(json.dumps(list(uptime)))
         (tmp_path / "runs-scrape.yml.json").write_text(json.dumps(list(scrape)))
@@ -1472,6 +1486,9 @@ def heartbeat(tmp_path):
         if expires is not None:
             (tmp_path / "pipeline/config/dispatch_token.json").write_text(json.dumps({"expires": expires}))
         (tmp_path / "gh.log").write_text("")
+        if checkout_failed:
+            shutil.rmtree(tmp_path / "pipeline")
+            env = {"STUB_PYTHON_FLAGS": "-I -S", **env}
 
         outputs: dict[str, dict[str, str]] = {}
 
@@ -1494,7 +1511,7 @@ def heartbeat(tmp_path):
             return bool(eval(expr.replace("&&", " and ").replace("||", " or ")))  # noqa: S307
 
         ran: dict[str, int] = {}
-        failed = False
+        failed = checkout_failed
         for step in doc["jobs"]["heartbeat"]["steps"]:
             if "run" not in step or not wanted(step.get("if", "True"), failed):
                 continue
@@ -1646,6 +1663,24 @@ def test_heartbeat_issue_gets_one_comment_per_change_not_one_per_run(heartbeat):
         scrape=_runs(300), alert_issue={"body": scrape_only, "comments": [_comment(both)]}
     )
     assert "issue comment" not in gh
+
+
+@needs_alert_tools
+def test_heartbeat_alerts_on_a_dead_dispatcher_when_the_checkout_fails(heartbeat):
+    """The checkout was put in front of the witness check to read the
+    schedule. If it fails while the dispatcher is down, the witness check
+    must still run and the issue must still be opened: skipped, it left
+    `alive` empty and the run red with nothing said."""
+    ran, failed, gh, bodies = heartbeat(checkout_failed=True)
+    assert failed
+    assert ran["Look for a recent dispatched run of the witness workflow"] == 0
+    assert ran["Look for a recent dispatched scrape"] != 0
+    assert ran[HEARTBEAT_ALERT] == 0 and ran[HEARTBEAT_FAIL] == 1
+    assert f"issue create --title {HEARTBEAT_ISSUE}" in gh
+    body = bodies["issue-body.md"]
+    assert "No `workflow_dispatch` run of `uptime.yml`" in body
+    assert "The check on `scrape.yml` did not finish" in body
+    assert HEARTBEAT_CLOSE not in ran
 
 
 @needs_alert_tools

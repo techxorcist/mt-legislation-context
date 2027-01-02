@@ -67,7 +67,8 @@ env:
   # `gh issue ...` infers its target from a local clone and fails with "not a
   # git repository" without one (see uptime.yml). There is a checkout here
   # now, but only for two config files; naming the repository keeps the
-  # alerts working if that step is what failed.
+  # alerts working if that step is what failed (the witness check below
+  # runs regardless, for the same reason).
   GH_REPO: ${{ github.repository }}
 
 jobs:
@@ -84,8 +85,12 @@ jobs:
             pipeline/config
             pipeline/jobs
 
+      # always(): this asks the API only and needs nothing from the checkout.
+      # Skipped behind a failed checkout it would leave `alive` empty, and a
+      # dead dispatcher would get a red run and no issue.
       - name: Look for a recent dispatched run of the witness workflow
         id: look
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
