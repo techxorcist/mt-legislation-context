@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -674,3 +675,203 @@ def test_every_job_has_a_timeout(name: str):
 )
 def test_job_timeouts(name: str, job: str, minutes: int):
     assert _load(name)["jobs"][job]["timeout-minutes"] == minutes
+
+
+# --- scrape.yml: alert issues ------------------------------------------------
+# The steps' shell is run against a stub `gh` that applies the step's own
+# --jq programs to canned JSON with the real jq, and a stub `uv` that runs
+# the inline python. A string check on the YAML would not show a comment
+# posted on every run, or an alert kept quiet by someone else's comment.
+
+needs_alert_tools = pytest.mark.skipif(
+    shutil.which("jq") is None or shutil.which("sha256sum") is None,
+    reason="jq or sha256sum not installed",
+)
+
+BOT = "app/github-actions"  # how `gh issue list --json author` spells the Actions bot
+
+_STUB_GH = r"""#!/usr/bin/env bash
+echo "$*" >> gh.log
+prog=.
+prev=
+for arg in "$@"; do
+  if [ "$prev" = "--jq" ]; then prog="$arg"; fi
+  prev="$arg"
+done
+case "$1 $2" in
+  "issue list") jq -r "$prog" issues.json ;;
+  "issue view") jq -r "$prog" issue.json ;;
+  *) exit "${GH_WRITE_RC:-0}" ;;
+esac
+"""
+
+
+@pytest.fixture
+def run_alert_step(tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name, body in (
+        ("gh", _STUB_GH),
+        ("uv", f'#!/bin/sh\nshift 2\nexec "{sys.executable}" "$@"\n'),  # uv run python ...
+    ):
+        (bin_dir / name).write_text(body)
+        (bin_dir / name).chmod(0o755)
+
+    def run(step, *, title, issue=None, files=None, shell=("-e",), **env):
+        """``issue``: the open alert issue as ``gh issue view --json
+        body,comments`` returns it, or None when there is none. Returns the
+        exit code, the gh calls, and the body file the step wrote."""
+        # A same-titled issue from someone else is always there to be ignored.
+        issues = [{"number": 7, "title": title, "author": {"login": "stranger"}}]
+        if issue is not None:
+            issues.append({"number": 9, "title": title, "author": {"login": BOT}})
+            (tmp_path / "issue.json").write_text(json.dumps(issue))
+        (tmp_path / "issues.json").write_text(json.dumps(issues))
+        for name, text in (files or {}).items():
+            (tmp_path / name).write_text(text)
+        (tmp_path / "gh.log").write_text("")
+        run_text = _step_run(_load("scrape.yml"), "scrape", step)
+        body_file = "".join(re.findall(r"BODY_FILE=(\S+)", run_text)) or "no-body-file"
+        done = subprocess.run(
+            ["bash", *shell, "-c", re.sub(r"\$\{\{.*?\}\}", "X", run_text)],
+            cwd=tmp_path,
+            env={"PATH": f"{bin_dir}:{os.environ['PATH']}", **env},
+            capture_output=True,
+            text=True,
+        )
+        body = tmp_path / body_file
+        return (
+            done.returncode,
+            (tmp_path / "gh.log").read_text(),
+            body.read_text() if body.exists() else "",
+        )
+
+    return run
+
+
+def _marker(body: str, kind: str) -> str:
+    (marker,) = re.findall(rf"<!-- {kind}:[0-9a-f]{{16}} -->", body)
+    return marker
+
+
+def _comment(body: str, login: str = "github-actions") -> dict:
+    return {"author": {"login": login}, "body": body}
+
+
+def _monitor_json(*descriptions: str) -> str:
+    return json.dumps(
+        {
+            "new": [{"description": d, "count": 1} for d in descriptions],
+            "known": [],
+            "total_actions": 200,
+            "total_unmatched": len(descriptions),
+            "rate": len(descriptions) / 200,
+        }
+    )
+
+
+@pytest.fixture
+def unmatched(run_alert_step):
+    def run(*descriptions, issue=None, **kwargs):
+        return run_alert_step(
+            UNMATCHED_ISSUE_STEP,
+            title="Unmatched action strings",
+            issue=issue,
+            files={"monitor.json": _monitor_json(*descriptions)},
+            **kwargs,
+        )
+
+    return run
+
+
+@needs_alert_tools
+def test_unmatched_issue_is_opened_with_a_marker(unmatched):
+    rc, gh, body = unmatched("Hearing Canceled Again")
+    assert rc == 0
+    # The stranger's same-titled issue (number 7) is not taken for the alert.
+    assert "issue create" in gh and "issue comment" not in gh and "issue view" not in gh
+    assert "Hearing Canceled Again" in body and "1/200 actions unmatched" in body
+    assert body.rstrip().endswith(_marker(body, "unmatched"))
+
+
+# Comment authors are matched on any spelling gh has used for the bot; none
+# of them is a name a person can register or comment under.
+@needs_alert_tools
+@pytest.mark.parametrize("login", ["github-actions", "app/github-actions", "github-actions[bot]"])
+def test_unmatched_issue_gets_one_comment_per_change_not_one_per_run(unmatched, login):
+    _, _, body = unmatched("A")
+    same = _marker(body, "unmatched")
+    _, _, body = unmatched("A", "B")
+    other = _marker(body, "unmatched")
+    assert same != other
+
+    # The issue that was open before the marker existed: one comment, once.
+    rc, gh, _ = unmatched("A", issue={"body": "no marker here", "comments": []})
+    assert rc == 0 and "issue comment 9" in gh and "issue create" not in gh
+    # The run that opened the issue left the marker in its body.
+    _, gh, _ = unmatched("A", issue={"body": f"text\n{same}", "comments": []})
+    assert "issue comment" not in gh and "issue create" not in gh
+    # The same strings again after a comment: quiet.
+    seen = {"body": "no marker here", "comments": [_comment(f"text\n{same}", login)]}
+    _, gh, _ = unmatched("A", issue=seen)
+    assert "issue view 9" in gh
+    assert "issue comment" not in gh and "issue create" not in gh
+    # The strings changed: comment.
+    _, gh, _ = unmatched("A", "B", issue=seen)
+    assert "issue comment 9" in gh
+    # Back to an earlier set: the newest marker decides, not any marker.
+    back = {"body": same, "comments": [_comment(same, login), _comment(other, login)]}
+    _, gh, _ = unmatched("A", issue=back)
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_a_strangers_comment_cannot_keep_the_unmatched_alert_quiet(unmatched):
+    _, _, body = unmatched("A")
+    old = _marker(body, "unmatched")
+    _, _, body = unmatched("A", "B")
+    current = _marker(body, "unmatched")
+    issue = {
+        "body": old,
+        "comments": [
+            _comment(old),
+            _comment(current, "stranger"),
+            _comment(current, "github-actions-fan"),
+            _comment(current, "not-github-actions"),
+        ],
+    }
+    _, gh, _ = unmatched("A", "B", issue=issue)
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+@pytest.mark.parametrize("shell", [("-e",), ("-eo", "pipefail")])
+def test_unmatched_alert_is_posted_when_the_issue_cannot_be_read(unmatched, shell):
+    _, _, body = unmatched("A")
+    same = _marker(body, "unmatched")
+    rc, gh, _ = unmatched("A", issue={"body": same, "comments": []}, shell=shell)
+    assert rc == 0 and "issue comment" not in gh  # readable: quiet
+    # `gh issue view` fails (here: an answer its --jq program cannot read).
+    rc, gh, _ = unmatched("A", issue=[same], shell=shell)
+    assert rc == 0 and "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_a_failed_issue_call_fails_the_step(unmatched):
+    """After the commit this costs nothing but a red run, which is the point:
+    an alert that could not be posted must not pass for a clean run."""
+    rc, gh, _ = unmatched("A", GH_WRITE_RC="1")
+    assert rc != 0 and "issue create" in gh
+    rc, gh, _ = unmatched("A", issue={"body": "", "comments": []}, GH_WRITE_RC="1")
+    assert rc != 0 and "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_unmatched_issue_step_stops_on_an_unreadable_monitor_report(run_alert_step):
+    """Hashing nothing would give every later run the same marker."""
+    rc, gh, _ = run_alert_step(
+        UNMATCHED_ISSUE_STEP,
+        title="Unmatched action strings",
+        files={"monitor.json": "Traceback (most recent call last):"},
+    )
+    assert rc != 0 and gh == ""

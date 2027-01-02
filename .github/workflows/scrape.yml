@@ -182,6 +182,13 @@ jobs:
         run: |
           TITLE="Unmatched action strings"
           BODY_FILE=issue-body.md
+          # One comment per change, not one per run (48 a day in session). The
+          # body ends in a marker carrying a hash of the new strings, and the
+          # comment is skipped while the newest marker on the issue is the
+          # same. If jq fails the step stops here: hashing nothing would give
+          # every later run the same marker and keep them all quiet.
+          NEW=$(jq -cS '.new' monitor.json)
+          MARKER="<!-- unmatched:$(printf '%s' "$NEW" | sha256sum | cut -c1-16) -->"
           {
             echo "The unmatched-action monitor found action descriptions not in the"
             echo "committed baseline (\`pipeline/monitor/unmatched-baseline.json\`)."
@@ -195,12 +202,25 @@ jobs:
             echo "Totals: $(uv run python -c "import json; d=json.load(open('monitor.json')); print(f\"{d['total_unmatched']}/{d['total_actions']} actions unmatched ({d['rate']*100:.4f}%)\")")"
             echo ""
             echo "_Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+            echo ""
+            echo "$MARKER"
           } > "$BODY_FILE"
 
           EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
             --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            # Only the issue's own text and the bot's comments are read for
+            # the marker. Anyone can comment on a public repository, and a
+            # pasted marker must not be able to keep an alert quiet. If the
+            # read fails, LAST is empty and the comment is posted.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- unmatched:[0-9a-f]\{16\} -->' | tail -n1 || true)
+            if [ "$LAST" = "$MARKER" ]; then
+              echo "Issue #$EXISTING already reports these strings; not commenting again."
+            else
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
           else
             gh issue create --title "$TITLE" --body-file "$BODY_FILE"
           fi
