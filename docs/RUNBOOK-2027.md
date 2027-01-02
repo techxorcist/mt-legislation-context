@@ -1204,10 +1204,13 @@ gh run list --workflow scrape.yml --limit 3   # wait for a run on the new cadenc
 
 Do not leave the merge undeployed. The heartbeat
 ([§12.4](#124-failure-modes)) reads the enabled scrape cadence from `main`
-and expects a dispatched scrape inside a window sized for it, so a Machine
-still running the previous table raises **"Fly dispatcher is not firing
-workflows"** once a faster cadence has been on `main` for longer than its
-window (two hours for `*/30`). A slower cadence merged and not deployed is not
+and expects a dispatched scrape inside a window sized for it, so after a
+merge to a faster cadence the last dispatched scrape is measured against the
+new, shorter window (two hours for `*/30`) at once. **"Fly dispatcher is not
+firing workflows"** can therefore appear on the first heartbeat run after the
+merge, even with the deploy minutes behind it; it clears on the first run
+after the redeployed dispatcher has fired a scrape, and stays open for as long
+as the Machine runs the previous table. Deploy straight after merging. A slower cadence merged and not deployed is not
 caught: the old image dispatches more often than `main` asks.
 
 Then the server, and only once that scrape has reported to `/checked` (its
