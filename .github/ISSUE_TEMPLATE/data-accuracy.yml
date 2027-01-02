@@ -19,7 +19,7 @@ body:
     id: item
     attributes:
       label: Bill or LC number
-      description: For example HB 123, SB 45 or LC 1234.
+      description: For example HB 123, SB 45 or LC 1234. For a legislator or committee, give the name.
     validations:
       required: true
   - type: dropdown
