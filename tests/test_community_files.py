@@ -44,8 +44,16 @@ def test_issue_form_has_the_keys_github_requires(name: str):
         assert re.fullmatch(r"[A-Za-z0-9_-]+", element["id"])
         ids.append(element["id"])
         labels.append(attributes["label"])
-        if element["type"] in ("dropdown", "checkboxes"):
+        if element["type"] == "checkboxes":
             assert attributes["options"]
+        if element["type"] == "dropdown":
+            options = attributes["options"]
+            assert options
+            # Unquoted Yes/No/On/Off parse as booleans, and GitHub reserves
+            # "None"; either one gets the whole form rejected.
+            assert all(isinstance(o, str) and o for o in options), options
+            assert len(options) == len(set(options)), options
+            assert "none" not in {o.lower() for o in options}
     assert ids, f"{name} asks for nothing"
     assert len(ids) == len(set(ids)), f"{name} repeats an id"
     assert len(labels) == len(set(labels)), f"{name} repeats a label"
@@ -75,6 +83,19 @@ def test_contributing_states_the_data_rule():
         "A pull request that changes any file under `data/`, including "
         "`data/annotations/`, is closed unread" in text
     )
+
+
+@pytest.mark.parametrize("name", ["README.md", "CONTRIBUTING.md"])
+def test_corrections_policy_admits_removal_by_the_maintainer(name: str):
+    # A scrape never deletes a bill file, so some wrong records can only be
+    # removed by hand. The published policy must not say that never happens.
+    text = " ".join((ROOT / name).read_text().split())
+    assert (
+        "Where neither can remove a wrong record, the maintainer removes it in "
+        "a commit of its own that says so." in text
+    )
+    assert "never by editing" not in text
+    assert "written only by the pipeline" not in text
 
 
 @pytest.mark.parametrize("name", ["SECURITY.md", "CONTRIBUTING.md"])

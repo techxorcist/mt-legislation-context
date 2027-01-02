@@ -17,13 +17,15 @@ Open a **Data accuracy report** (Issues > New issue). Give the session, the
 bill or LC number, which tool or field is wrong, what it shows, and a link to
 what the Legislature shows. You do not need to know why it is wrong.
 
-Errors are corrected at the source, by a code fix or a fresh scrape, never by
-editing a data file by hand. The git history records what changed and when.
+Corrections are made by a code fix or a fresh scrape. Where neither can remove a
+wrong record, the maintainer removes it in a commit of its own that says so. The
+git history records what changed and when.
 
 ## The `data/` directory
 
-`data/` is written only by the pipeline. The one exception is the
-`data/annotations/` overlay, which only the maintainer adds to.
+`data/` is written by the pipeline. The exceptions are the maintainer's: adding
+to the `data/annotations/` overlay, and removing a wrong record as described
+above.
 
 **A pull request that changes any file under `data/`, including
 `data/annotations/`, is closed unread, whatever else it contains.** This is not
