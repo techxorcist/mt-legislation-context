@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -522,6 +523,685 @@ def test_uptime_stuck_client_wiring():
     # The probe's token must be allowed to read the endpoint it calls.
     fly = (WORKFLOWS.parents[1] / "fly.toml").read_text()
     assert re.search(r'MT_LEG_AUTH_STATS_CLIENTS = ".*\bgithub-actions\b.*"', fly)
+
+
+# --- uptime.yml: the probe, run offline -------------------------------------
+# Every step of the job is run in order against a stub `curl` and a stub `gh`
+# that answers from canned JSON through the step's own --jq program, with each
+# step's outputs handed to the next and each `if:` evaluated, the way the
+# runner does it. The decisions depend on how four steps fit together (an
+# output renamed in one and not in the other reads as empty, not as an
+# error), which no test of one step alone would show.
+
+needs_probe_tools = pytest.mark.skipif(
+    shutil.which("jq") is None
+    or subprocess.run(
+        ["date", "-u", "-d", "2027-01-04T00:00:00Z", "+%s"], capture_output=True
+    ).returncode
+    != 0,
+    reason="jq or GNU date not installed",
+)
+
+SERVED = "a" * 40  # the commit /healthz reports
+MAIN = "b" * 40
+HEALTH_TITLE = "MCP server health check failing"
+FALLBACK_TITLE = "DB artifact path fell back to a local rebuild"
+HEALTH_ISSUE, FALLBACK_ISSUE = 9, 12
+VERDICT_STEP = "Fail the run when unhealthy"
+
+_UPTIME_CURL = r"""#!/usr/bin/env bash
+# The /healthz probe: the body, then the status code its -w asks for.
+if [ ! -f healthz.json ]; then
+  echo "curl: (7) Failed to connect" >&2
+  printf '\n000'
+  exit 7
+fi
+cat healthz.json
+printf '\n200'
+"""
+
+_UPTIME_GH = r"""#!/usr/bin/env bash
+echo "$*" >> gh.log
+prog=.
+prev=
+for arg in "$@"; do
+  if [ "$prev" = "--jq" ]; then prog="$arg"; fi
+  prev="$arg"
+done
+answer() {
+  # A missing file is the API failing, the way gh does it: the error body on
+  # stdout, a message on stderr, exit 1.
+  if [ ! -f "$1" ]; then
+    echo '{"message":"Not Found","status":"404"}'
+    echo "gh: Not Found (HTTP 404)" >&2
+    exit 1
+  fi
+  jq -r "$prog" "$1"
+}
+case "$1 $2" in
+  "issue list") jq -r "$prog" issues.json ;;
+  "issue view") jq -r "$prog" "issue-$3.json" ;;
+  api\ *)
+    case "$*" in
+      *"/commits/main "*) answer main.json ;;
+      *"/compare/"*) answer compare.json ;;
+      *"/actions/workflows/scrape.yml/runs "*) answer runs.json ;;
+      *) echo "unexpected gh api call: $*" >&2; exit 64 ;;
+    esac ;;
+  *) exit "${GH_WRITE_RC:-0}" ;;
+esac
+"""
+
+
+def _ago(**delta) -> str:
+    moment = datetime.now(timezone.utc) - timedelta(**delta)
+    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _healthz(commit=SERVED, built=None, **last_refresh) -> dict:
+    """``built``: how long ago the served DB was built (default 5 minutes)."""
+    built_at = datetime.now(timezone.utc) - (built or timedelta(minutes=5))
+    return {
+        "status": "ok",
+        "git_commit": commit,
+        "built_at": built_at.isoformat(),  # as pipeline.db.build writes it
+        "rebuilding": False,
+        "db_source": "auto",
+        "last_refresh": {"status": "installed", "commit": commit, **last_refresh},
+        "last_local_build": None,
+    }
+
+
+def _main(tip=None) -> dict:
+    """main's tip, ``tip`` old (default 5 minutes: a data commit just landed)."""
+    date = _ago(seconds=(tip or timedelta(minutes=5)).total_seconds())
+    return {"sha": MAIN, "commit": {"committer": {"date": date}}}
+
+
+def _compare(ahead_by: int, oldest: timedelta) -> dict:
+    """GitHub's answer for SERVED...MAIN with per_page=1: the number of
+    commits main is ahead by, and the oldest of them only."""
+    date = _ago(seconds=oldest.total_seconds())
+    return {
+        "status": "ahead",
+        "ahead_by": ahead_by,
+        "behind_by": 0,
+        "commits": [{"sha": "c" * 40, "commit": {"committer": {"date": date}}}],
+    }
+
+
+def _runs(*runs: tuple[str, int]) -> dict:
+    """Completed scrape runs, newest first: (conclusion, minutes since start)."""
+    return {
+        "workflow_runs": [
+            {
+                "status": "completed",
+                "conclusion": conclusion,
+                "created_at": _ago(minutes=minutes),
+                "run_started_at": _ago(minutes=minutes),
+            }
+            for conclusion, minutes in runs
+        ]
+    }
+
+
+GREEN_RUNS = (("success", 7), ("success", 37), ("success", 67), ("success", 97))
+
+
+def _if(cond: str, outputs: dict) -> bool:
+    """The only `if:` shape uptime.yml uses: comparisons of a step output
+    with a literal, joined by && within ||."""
+
+    def term(text: str) -> bool:
+        step, key, op, want = re.fullmatch(
+            r"steps\.(\w+)\.outputs\.(\w+) (==|!=) '(.*)'", text.strip()
+        ).groups()
+        return (outputs.get(step, {}).get(key, "") == want) == (op == "==")
+
+    return any(all(term(t) for t in alt.split("&&")) for alt in cond.split("||"))
+
+
+def _read_outputs(text: str) -> dict:
+    """$GITHUB_OUTPUT as the runner reads it: `key=value` lines and
+    `key<<DELIMITER` blocks. Any other line fails the step there."""
+    out: dict[str, str] = {}
+    lines = iter(text.splitlines())
+    for line in lines:
+        key, heredoc, delimiter = line.partition("<<")
+        if heredoc and "=" not in key:
+            block = []
+            for more in lines:
+                if more == delimiter:
+                    break
+                block.append(more)
+            out[key] = "\n".join(block)
+            continue
+        assert "=" in line, f"Invalid format {line!r}"
+        key, _, value = line.partition("=")
+        out[key] = value
+    return out
+
+
+class _Probe:
+    def __init__(self, tmp_path, outputs, ran, failed, log):
+        self.outputs, self.ran, self.failed, self.log = outputs, ran, failed, log
+        self.gh = (tmp_path / "gh.log").read_text()
+        self._dir = tmp_path
+
+    def body(self, name: str) -> str:
+        return (self._dir / name).read_text()
+
+    @property
+    def reasons(self) -> str:
+        return self.outputs["decide"].get("reasons", "")
+
+    @property
+    def issue_calls(self) -> list[str]:
+        """The gh calls that change an issue."""
+        return [
+            line
+            for line in self.gh.splitlines()
+            if line.startswith("issue ") and line.split()[1] in ("create", "comment", "close")
+        ]
+
+
+@pytest.fixture
+def uptime(tmp_path):
+    doc = _load("uptime.yml")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name, body in (("curl", _UPTIME_CURL), ("gh", _UPTIME_GH)):
+        (bin_dir / name).write_text(body)
+        (bin_dir / name).chmod(0o755)
+
+    def run(
+        *,
+        healthz=None,
+        main=None,
+        compare=None,
+        runs=GREEN_RUNS,
+        issues=None,
+        unreadable=(),
+        **env,
+    ) -> _Probe:
+        """``healthz``: the body, or False for a server that does not answer.
+        ``main``, ``compare``, ``runs``: the API's answers, or False for a
+        call that fails. ``issues``: the open alert issues by number, each as
+        ``gh issue view --json body,comments`` returns it."""
+        answers = {
+            "healthz.json": _healthz() if healthz is None else healthz,
+            "main.json": _main() if main is None else main,
+            "compare.json": False if compare is None else compare,
+            "runs.json": _runs(*runs) if runs is not False else False,
+        }
+        for name, answer in answers.items():
+            path = tmp_path / name
+            path.unlink(missing_ok=True)
+            if answer is not False:
+                path.write_text(answer if isinstance(answer, str) else json.dumps(answer))
+        # Same-titled issues from someone else are always there to be ignored.
+        listed = [
+            {"number": 7, "title": HEALTH_TITLE, "author": {"login": "stranger"}},
+            {"number": 8, "title": FALLBACK_TITLE, "author": {"login": "stranger"}},
+        ]
+        titles = {HEALTH_ISSUE: HEALTH_TITLE, FALLBACK_ISSUE: FALLBACK_TITLE}
+        for number, issue in (issues or {}).items():
+            listed.append({"number": number, "title": titles[number], "author": {"login": BOT}})
+            (tmp_path / f"issue-{number}.json").write_text(
+                "not json" if number in unreadable else json.dumps(issue)
+            )
+        (tmp_path / "issues.json").write_text(json.dumps(listed))
+        (tmp_path / "gh.log").write_text("")
+
+        def expr(text: str, outputs: dict) -> str:
+            def value(match: re.Match) -> str:
+                step = re.fullmatch(r"steps\.(\w+)\.outputs\.(\w+)", match.group(1))
+                if step:
+                    return outputs.get(step.group(1), {}).get(step.group(2), "")
+                return "" if match.group(1).startswith("secrets.") else "X"
+
+            return re.sub(r"\$\{\{\s*(.*?)\s*\}\}", value, text)
+
+        outputs: dict[str, dict] = {}
+        ran, failed, log = [], None, ""
+        output = tmp_path / "output"
+        for step in doc["jobs"]["probe"]["steps"]:
+            if "if" in step and not _if(step["if"], outputs):
+                continue
+            output.write_text("")
+            done = subprocess.run(
+                ["bash", "-e", "-c", expr(step["run"], outputs)],  # the runner's default shell
+                cwd=tmp_path,
+                env={
+                    **{k: expr(str(v), outputs) for k, v in doc["env"].items()},
+                    **{k: expr(str(v), outputs) for k, v in (step.get("env") or {}).items()},
+                    "PATH": f"{bin_dir}:{os.environ['PATH']}",
+                    "GITHUB_OUTPUT": str(output),
+                    **env,
+                },
+                capture_output=True,
+                text=True,
+            )
+            ran.append(step["name"])
+            log += done.stdout
+            if "id" in step:
+                outputs[step["id"]] = _read_outputs(output.read_text())
+            if done.returncode != 0:
+                failed = step["name"]  # no later step has always() or failure()
+                break
+        return _Probe(tmp_path, outputs, ran, failed, log)
+
+    return run
+
+
+@needs_probe_tools
+def test_uptime_is_quiet_when_the_server_is_on_mains_tip(uptime):
+    probe = uptime(healthz=_healthz(commit=MAIN))
+    assert probe.failed is None
+    assert probe.outputs["fresh"] == {"main_sha": MAIN, "behind_by": "0", "behind_age": "0"}
+    assert probe.outputs["decide"] == {"healthy": "true"}
+    assert probe.outputs["artifact"] == {"fallback": "false"}
+    assert "/compare/" not in probe.gh  # main is read once and that is all
+    assert probe.gh.count("/commits/main ") == 1
+    assert probe.issue_calls == []
+
+    # The same probe is what closes an alert that is open.
+    old = {"body": "from before there were markers", "comments": []}
+    probe = uptime(
+        healthz=_healthz(commit=MAIN), issues={HEALTH_ISSUE: old, FALLBACK_ISSUE: old}
+    )
+    assert probe.failed is None
+    assert [c.split("--body")[0].strip() for c in probe.issue_calls] == [
+        f"issue comment {HEALTH_ISSUE}",
+        f"issue close {HEALTH_ISSUE}",
+        f"issue comment {FALLBACK_ISSUE}",
+        f"issue close {FALLBACK_ISSUE}",
+    ]
+
+
+@needs_probe_tools
+def test_uptime_measures_how_long_the_server_has_been_behind(uptime):
+    """With a data commit every 30 minutes main's tip is never old, so the
+    age of the tip says nothing. The clock is the oldest commit on main that
+    the server lacks."""
+    # One commit behind for 20 minutes: a build and an install in progress,
+    # or one lost build that the next commit's artifact repairs.
+    probe = uptime(compare=_compare(1, timedelta(minutes=20)))
+    assert probe.failed is None and probe.outputs["decide"] == {"healthy": "true"}
+    assert probe.outputs["fresh"]["behind_by"] == "1"
+    assert 1190 <= int(probe.outputs["fresh"]["behind_age"]) <= 1260
+    assert f"/compare/{SERVED}...{MAIN}?per_page=1" in probe.gh
+    assert probe.issue_calls == []
+
+    # Six commits and three hours behind while main's tip is five minutes
+    # old: the case the tip's age could never report.
+    probe = uptime(main=_main(tip=timedelta(minutes=5)), compare=_compare(6, timedelta(hours=3)))
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["decide"]["healthy"] == "false"
+    assert probe.outputs["decide"]["kinds"] == "behind"
+    assert f"server is on {SERVED}, 6 commit(s) behind main {MAIN}" in probe.reasons
+    assert "(> 4500s)" in probe.reasons
+    assert probe.issue_calls == [f"issue create --title {HEALTH_TITLE} --body-file issue-body.md"]
+    body = probe.body("issue-body.md")
+    assert probe.reasons.strip() in body
+    assert body.rstrip().endswith("<!-- reasons:behind -->")
+    # Installed and merely behind: nothing to say about the artifact path.
+    assert probe.outputs["artifact"] == {"fallback": "false"}
+
+
+@needs_probe_tools
+def test_uptime_survives_a_compare_that_has_no_answer(uptime):
+    """GitHub does not know the served commit (a rewritten history), or the
+    call failed. The step must not fail, because the steps after it are the
+    alert; the age of the served DB stands in for the time behind."""
+    # A server a few minutes behind and one failed call: quiet.
+    probe = uptime(healthz=_healthz(built=timedelta(minutes=20)), compare=False)
+    assert probe.failed is None and probe.outputs["decide"] == {"healthy": "true"}
+    assert probe.outputs["fresh"]["behind_by"] == "unknown"
+    assert 1190 <= int(probe.outputs["fresh"]["behind_age"]) <= 1260
+    assert "::warning::could not compare the served commit with main" in probe.log
+    assert probe.issue_calls == []
+
+    # The same for three hours: reported, and it says what could not be done.
+    probe = uptime(healthz=_healthz(built=timedelta(hours=3)), compare=False)
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["decide"]["kinds"] == "behind"
+    assert "could not be compared with main" in probe.reasons
+    assert "the DB it serves was built" in probe.reasons
+    assert len(probe.issue_calls) == 1 and probe.issue_calls[0].startswith("issue create")
+
+    # A commit that is not a commit id never reaches the URL.
+    probe = uptime(
+        healthz=_healthz(commit="main/../../x", built=timedelta(hours=3)),
+        compare=_compare(1, timedelta(minutes=1)),
+    )
+    assert "/compare/" not in probe.gh
+    assert probe.outputs["decide"]["kinds"] == "behind"
+
+    # An answer that is no measure (the server is ahead of main, or on a
+    # branch with nothing of main's missing) is no answer either.
+    odd = {"status": "behind", "ahead_by": 0, "behind_by": 4, "commits": []}
+    probe = uptime(healthz=_healthz(built=timedelta(hours=3)), compare=odd)
+    assert probe.outputs["fresh"]["behind_by"] == "unknown"
+    assert probe.outputs["decide"]["kinds"] == "behind"
+
+
+@needs_probe_tools
+def test_uptime_neither_opens_nor_closes_on_what_it_could_not_check(uptime):
+    """main could not be read, or the Actions API did not answer. That is no
+    reason for an alert and no proof of recovery: the run is red, so that a
+    lookup which never works is noticed, and the issue is left alone."""
+    open_issue = {HEALTH_ISSUE: {"body": "x\n<!-- reasons:behind -->", "comments": []}}
+    for broken in ({"main": False}, {"runs": False}):
+        probe = uptime(issues=open_issue, compare=_compare(1, timedelta(minutes=5)), **broken)
+        assert probe.failed == VERDICT_STEP, broken
+        assert probe.outputs["decide"] == {"inconclusive": "true", "healthy": "unknown"}, broken
+        assert "::error::could not check whether the" in probe.log, broken
+        assert probe.issue_calls == [], broken
+        # Every step still ran: the ones that alert were skipped by their
+        # own `if:`, not by a step that failed before them.
+        assert "Decide on the artifact path" in probe.ran and "Check for stuck clients" in probe.ran
+
+    # What could be checked is still reported.
+    probe = uptime(healthz=False, main=False, runs=False)
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["decide"]["healthy"] == "false"
+    assert probe.outputs["decide"]["kinds"] == "unreachable,status"
+    assert probe.outputs["decide"]["inconclusive"] == "true"
+    assert len(probe.issue_calls) == 1 and probe.issue_calls[0].startswith("issue create")
+
+
+@needs_probe_tools
+@pytest.mark.parametrize(
+    "runs, kinds",
+    [
+        (GREEN_RUNS, None),
+        # Dispatches stopped, or runs no longer finish.
+        ((("success", 180), ("success", 210), ("success", 240), ("success", 270)), "scrape-stale"),
+        # One run at its 60-minute timeout with the next queued behind it.
+        ((("success", 67), ("success", 97), ("success", 127), ("success", 157)), None),
+        # Red on purpose: data committed, then something reported.
+        ((("failure", 7), ("failure", 37), ("success", 67), ("success", 97)), None),
+        ((("failure", 7), ("failure", 37), ("failure", 67), ("success", 97)), None),
+        ((("failure", 7), ("cancelled", 37), ("failure", 67), ("failure", 97)), "scrape-failing"),
+        # Too few runs to call it a pattern.
+        ((("failure", 7), ("failure", 37), ("failure", 67)), None),
+        (
+            (("failure", 180), ("failure", 210), ("failure", 240), ("failure", 270)),
+            "scrape-stale,scrape-failing",
+        ),
+        ((), "scrape-stale"),
+    ],
+)
+def test_uptime_watches_the_scrape(uptime, runs, kinds):
+    probe = uptime(healthz=_healthz(commit=MAIN), runs=runs)
+    assert "-f branch=main -f status=completed -F per_page=4" in probe.gh
+    assert probe.outputs["scrape"]["runs"] == str(len(runs))
+    if kinds is None:
+        assert probe.failed is None and probe.outputs["decide"] == {"healthy": "true"}
+        assert probe.issue_calls == []
+        return
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["decide"]["kinds"] == kinds
+    if "scrape-stale" in kinds and runs:
+        assert "no recent scrape" in probe.reasons and "(> 5400s)" in probe.reasons
+    if "scrape-failing" in kinds:
+        listed = ",".join(conclusion for conclusion, _ in runs)
+        assert f"the last four scrape runs all failed ({listed}, newest first)" in probe.reasons
+    assert probe.issue_calls == [f"issue create --title {HEALTH_TITLE} --body-file issue-body.md"]
+    assert "/actions/workflows/scrape.yml" in probe.body("issue-body.md")
+
+
+@needs_probe_tools
+@pytest.mark.parametrize(
+    "status, says",
+    [
+        ("artifact_pending", "no usable artifact has been published"),
+        ("artifact_failed", "no usable artifact has been published"),
+        ("pull_failed", "it cannot pull main"),
+        ("head_unknown", "it cannot read its own checkout"),
+    ],
+)
+def test_uptime_reports_a_refresh_that_gets_nowhere(uptime, status, says):
+    """pull_failed and head_unknown used to match no case at all, and the
+    two artifact statuses were gated on the age of main's tip."""
+    stuck = _healthz(
+        built=timedelta(hours=3), status=status, error="HTTP 503\nfrom the release API"
+    )
+    # Normal for a few minutes after a commit, or after one failed pull.
+    probe = uptime(healthz=stuck, compare=_compare(1, timedelta(minutes=20)))
+    assert probe.failed is None and probe.outputs["artifact"] == {"fallback": "false"}
+    assert probe.issue_calls == []
+
+    probe = uptime(healthz=stuck, compare=_compare(6, timedelta(hours=3)))
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["artifact"]["fallback"] == "true"
+    assert probe.outputs["artifact"]["kinds"] == status
+    reasons = probe.outputs["artifact"]["reasons"]
+    assert f"last refresh is `{status}` and the server has been behind main" in reasons
+    assert says in reasons
+    assert "(> 4500s)" in reasons and "(HTTP 503 from the release API)" in reasons
+    # Both issues, from one probe: that it is stuck, and why.
+    assert probe.issue_calls == [
+        f"issue create --title {HEALTH_TITLE} --body-file issue-body.md",
+        f"issue create --title {FALLBACK_TITLE} --body-file fallback-body.md",
+    ]
+    assert probe.body("fallback-body.md").rstrip().endswith(f"<!-- reasons:{status} -->")
+
+    # How long it has been behind is not known: leave the issue alone.
+    open_issue = {FALLBACK_ISSUE: {"body": f"x\n<!-- reasons:{status} -->", "comments": []}}
+    probe = uptime(healthz=stuck, main=False, issues=open_issue)
+    assert probe.outputs["artifact"] == {"fallback": "unknown"}
+    assert probe.failed == VERDICT_STEP and probe.issue_calls == []
+
+
+@needs_probe_tools
+def test_uptime_reports_a_server_with_no_db_that_waits_for_an_artifact(uptime):
+    """Nothing is served, so there is no commit to compare. What the server
+    lacks is at least main's tip, and the age of that is the clock, as it
+    was before."""
+    waiting = {
+        "status": "building",
+        "rebuilding": False,
+        "db_source": "artifact",
+        "last_refresh": {"status": "artifact_pending", "commit": MAIN, "head_age": 10800},
+        "last_local_build": None,
+    }
+    probe = uptime(healthz=waiting, main=_main(tip=timedelta(minutes=5)))
+    assert probe.failed is None
+    assert probe.outputs["decide"] == {"healthy": "true"}  # the honest first-build state
+    assert probe.outputs["artifact"] == {"fallback": "false"}
+    assert "/compare/" not in probe.gh
+
+    probe = uptime(healthz=waiting, main=_main(tip=timedelta(hours=3)))
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["decide"] == {"healthy": "true"}
+    assert probe.outputs["artifact"]["kinds"] == "artifact_pending"
+    assert "the server serves no DB while main's tip" in probe.outputs["artifact"]["reasons"]
+    assert probe.issue_calls == [
+        f"issue create --title {FALLBACK_TITLE} --body-file fallback-body.md"
+    ]
+
+
+@needs_probe_tools
+def test_uptime_still_reports_a_fallback_build_and_a_schema_mismatch(uptime):
+    built_here = _healthz(commit=MAIN)
+    built_here["last_local_build"] = {
+        "at": (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(),
+        "commit": MAIN,
+        "reason": "artifact_overdue",
+    }
+    probe = uptime(healthz=built_here)
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["decide"] == {"healthy": "true"}
+    assert probe.outputs["artifact"]["kinds"] == "local-build"
+    assert "reason: `artifact_overdue`" in probe.outputs["artifact"]["reasons"]
+
+    # A time that cannot be read is a warning, not a failed step.
+    built_here["last_local_build"]["at"] = "yesterday-ish?"
+    probe = uptime(healthz=built_here)
+    assert probe.failed is None and "::warning::last_local_build.at" in probe.log
+
+    mismatch = _healthz(
+        commit=MAIN, status="artifact_schema_mismatch", error="schema 9, image expects 8"
+    )
+    probe = uptime(healthz=mismatch)
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["artifact"]["kinds"] == "artifact_schema_mismatch"
+    assert "(schema 9, image expects 8)" in probe.outputs["artifact"]["reasons"]
+
+
+@needs_probe_tools
+def test_uptime_comments_once_per_distinct_set_of_reasons(uptime):
+    """An open alert used to take a comment from every probe, 48 a day."""
+    behind = {"compare": _compare(6, timedelta(hours=3))}
+    stale = (("success", 180), ("success", 210), ("success", 240), ("success", 270))
+
+    # The probe that opens the issue leaves the marker in its body.
+    probe = uptime(**behind)
+    assert probe.issue_calls == [f"issue create --title {HEALTH_TITLE} --body-file issue-body.md"]
+    opened = {"body": probe.body("issue-body.md"), "comments": []}
+    assert opened["body"].rstrip().endswith("<!-- reasons:behind -->")
+
+    # The same reasons half an hour later, with other numbers in them: quiet.
+    later = _compare(7, timedelta(hours=3, minutes=30))
+    probe = uptime(compare=later, issues={HEALTH_ISSUE: opened})
+    assert probe.failed == VERDICT_STEP  # still red
+    assert f"issue view {HEALTH_ISSUE}" in probe.gh and probe.issue_calls == []
+    assert "already reports these reasons" in probe.log
+
+    # A reason is added: one comment.
+    probe = uptime(**behind, runs=stale, issues={HEALTH_ISSUE: opened})
+    assert probe.issue_calls == [f"issue comment {HEALTH_ISSUE} --body-file issue-body.md"]
+    both = probe.body("issue-body.md")
+    assert both.rstrip().endswith("<!-- reasons:behind,scrape-stale -->")
+    commented = {**opened, "comments": [_comment(both)]}
+    probe = uptime(**behind, runs=stale, issues={HEALTH_ISSUE: commented})
+    assert probe.issue_calls == []
+
+    # Back to the first set: the newest marker decides, not any marker.
+    probe = uptime(**behind, issues={HEALTH_ISSUE: commented})
+    assert probe.issue_calls == [f"issue comment {HEALTH_ISSUE} --body-file issue-body.md"]
+
+    # Anyone can comment on a public repository; a pasted marker is not read.
+    pasted = {**opened, "comments": [_comment("<!-- reasons:behind,scrape-stale -->", "stranger")]}
+    probe = uptime(**behind, runs=stale, issues={HEALTH_ISSUE: pasted})
+    assert probe.issue_calls == [f"issue comment {HEALTH_ISSUE} --body-file issue-body.md"]
+
+    # An issue that cannot be read, or one from before there were markers,
+    # gets the comment.
+    probe = uptime(**behind, issues={HEALTH_ISSUE: opened}, unreadable={HEALTH_ISSUE})
+    assert probe.issue_calls == [f"issue comment {HEALTH_ISSUE} --body-file issue-body.md"]
+    probe = uptime(**behind, issues={HEALTH_ISSUE: {"body": "no marker here", "comments": []}})
+    assert probe.issue_calls == [f"issue comment {HEALTH_ISSUE} --body-file issue-body.md"]
+
+    # The artifact issue works the same way.
+    pending = _healthz(built=timedelta(hours=3), status="artifact_pending")
+    seen = {"body": "x\n<!-- reasons:behind -->", "comments": []}
+    waiting = {"body": "x\n<!-- reasons:artifact_pending -->", "comments": []}
+    probe = uptime(healthz=pending, **behind, issues={HEALTH_ISSUE: seen, FALLBACK_ISSUE: waiting})
+    assert probe.issue_calls == []
+    failed = _healthz(built=timedelta(hours=3), status="artifact_failed", error="sha256 mismatch")
+    probe = uptime(healthz=failed, **behind, issues={HEALTH_ISSUE: seen, FALLBACK_ISSUE: waiting})
+    assert probe.issue_calls == [f"issue comment {FALLBACK_ISSUE} --body-file fallback-body.md"]
+    assert probe.body("fallback-body.md").rstrip().endswith("<!-- reasons:artifact_failed -->")
+
+
+@needs_probe_tools
+def test_uptime_alert_that_cannot_be_posted_fails_the_run(uptime):
+    probe = uptime(compare=_compare(6, timedelta(hours=3)), GH_WRITE_RC="1")
+    assert probe.failed == "Open or append the alert issue"
+
+
+@needs_probe_tools
+def test_uptime_probe_outputs_are_single_line(uptime):
+    """`last_refresh.error` carries exception text. A newline in it used to
+    fail the probe step, which skips the alert, or set another output."""
+    noisy = _healthz(
+        commit=MAIN,
+        status="artifact_failed",
+        error="descriptor x.json: boom\nstatus=down\r\ncommit=" + "d" * 40 + "\n" + "z" * 900,
+    )
+    probe = uptime(healthz=noisy)
+    assert probe.failed is None
+    out = probe.outputs["probe"]
+    assert (out["status"], out["commit"]) == ("ok", MAIN)
+    assert out["last_error"].startswith("descriptor x.json: boom status=down  commit=")
+    assert len(out["last_error"]) == 500
+    assert sorted(out) == sorted(
+        "curl_exit http_code status commit built_at db_source last_status last_error "
+        "local_build_at local_build_commit local_build_reason".split()
+    )
+
+    # A body that is not the JSON expected leaves the values empty.
+    for body in ("<html>502 Bad Gateway</html>", '["not", "an", "object"]', '{"last_refresh": 1}'):
+        out = uptime(healthz=body).outputs
+        assert out["probe"]["status"] == "" and out["probe"]["last_status"] == ""
+        assert out["decide"]["kinds"] == "status"
+
+
+@needs_probe_tools
+def test_uptime_reports_a_server_that_does_not_answer(uptime):
+    probe = uptime(healthz=False)
+    assert probe.failed == VERDICT_STEP
+    assert probe.outputs["decide"]["kinds"] == "unreachable,status"
+    assert "curl exit 7, HTTP 000" in probe.reasons
+    # Nothing is served, so there is nothing to call behind.
+    assert "/compare/" not in probe.gh and "behind" not in probe.reasons
+
+
+def test_uptime_wiring():
+    doc = _load("uptime.yml")
+    # Listing the scrape's runs needs it; a permissions block grants nothing
+    # it does not name.
+    assert doc["permissions"] == {"actions": "read", "contents": "read", "issues": "write"}
+    names = [step["name"] for step in doc["jobs"]["probe"]["steps"]]
+    decide = names.index("Decide")
+    assert names.index("Compare against main") < decide
+    assert names.index("Look at the recent scrape runs") < decide
+    assert _step(doc, "probe", "Open or append the alert issue")["if"] == (
+        "steps.decide.outputs.healthy == 'false'"
+    )
+    assert _step(doc, "probe", "Close the alert issue on recovery")["if"] == (
+        "steps.decide.outputs.healthy == 'true'"
+    )
+    verdict = _step(doc, "probe", VERDICT_STEP)["if"]
+    assert "steps.decide.outputs.healthy == 'false'" in verdict
+    assert "steps.decide.outputs.inconclusive == 'true'" in verdict
+    # Nothing is keyed on the age of main's tip any more.
+    text = (WORKFLOWS / "uptime.yml").read_text()
+    assert "main_age" not in text and "FRESH_MAIN_AGE" not in text
+    for step in ("Open or append the alert issue", "Open or append the fallback issue"):
+        run = _step_run(doc, "probe", step)
+        assert 'MARKER="<!-- reasons:${KINDS} -->"' in run
+        assert "<!-- reasons:[a-z_,-]* -->" in run
+
+
+def test_uptime_thresholds_fit_the_enabled_scrape_cadence():
+    """Change these with pipeline/config/dispatch_schedule.json."""
+    from pipeline.jobs import dispatch_workflows
+    from mcp_server import refresh
+
+    env = _load("uptime.yml")["env"]
+    schedule = dispatch_workflows.load_schedule()
+    start = datetime(2027, 1, 5, tzinfo=timezone.utc)
+    fired = [
+        minute
+        for minute in range(3 * 24 * 60)
+        if "scrape.yml" in [j.workflow for j in schedule.due(start + timedelta(minutes=minute))]
+    ]
+    interval = max(later - earlier for earlier, later in zip(fired, fired[1:])) * 60
+    # More than two intervals, because a run at its timeout with the next
+    # queued behind it leaves the newest completed run that old on a good
+    # day. Not more than four, which is what the all-failed rule looks at.
+    assert 2 * interval < int(env["SCRAPE_MAX_AGE_SECONDS"]) <= 4 * interval
+    # A lost build is repaired by the next commit's artifact, so the server
+    # may fall two intervals behind without anyone's help.
+    assert int(env["FRESHNESS_GRACE_SECONDS"]) > 2 * interval
+    # The artifact issue is raised by the probe that reports the server
+    # stuck, and before the server gives up waiting and builds for itself.
+    assert env["ARTIFACT_GRACE_SECONDS"] == env["FRESHNESS_GRACE_SECONDS"]
+    assert int(env["ARTIFACT_GRACE_SECONDS"]) < refresh.DEFAULT_ARTIFACT_GRACE
 
 
 # --- public-repository hardening ------------------------------------------
