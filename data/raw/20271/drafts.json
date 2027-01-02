@@ -24922,11 +24922,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "8",
+        "committee_id": null,
+        "date": "2027-01-02T12:54:57.377174",
+        "description": "(LC) Draft On Hold",
+        "id": 109328,
+        "progress_category": null,
+        "result": null,
+        "stage": "Progress Stopped",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6303,
-    "draft_status": "(LC) Drafter Assigned",
-    "draft_status_date": "2026-10-23T12:44:02.318082",
+    "draft_status": "(LC) Draft On Hold",
+    "draft_status_date": "2027-01-02T12:54:57.377174",
     "drafter_staff_id": 71,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0821",
@@ -27974,11 +27988,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "8",
+        "committee_id": null,
+        "date": "2027-01-02T12:55:08.906096",
+        "description": "(LC) Draft On Hold",
+        "id": 109329,
+        "progress_category": null,
+        "result": null,
+        "stage": "Progress Stopped",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6375,
-    "draft_status": "(LC) Drafter Assigned",
-    "draft_status_date": "2026-11-02T07:30:42.199849",
+    "draft_status": "(LC) Draft On Hold",
+    "draft_status_date": "2027-01-02T12:55:08.906096",
     "drafter_staff_id": 71,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0893",
@@ -28088,11 +28116,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "8",
+        "committee_id": null,
+        "date": "2027-01-02T12:55:20.680779",
+        "description": "(LC) Draft On Hold",
+        "id": 109330,
+        "progress_category": null,
+        "result": null,
+        "stage": "Progress Stopped",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6378,
-    "draft_status": "(LC) Drafter Assigned",
-    "draft_status_date": "2026-11-02T07:35:18.398504",
+    "draft_status": "(LC) Draft On Hold",
+    "draft_status_date": "2027-01-02T12:55:20.680779",
     "drafter_staff_id": 71,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0896",
@@ -29989,11 +30031,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "8",
+        "committee_id": null,
+        "date": "2027-01-02T12:55:33.039646",
+        "description": "(LC) Draft On Hold",
+        "id": 109331,
+        "progress_category": null,
+        "result": null,
+        "stage": "Progress Stopped",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6427,
-    "draft_status": "(LC) Drafter Assigned",
-    "draft_status_date": "2026-11-05T08:06:12.070782",
+    "draft_status": "(LC) Draft On Hold",
+    "draft_status_date": "2027-01-02T12:55:33.039646",
     "drafter_staff_id": 71,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0945",
@@ -30026,11 +30082,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "8",
+        "committee_id": null,
+        "date": "2027-01-02T12:55:49.432286",
+        "description": "(LC) Draft On Hold",
+        "id": 109332,
+        "progress_category": null,
+        "result": null,
+        "stage": "Progress Stopped",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6428,
-    "draft_status": "(LC) Drafter Assigned",
-    "draft_status_date": "2026-11-05T08:07:04.340736",
+    "draft_status": "(LC) Draft On Hold",
+    "draft_status_date": "2027-01-02T12:55:49.432286",
     "drafter_staff_id": 71,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0946",
@@ -30773,11 +30843,25 @@
         "stage": "Drafting",
         "vote_no": null,
         "vote_yes": null
+      },
+      {
+        "action_weight": "HARD",
+        "chamber": "HOUSE",
+        "code": "8",
+        "committee_id": null,
+        "date": "2027-01-02T12:56:00.886787",
+        "description": "(LC) Draft On Hold",
+        "id": 109333,
+        "progress_category": null,
+        "result": null,
+        "stage": "Progress Stopped",
+        "vote_no": null,
+        "vote_yes": null
       }
     ],
     "api_bill_id": 6449,
-    "draft_status": "(LC) Drafter Assigned",
-    "draft_status_date": "2026-11-06T06:38:14.869717",
+    "draft_status": "(LC) Draft On Hold",
+    "draft_status_date": "2027-01-02T12:56:00.886787",
     "drafter_staff_id": 71,
     "fiscal_analyst_staff_id": null,
     "lc_identifier": "LC0967",
@@ -99994,7 +100078,8 @@
     "session_ordinal": 20271,
     "sponsor_id": null,
     "subjects": [
-      "Elections"
+      "Elections",
+      "Rule Making"
     ],
     "title": "Provide for Montana election complaint accountability act"
   },
