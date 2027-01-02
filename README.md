@@ -166,6 +166,15 @@ uv run pytest -q                            # full test suite
   Dietrich / Montana Free Press). Full notice: [`NOTICE`](./NOTICE); each ported
   config file also records its `source`.
 
+## Reporting a data error / Corrections
+
+If something here does not match the Legislature's record, open a
+[**Data accuracy report**](https://github.com/techxorcist/mt-legislation-context/issues/new?template=data-accuracy.yml).
+Corrections are made by a code fix or a fresh scrape, never by editing a data
+file by hand, and the git history records what changed and when.
+[`CONTRIBUTING.md`](./CONTRIBUTING.md) says what else is welcome. Report
+security problems privately, as [`SECURITY.md`](./SECURITY.md) describes.
+
 ## Operators
 
 Running the live scrape into the 2027 session, toggling crons, monitoring
