@@ -1,0 +1,34 @@
+# Blank issues are off (config.yml), so code bugs need a form of their own.
+name: Code or server problem
+description: The pipeline, the server or a workflow does not work as it should. Not for wrong data or security problems.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public: do not paste an access token, or a URL that contains one.
+        Report a vulnerability privately (see SECURITY.md).
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+    validations:
+      required: true
+  - type: checkboxes
+    id: no_token
+    attributes:
+      label: Before you submit
+      options:
+        - label: This report contains no access token and no URL that contains one.
+          required: true

@@ -1,0 +1,10 @@
+# Turning blank issues off affects only the web form. The workflows open their
+# alert issues through the API, which templates do not touch.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (private)
+    url: https://github.com/techxorcist/mt-legislation-context/security/advisories/new
+    about: Please do not open a public issue for a vulnerability. See SECURITY.md.
+  - name: Get access to the hosted server
+    url: https://github.com/techxorcist/mt-legislation-context/blob/main/docs/CONNECTING.md
+    about: Access is by invitation. The contact address is in this document.
