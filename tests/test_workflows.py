@@ -582,3 +582,27 @@ def test_data_workflows_refresh_the_readme_table_in_the_data_commit(name: str, j
     assert "if" not in steps[commit]
     assert steps[fail]["if"] == "steps.readme.outputs.exit_code != '0'"
     assert "exit 1" in steps[fail]["run"]
+
+
+# --- job timeouts ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("name", ALL_WORKFLOWS)
+def test_every_job_has_a_timeout(name: str):
+    # Without one a hung job runs for GitHub's six-hour default; for the two
+    # data workflows that also holds the shared `scrape` concurrency group.
+    for job_id, job in _load(name)["jobs"].items():
+        assert isinstance(job.get("timeout-minutes"), int), f"{name}: job {job_id!r}"
+
+
+@pytest.mark.parametrize(
+    "name, job, minutes",
+    [
+        ("scrape.yml", "scrape", 60),
+        ("backfill.yml", "backfill", 300),
+        ("uptime.yml", "probe", 5),
+        ("watch-session.yml", "watch", 10),
+    ],
+)
+def test_job_timeouts(name: str, job: str, minutes: int):
+    assert _load(name)["jobs"][job]["timeout-minutes"] == minutes

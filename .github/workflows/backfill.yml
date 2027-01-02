@@ -18,6 +18,10 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
+    # A backstop against a hung run holding the `scrape` concurrency group
+    # (shared with scrape.yml) for GitHub's six-hour default. A deep archive
+    # session takes hours, hence five. A run cut off here commits nothing.
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

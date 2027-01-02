@@ -31,6 +31,11 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    # A backstop, not a budget: a hung run would otherwise hold the `scrape`
+    # concurrency group for GitHub's six-hour default. It is longer than the
+    # 30-minute cadence on purpose, because a job that is cut off here commits
+    # nothing.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

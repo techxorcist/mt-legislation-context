@@ -65,6 +65,9 @@ env:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    # The curl probes carry their own --max-time; this bounds the job when
+    # the runner or a gh call hangs instead.
+    timeout-minutes: 5
     steps:
       - name: Probe /healthz
         id: probe
