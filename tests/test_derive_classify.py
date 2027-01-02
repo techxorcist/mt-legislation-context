@@ -240,3 +240,156 @@ def test_collect_unmatched_counts_only_what_the_table_cannot_resolve():
     bill = _bill_with("HB 1", [_act(1, "(H) 1st Reading", "HOUSE"), _act(2, "(H) 3rd Reading", "HOUSE", "BILL_TABLED", day=2)])
     assert collect_unmatched([bill], cfg) == {"1st Reading": 1, "3rd Reading": 1}
     assert collect_unmatched([bill], cfg, legacy) == {"3rd Reading": 1}
+
+
+# --- negative third readings contradicted by the roll call and the next step ---
+#
+# This repository's issue #11. On 2027-01-01 upstream rewrote 17 third-reading results of 2025 to the
+# negative form. Eleven were failed votes. Six had carried and the bill had
+# gone on (SB 20, SB 260, SB 286 transmitted; HB 39, HB 231, HB 575 returned
+# or enrolled). The guard overrides upstream only on both witnesses.
+
+
+def test_contradicted_third_reading_needs_a_carried_vote_and_a_later_step():
+    cfg, legacy = load_actions(), load_legacy_keys()
+    third = _act(5, "(S) 3rd Reading", "SENATE", "BILL_NOT_PASSED")
+    sent = _act(6, "(S) Transmitted to House", "SENATE", day=2)
+    referred = _act(7, "(H) Referred to Committee", "HOUSE", day=3)
+
+    # a. Carried and the bill proceeded: the row means passed (SB 260: 25-23, transmitted).
+    ca, *_ = classify_bill_actions(_bill_with("SB 1", [third, sent, referred]), cfg, legacy, votes=[_vote(5, 25, 23)])
+    assert (ca.key, ca.legacy_key, ca.matched) == ("3rd Reading Passed", "3rd Reading Passed", True)
+    assert not ca.flags.get("failed") and ca.progress_category == "In First House--Through 3rd Reading"
+    assert ca.correction == {
+        "id": "third-reading-not-passed-contradicted", "issue": "#11", "upstream_result": "BILL_NOT_PASSED",
+        "applied": True, "review": False,
+        "evidence": "attached floor vote carried 25-23; followed by '(S) Transmitted to House' on 2025-02-02 (action 6)",
+    }
+    assert ca.action.result == "BILL_NOT_PASSED"  # the upstream value stays on the row
+
+    # b. Carried, nothing has followed yet: one witness is not enough. Upstream's
+    # meaning is kept and the row is flagged until the transmittal arrives.
+    (ca,) = classify_bill_actions(_bill_with("SB 1", [third]), cfg, legacy, votes=[_vote(5, 25, 23)])
+    assert ca.key == "3rd Reading Failed" and ca.flags.get("failed") and ca.progress_category == "Probably Dead"
+    assert ca.correction["applied"] is False and ca.correction["review"] is True
+    assert ca.correction["evidence"] == (
+        "attached floor vote carried 25-23 but upstream records BILL_NOT_PASSED; "
+        "no transmittal, return or enrolling row follows yet"
+    )
+    # A row that is not a transmittal, return or enrolling row is no witness.
+    ca, _ = classify_bill_actions(_bill_with("SB 1", [third, referred]), cfg, legacy, votes=[_vote(5, 25, 23)])
+    assert ca.key == "3rd Reading Failed" and ca.correction["review"] is True
+
+    # d. The vote failed (a tie fails): upstream is right, nothing to review.
+    for yes, no in ((23, 27), (25, 25)):
+        (ca,) = classify_bill_actions(_bill_with("SB 1", [third]), cfg, legacy, votes=[_vote(5, yes, no)])
+        assert ca.key == "3rd Reading Failed" and ca.flags.get("failed")
+        assert ca.correction["applied"] is False and ca.correction["review"] is False
+        assert ca.correction["evidence"] == f"attached floor vote failed {yes}-{no}"
+    # d with a transmittal: a failed vote followed by a transmittal is a
+    # contradiction of its own. Not overridden, flagged.
+    ca, _ = classify_bill_actions(_bill_with("SB 1", [third, sent]), cfg, legacy, votes=[_vote(5, 23, 27)])
+    assert ca.key == "3rd Reading Failed"
+    assert ca.correction["applied"] is False and ca.correction["review"] is True
+    assert ca.correction["evidence"] == (
+        "attached floor vote failed 23-27; followed by '(S) Transmitted to House' on 2025-02-02 (action 6)"
+    )
+
+    # e. No floor vote attached (the monitor classifies without votes; a roll
+    # call can also lag its action): upstream's meaning, flagged only when the
+    # bill went on anyway. A committee vote on the action id is not a floor vote.
+    (ca,) = classify_bill_actions(_bill_with("SB 1", [third]), cfg, legacy)
+    assert ca.matched and ca.key == "3rd Reading Failed"
+    assert ca.correction["applied"] is False and ca.correction["review"] is False
+    assert ca.correction["evidence"] == "no floor vote attached to the action"
+    committee = _vote(5, 25, 23).model_copy(update={"source": "committee"})
+    ca, _ = classify_bill_actions(_bill_with("SB 1", [third, sent]), cfg, legacy, votes=[committee])
+    assert ca.key == "3rd Reading Failed"
+    assert ca.correction["applied"] is False and ca.correction["review"] is True
+    assert ca.correction["evidence"].startswith("no floor vote attached to the action; followed by '(S) Transmitted to House'")
+
+
+def test_contradicted_third_reading_stops_at_the_next_vote_or_reconsideration():
+    """HB 231 (2025): 25-25, reconsidered, 25-24, returned to the House with
+    amendments. The return is the second vote's witness, not the first's."""
+    cfg, legacy = load_actions(), load_legacy_keys()
+    first = _act(1, "(S) 3rd Reading", "SENATE", "BILL_NOT_CONCURRED")
+    recon = _act(2, "(S) Reconsidered Previous Action", "SENATE", "REVOTE_ON_PREVIOUS_ACTION", day=2)
+    sched = _act(3, "(S) Scheduled for 3rd Reading", "SENATE", day=3)
+    second = _act(4, "(S) 3rd Reading", "SENATE", "BILL_NOT_CONCURRED", day=3)
+    returned = _act(5, "(S) Returned to House with Amendments", "SENATE", day=4)
+    votes = [_vote(1, 25, 25), _vote(4, 25, 24)]
+    cas = classify_bill_actions(_bill_with("HB 1", [first, recon, sched, second, returned]), cfg, legacy, votes=votes)
+    assert cas[0].key == "3rd Reading Failed"
+    assert cas[0].correction["applied"] is False and cas[0].correction["review"] is False
+    assert cas[3].key == "3rd Reading Concurred" and cas[3].correction["applied"] is True
+    assert "carried 25-24" in cas[3].correction["evidence"] and "(action 5)" in cas[3].correction["evidence"]
+
+    # A first vote that carried is still not credited with the later return:
+    # the reconsideration, or the next third reading alone, ends the walk.
+    votes = [_vote(1, 26, 24), _vote(4, 25, 24)]
+    for between in ([recon, sched], [sched]):
+        cas = classify_bill_actions(_bill_with("HB 1", [first, *between, second, returned]), cfg, legacy, votes=votes)
+        assert cas[0].key == "3rd Reading Failed"
+        assert cas[0].correction["applied"] is False and cas[0].correction["review"] is True
+        assert cas[-2].key == "3rd Reading Concurred"
+
+
+def test_contradicted_third_reading_in_the_second_chamber_maps_to_concurred():
+    cfg, legacy = load_actions(), load_legacy_keys()
+    third = _act(5, "(S) 3rd Reading", "SENATE", "BILL_NOT_CONCURRED")
+    # HB 575: returned to the House. HB 39: no amendments, straight to enrolling.
+    for nxt in ("(S) Returned to House", "(H) Sent to Enrolling", "(S) Returned to House with Amendments"):
+        chamber = "HOUSE" if nxt.startswith("(H)") else "SENATE"
+        ca, _ = classify_bill_actions(
+            _bill_with("HB 1", [third, _act(6, nxt, chamber, day=2)]), cfg, legacy, votes=[_vote(5, 25, 23)])
+        assert (ca.key, ca.legacy_key) == ("3rd Reading Concurred", "3rd Reading Concurred"), nxt
+        assert not ca.flags.get("failed") and ca.progress_category == "In Second House--Through 3rd Reading"
+        assert ca.correction["id"] == "third-reading-not-concurred-contradicted"
+        assert ca.correction["applied"] is True and ca.correction["upstream_result"] == "BILL_NOT_CONCURRED"
+        assert f"followed by '{nxt}' on 2025-02-02 (action 6)" in ca.correction["evidence"]
+    # A genuine second-chamber failure (HB 176: 23-27) keeps upstream's meaning.
+    ca, _ = classify_bill_actions(
+        _bill_with("HB 1", [third, _act(6, "(H) Died in Process", "HOUSE", day=2)]), cfg, legacy, votes=[_vote(5, 23, 27)])
+    assert ca.key == "3rd Reading Failed" and ca.progress_category == "Probably Dead"
+    assert ca.correction["applied"] is False and ca.correction["review"] is False
+    # Only the plain transmittal, return and enrolling rows are witnesses: a
+    # return that itself reports non-concurrence is not one.
+    refused = _act(6, "(S) Returned to House Not Concurred in Governor's Proposed Amendments", "SENATE", day=2)
+    ca, _ = classify_bill_actions(_bill_with("HB 1", [third, refused]), cfg, legacy, votes=[_vote(5, 25, 23)])
+    assert ca.key == "3rd Reading Failed" and ca.correction["applied"] is False and ca.correction["review"] is True
+
+
+def test_contradicted_third_reading_on_a_supermajority_bill_is_not_flagged():
+    """More yes than no is not passage where the bill needs two thirds, so a
+    carried tally alone does not contradict upstream (c in the table)."""
+    cfg, legacy = load_actions(), load_legacy_keys()
+    third = _act(5, "(S) 3rd Reading", "SENATE", "BILL_NOT_PASSED")
+    bill = _bill_with("SB 1", [third]).model_copy(update={"vote_requirements": ["SIMPLE", "TWO_THIRDS"]})
+    (ca,) = classify_bill_actions(bill, cfg, legacy, votes=[_vote(5, 30, 20)])
+    assert ca.key == "3rd Reading Failed" and ca.flags.get("failed")
+    assert ca.correction["applied"] is False and ca.correction["review"] is False
+    assert "carried 30-20" in ca.correction["evidence"] and "beyond a simple majority" in ca.correction["evidence"]
+    # The same row on a simple-majority bill is flagged; an empty list (the
+    # archive plane carries none) counts as simple.
+    for reqs in (["SIMPLE"], []):
+        plain = _bill_with("SB 1", [third]).model_copy(update={"vote_requirements": reqs})
+        (ca,) = classify_bill_actions(plain, cfg, legacy, votes=[_vote(5, 30, 20)])
+        assert ca.correction["applied"] is False and ca.correction["review"] is True
+    # Both witnesses still decide a supermajority bill: it was transmitted.
+    sent = _act(6, "(S) Transmitted to House", "SENATE", day=2)
+    bill = _bill_with("SB 1", [third, sent]).model_copy(update={"vote_requirements": ["SIMPLE", "TWO_THIRDS"]})
+    ca, _ = classify_bill_actions(bill, cfg, legacy, votes=[_vote(5, 40, 10)])
+    assert ca.key == "3rd Reading Passed" and ca.correction["applied"] is True
+
+
+def test_committee_report_concurred_as_amended_resolves_directly():
+    """The un-inverted form of the #44 committee-report row, added to the
+    table ahead of need: a plain translation, with no correction to decide."""
+    cfg, legacy = load_actions(), load_legacy_keys()
+    report = _act(2, "(H) Committee Report", "HOUSE", "BILL_CONCURRED_AS_AMENDED")
+    (ca,) = classify_bill_actions(_bill_with("SB 1", [report]), cfg, legacy)
+    assert ca.matched and ca.correction is None
+    assert (ca.key, ca.legacy_key) == ("Committee Report--Bill Concurred as Amended",) * 2
+    assert ca.progress_category == "In Second House--Out of Committee"
+    assert collect_unmatched([_bill_with("SB 1", [report])], cfg, legacy) == {}
