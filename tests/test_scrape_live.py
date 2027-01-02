@@ -1197,8 +1197,9 @@ def test_check_shrink_thresholds():
     check_shrink(prev, 400, 4670, 20271)  # 48 fewer: at the tolerance
     with pytest.raises(ShrinkGuardError, match="4669 records"):
         check_shrink(prev, 400, 4669, 20271)
-    with pytest.raises(ShrinkGuardError, match="399 introduced bills"):
-        check_shrink(prev, 399, 4718, 20271)
+    check_shrink(prev, 398, 4716, 20271)  # two bills fewer: at the tolerance
+    with pytest.raises(ShrinkGuardError, match="397 introduced bills"):
+        check_shrink(prev, 397, 4715, 20271)
     with pytest.raises(ShrinkGuardError, match="0 introduced bills"):
         check_shrink(prev, 0, 0, 20271)
     # Below 2,500 records the flat 25 is the tolerance, but zero never passes.
@@ -1215,7 +1216,7 @@ def test_check_shrink_passes_with_nothing_recorded():
     check_shrink({"bill_count": 0, "draft_count": 0}, 0, 0, 20271)
     check_shrink({"bill_count": 0}, 0, 0, 20271)
     with pytest.raises(ShrinkGuardError):
-        check_shrink({"bill_count": 3}, 2, 2, 20271)
+        check_shrink({"bill_count": 3}, 0, 0, 20271)
 
 
 def _shrink_fixture() -> list[dict]:
@@ -1250,7 +1251,7 @@ async def test_empty_search_response_trips_the_guard_and_writes_nothing(tmp_path
     )
     roster_route = respx.get(LEGISLATORS_URL)
     roster_calls = roster_route.call_count
-    with pytest.raises(ShrinkGuardError, match="0 introduced bills"):
+    with pytest.raises(ShrinkGuardError, match="0 records, against 7"):
         await _scrape(tmp_path, [])
 
     after = _snapshot_data(tmp_path)
@@ -1283,22 +1284,56 @@ async def test_lost_drafts_alone_trip_the_guard_and_write_nothing(tmp_path):
     assert _snapshot_data(tmp_path) == before
 
 
+def _intro_bill(number: int) -> dict:
+    return _raw_bill(
+        100 + number, number, [_status(number, "2025-01-01T00:00:00", "INTRO", "Introduced")]
+    )
+
+
 @pytest.mark.asyncio
 @respx.mock
-async def test_lost_introduced_bill_trips_the_guard(tmp_path):
-    """One introduced bill missing, drafts intact: inside the record tolerance,
-    but an introduced bill does not go away."""
-    records = _shrink_fixture()
+async def test_lost_introduced_bills_trip_the_guard(tmp_path):
+    """Three introduced bills missing, drafts intact: inside the record
+    tolerance, but introduced bills do not go away in numbers."""
+    records = [*(_intro_bill(n) for n in range(1, 6)), *(_raw_draft(i) for i in range(11, 16))]
     _install_routes(records)
     await _scrape(tmp_path, [])
     before = _snapshot_data(tmp_path)
 
     respx.post(SEARCH_URL).mock(
-        return_value=httpx.Response(200, json=_search_envelope(records[1:]))
+        return_value=httpx.Response(200, json=_search_envelope(records[3:]))
     )
-    with pytest.raises(ShrinkGuardError, match="1 introduced bills, fewer than the 2"):
+    with pytest.raises(ShrinkGuardError, match="2 introduced bills, fewer than the 5"):
         await _scrape(tmp_path, [])
     assert _snapshot_data(tmp_path) == before
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_a_repeated_row_does_not_freeze_the_session(tmp_path):
+    """bill_count is the rows returned, so a response that repeats an
+    introduced bill (a page shift upstream) records a count one too high.
+    The correct answers that follow are below it and must still be written:
+    a tripped run writes nothing, so nothing would ever lower the count."""
+    good = _shrink_fixture()
+    _install_routes(good)
+    await _scrape(tmp_path, [])
+
+    shifted = [good[0], good[1], good[1], *good[2:-1]]  # HB 2 twice, a draft missed
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json=_search_envelope(shifted))
+    )
+    await _scrape(tmp_path, [])
+    sessions_path = tmp_path / "sessions.json"
+    assert json.loads(sessions_path.read_text())[str(SESSION_ORDINAL)]["bill_count"] == 3
+
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json=_search_envelope(good))
+    )
+    for _ in range(2):
+        summary = await _scrape(tmp_path, [])
+        assert summary["total_drafts"] == 5
+    assert json.loads(sessions_path.read_text())[str(SESSION_ORDINAL)]["bill_count"] == 2
 
 
 @pytest.mark.asyncio
@@ -1324,7 +1359,9 @@ async def test_record_loss_within_tolerance_passes(tmp_path):
 @pytest.mark.asyncio
 @respx.mock
 async def test_allow_shrink_accepts_a_real_removal(tmp_path):
-    """The operator's override, for the day a session leaves the live plane."""
+    """The operator's override, for records upstream really removed. (Not for
+    a session that moved to the archive: that is a plane flip, RUNBOOK
+    section 8, and the live snapshot stays as it is.)"""
     _install_routes(_shrink_fixture())
     await _scrape(tmp_path, [])
 

@@ -148,9 +148,17 @@ class ShrinkGuardError(RuntimeError):
 # The record total may fall by this many, or this fraction of the previous
 # total if that is more, before the guard trips. Neither live session's
 # changelog holds a single draft_removed event, so any real loss is unusual;
-# the slack is for the records _write_drafts skips or merges (see check_shrink).
+# the slack lets a small real removal upstream through. Records _write_drafts
+# skips or merges only loosen the comparison further (see check_shrink).
 _SHRINK_TOLERANCE_RECORDS = 25
 _SHRINK_TOLERANCE_FRACTION = 0.01
+# The introduced-bill count may fall by this many. The stored bill_count is
+# the rows returned, not distinct bills: one response that repeats a row
+# across pages records a count one too high, and since a tripped run writes
+# nothing, a guard with no slack would then refuse every correct answer after
+# it. Passing a drop this small deletes nothing; the scrape never removes a
+# bill file.
+_SHRINK_TOLERANCE_BILLS = 2
 
 
 def check_shrink(
@@ -168,7 +176,8 @@ def check_shrink(
     written, before the session's first write:
 
     * ``bills`` (introduced bills returned) below the previous ``bill_count``
-      at all: an introduced bill does not go away;
+      by more than ``_SHRINK_TOLERANCE_BILLS``: introduced bills do not go
+      away in numbers;
     * ``records`` (everything returned) at zero, or below the previous
       ``bill_count + draft_count`` by more than the tolerance. A draft that is
       introduced becomes a bill in the same response, so introductions do not
@@ -187,10 +196,11 @@ def check_shrink(
     prev_total = prev_bills + (prev_entry.get("draft_count") or 0)
     if prev_total == 0:
         return
-    if bills < prev_bills:
+    if bills < prev_bills - _SHRINK_TOLERANCE_BILLS:
         raise ShrinkGuardError(
             f"session {session_ordinal}: bills-search returned {bills} "
-            f"introduced bills, fewer than the {prev_bills} last recorded"
+            f"introduced bills, fewer than the {prev_bills} last recorded "
+            f"(tolerance {_SHRINK_TOLERANCE_BILLS})"
         )
     tolerance = max(
         _SHRINK_TOLERANCE_RECORDS,
@@ -922,8 +932,10 @@ def main(argv: list[str] | None = None, data_root: Path | None = None) -> int:
     parser.add_argument(
         "--allow-shrink",
         action="store_true",
-        help="accept a bills-search result smaller than the last scrape's "
-        "(a real removal upstream, or a session leaving the live plane)",
+        help="accept a bills-search result smaller than the last scrape's, "
+        "after confirming upstream really removed the records. Not for a "
+        "session that has left the live plane: flip its plane to archive "
+        "instead (docs/RUNBOOK-2027.md section 8)",
     )
     args = parser.parse_args(argv)
 
@@ -978,8 +990,11 @@ def main(argv: list[str] | None = None, data_root: Path | None = None) -> int:
             incomplete = gate_tripped = True
         except ShrinkGuardError as exc:
             logger.error(
-                "shrink guard tripped: %s; nothing written for this session "
-                "(--allow-shrink accepts it)",
+                "shrink guard tripped: %s; nothing written for this session. "
+                "Check upstream before anything else: --allow-shrink is only "
+                "for records upstream really removed. If the session has moved "
+                "to the archive, flip its plane instead (docs/RUNBOOK-2027.md "
+                "section 8)",
                 exc,
             )
             incomplete = gate_tripped = True
