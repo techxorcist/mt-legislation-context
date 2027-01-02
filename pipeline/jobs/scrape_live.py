@@ -3,14 +3,15 @@
 CLI::
 
     uv run python -m pipeline.jobs.scrape_live [--session-ordinal 20251 ...] \
-        [--all-live] [--limit-bills N]
+        [--all-live] [--limit-bills N] [--allow-shrink]
 
 ``--session-ordinal`` is repeatable; ``--all-live`` expands to every
 ``session.json`` entry on the live plane that carries a ``sessionId`` (what the
 scheduled scrape runs). With neither, the session is
 ``load_session_config()['active']``. Each session's API id comes from its own
 entry. Sessions run one after another in the same process. ``--limit-bills``
-caps how many bills are processed (for testing).
+caps how many bills are processed (for testing). ``--allow-shrink`` accepts a
+bills-search result smaller than the last scrape's (see :func:`check_shrink`).
 
 The incremental core: a bill is normalized to a ``CanonicalBill`` and its
 deterministic serialization is compared byte-for-byte against the existing
@@ -31,6 +32,7 @@ import argparse
 import asyncio
 import json
 import logging
+import math
 import sys
 import time
 from dataclasses import dataclass, field
@@ -136,6 +138,70 @@ def is_introduced_bill(raw: dict) -> bool:
     has_type = bool((raw.get("billType") or {}).get("code"))
     has_number = raw.get("billNumber") is not None
     return has_type and has_number
+
+
+class ShrinkGuardError(RuntimeError):
+    """The bills-search result is smaller than the last scrape's by more than
+    upstream has ever removed; nothing was written for the session."""
+
+
+# The record total may fall by this many, or this fraction of the previous
+# total if that is more, before the guard trips. Neither live session's
+# changelog holds a single draft_removed event, so any real loss is unusual;
+# the slack is for the records _write_drafts skips or merges (see check_shrink).
+_SHRINK_TOLERANCE_RECORDS = 25
+_SHRINK_TOLERANCE_FRACTION = 0.01
+
+
+def check_shrink(
+    prev_entry: dict, bills: int, records: int, session_ordinal: int
+) -> None:
+    """Raise :class:`ShrinkGuardError` if bills-search returned implausibly
+    less than the previous scrape recorded for this session.
+
+    The endpoint's only self-check is ``len(content) == totalElements``, which
+    ``{"content": [], "totalElements": 0}`` passes. Taken as truth, such an
+    answer empties ``drafts.json`` and appends a permanent ``draft_removed``
+    line per LC to the append-only changelog (and a ``draft_requested`` line
+    each when the next good run puts them back). So the result is compared
+    with ``prev_entry``, the session's ``sessions.json`` entry as last
+    written, before the session's first write:
+
+    * ``bills`` (introduced bills returned) below the previous ``bill_count``
+      at all: an introduced bill does not go away;
+    * ``records`` (everything returned) at zero, or below the previous
+      ``bill_count + draft_count`` by more than the tolerance. A draft that is
+      introduced becomes a bill in the same response, so introductions do not
+      move the total.
+
+    ``draft_count`` counts the drafts WRITTEN, not the records returned:
+    records ``_write_drafts`` skipped as malformed or merged as duplicate LCs
+    are not in it. The previous total is therefore at or below what upstream
+    really returned, which makes the record comparison a floor (looser than
+    stated by that skipped count), never a false trip.
+
+    A session with no previous entry, or one that recorded nothing, passes:
+    a first scrape has nothing to shrink from.
+    """
+    prev_bills = prev_entry.get("bill_count") or 0
+    prev_total = prev_bills + (prev_entry.get("draft_count") or 0)
+    if prev_total == 0:
+        return
+    if bills < prev_bills:
+        raise ShrinkGuardError(
+            f"session {session_ordinal}: bills-search returned {bills} "
+            f"introduced bills, fewer than the {prev_bills} last recorded"
+        )
+    tolerance = max(
+        _SHRINK_TOLERANCE_RECORDS,
+        math.ceil(_SHRINK_TOLERANCE_FRACTION * prev_total),
+    )
+    if records == 0 or records < prev_total - tolerance:
+        raise ShrinkGuardError(
+            f"session {session_ordinal}: bills-search returned {records} "
+            f"records, against {prev_total} bills and drafts last recorded "
+            f"(tolerance {tolerance})"
+        )
 
 
 def _write_text(path: Path, text: str) -> None:
@@ -586,6 +652,7 @@ async def _run_scrape(
     data_root: Path,
     limit_bills: int | None,
     changelog_ctx: _ChangelogCtx | None,
+    allow_shrink: bool = False,
 ) -> dict:
     start = time.monotonic()
     paths = _SessionPaths(data_root, session_ordinal)
@@ -611,6 +678,17 @@ async def _run_scrape(
         len(raw_records),
         envelope_total,
     )
+    # An empty or short answer must not be written as truth. Checked here,
+    # before the session's first write (the roster, below) and before any
+    # changelog line. A --limit-bills run records its cut as bill_count, so
+    # the next full run only ever sees a lower floor.
+    if not allow_shrink:
+        check_shrink(
+            _read_session_entry(paths, session_ordinal),
+            total_elements,
+            len(raw_records),
+            session_ordinal,
+        )
 
     # 2. Cheap list resources — always refreshed.
     (
@@ -748,13 +826,15 @@ async def run_scrape(
     limit_bills: int | None = None,
     client: LegmtClient | None = None,
     emit_changelog: bool = True,
+    allow_shrink: bool = False,
 ) -> dict:
     """Run one incremental scrape cycle. Returns a summary dict.
 
     Manages its own :class:`LegmtClient` unless one is injected (tests rely on
     respx intercepting httpx globally, so either works). When ``emit_changelog``
     is set (default), typed change events for every changed bill are appended to
-    ``data/changelog/<ordinal>.jsonl``.
+    ``data/changelog/<ordinal>.jsonl``. ``allow_shrink`` skips
+    :func:`check_shrink`, for a run the operator knows returns less.
     """
     data_root = Path(data_root)
     changelog_ctx: _ChangelogCtx | None = None
@@ -780,6 +860,7 @@ async def run_scrape(
             data_root=data_root,
             limit_bills=limit_bills,
             changelog_ctx=changelog_ctx,
+            allow_shrink=allow_shrink,
         )
     async with LegmtClient() as owned:
         return await _run_scrape(
@@ -791,6 +872,7 @@ async def run_scrape(
             data_root=data_root,
             limit_bills=limit_bills,
             changelog_ctx=changelog_ctx,
+            allow_shrink=allow_shrink,
         )
 
 
@@ -837,6 +919,12 @@ def main(argv: list[str] | None = None, data_root: Path | None = None) -> int:
         help="scrape every live-plane session in session.json that has a sessionId",
     )
     parser.add_argument("--limit-bills", type=int, default=None)
+    parser.add_argument(
+        "--allow-shrink",
+        action="store_true",
+        help="accept a bills-search result smaller than the last scrape's "
+        "(a real removal upstream, or a session leaving the live plane)",
+    )
     args = parser.parse_args(argv)
 
     if args.all_live and args.session_ordinals:
@@ -857,11 +945,11 @@ def main(argv: list[str] | None = None, data_root: Path | None = None) -> int:
     # Sessions run one after another so a single data commit carries all of
     # them (scrape.yml). A failure in one does not skip the rest: what the
     # others wrote is still worth committing, and the exit code says red.
-    # Both failures caught here happen before the session's first write.
+    # Every failure caught here happens before the session's first write.
     # Anything else (model drift above all) still aborts the run.
     scraped = 0
     incomplete = False
-    roster_tripped = False
+    gate_tripped = False
     waits = iter(_SESSION_RETRY_WAITS)
     pending = list(ordinals)
     retry: list[int] = []
@@ -882,11 +970,19 @@ def main(argv: list[str] | None = None, data_root: Path | None = None) -> int:
                     session_name=session_name,
                     data_root=root,
                     limit_bills=args.limit_bills,
+                    allow_shrink=args.allow_shrink,
                 )
             )
         except RosterSanityError as exc:
             logger.error("roster sanity gate tripped for %s: %s", session_ordinal, exc)
-            incomplete = roster_tripped = True
+            incomplete = gate_tripped = True
+        except ShrinkGuardError as exc:
+            logger.error(
+                "shrink guard tripped: %s; nothing written for this session "
+                "(--allow-shrink accepts it)",
+                exc,
+            )
+            incomplete = gate_tripped = True
         except FETCH_ERRORS as exc:
             logger.error("could not fetch session %s: %r", session_ordinal, exc)
             if is_transient(exc):
@@ -917,7 +1013,7 @@ def main(argv: list[str] | None = None, data_root: Path | None = None) -> int:
         return 0
     if scraped:
         return EXIT_PARTIAL
-    return 3 if roster_tripped else 1
+    return 3 if gate_tripped else 1
 
 
 if __name__ == "__main__":

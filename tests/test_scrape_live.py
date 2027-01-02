@@ -22,7 +22,9 @@ from pipeline.jobs.scrape_live import (
     _COVERAGE,
     EXIT_PARTIAL,
     ScrapeSummary,
+    ShrinkGuardError,
     _merge_coverage,
+    check_shrink,
     run_scrape,
 )
 
@@ -106,6 +108,34 @@ def test_cli_roster_trip_with_nothing_scraped_is_not_partial(fake_scrape, tmp_pa
     _, raises = fake_scrape
     raises[20271] = RosterSanityError("roster collapsed")
     assert scrape_live.main([], data_root=tmp_path) == 3
+
+
+def test_cli_shrink_guard_with_another_session_scraped_is_partial(fake_scrape, tmp_path):
+    """Same contract as the roster gate: the guard trips before the session's
+    first write, so the other session is still scraped and what it wrote is
+    committed, under a red run."""
+    calls, raises = fake_scrape
+    raises[20251] = ShrinkGuardError("0 records, against 4495")
+    assert scrape_live.main(["--all-live"], data_root=tmp_path) == EXIT_PARTIAL
+    assert [c["session_ordinal"] for c in calls] == [20251, 20271]
+
+
+def test_cli_shrink_guard_alone_exits_3(fake_scrape, tmp_path):
+    """Nothing scraped: not 40 (scrape.yml would commit and go on), and not a
+    retry either, since the endpoint did answer."""
+    calls, raises = fake_scrape
+    raises[20271] = ShrinkGuardError("0 records, against 4718")
+    assert scrape_live.main([], data_root=tmp_path) == 3
+    assert len(calls) == 1
+
+
+def test_cli_allow_shrink_reaches_the_scrape_and_is_off_by_default(fake_scrape, tmp_path):
+    calls, _ = fake_scrape
+    assert scrape_live.main(["--all-live"], data_root=tmp_path) == 0
+    assert [c["allow_shrink"] for c in calls] == [False, False]
+    calls.clear()
+    assert scrape_live.main(["--all-live", "--allow-shrink"], data_root=tmp_path) == 0
+    assert [c["allow_shrink"] for c in calls] == [True, True]
 
 
 @pytest.fixture
@@ -1153,3 +1183,207 @@ async def test_reassigned_number_drops_the_old_bills_votes_and_hearings(tmp_path
     assert json.loads((session / "bills/HB-1.json").read_text())["api_bill_id"] == 202
     for path in stale:
         assert not path.exists() or json.loads(path.read_text()) != []
+
+
+# --- Shrink guard: a short bills-search answer is not written as truth --------
+
+
+def test_check_shrink_thresholds():
+    """The counts are the shape of the 2027 entry: 400 bills and 4,318 drafts,
+    so a tolerance of ceil(1% of 4,718) = 48 records."""
+    prev = {"bill_count": 400, "draft_count": 4318}
+    check_shrink(prev, 400, 4718, 20271)
+    check_shrink(prev, 401, 4718, 20271)  # a draft was introduced
+    check_shrink(prev, 400, 4670, 20271)  # 48 fewer: at the tolerance
+    with pytest.raises(ShrinkGuardError, match="4669 records"):
+        check_shrink(prev, 400, 4669, 20271)
+    with pytest.raises(ShrinkGuardError, match="399 introduced bills"):
+        check_shrink(prev, 399, 4718, 20271)
+    with pytest.raises(ShrinkGuardError, match="0 introduced bills"):
+        check_shrink(prev, 0, 0, 20271)
+    # Below 2,500 records the flat 25 is the tolerance, but zero never passes.
+    small = {"bill_count": 0, "draft_count": 10}
+    check_shrink(small, 0, 1, 20271)
+    with pytest.raises(ShrinkGuardError, match="0 records"):
+        check_shrink(small, 0, 0, 20271)
+
+
+def test_check_shrink_passes_with_nothing_recorded():
+    """No entry (first scrape), an archive-style entry without draft_count, or
+    an entry that recorded nothing: there is nothing to shrink from."""
+    check_shrink({}, 0, 0, 20271)
+    check_shrink({"bill_count": 0, "draft_count": 0}, 0, 0, 20271)
+    check_shrink({"bill_count": 0}, 0, 0, 20271)
+    with pytest.raises(ShrinkGuardError):
+        check_shrink({"bill_count": 3}, 2, 2, 20271)
+
+
+def _shrink_fixture() -> list[dict]:
+    return [
+        _raw_bill(101, 1, [_status(1, "2025-01-01T00:00:00", "INTRO", "Introduced")]),
+        _raw_bill(102, 2, [_status(2, "2025-01-01T00:00:00", "INTRO", "Introduced")]),
+        *(_raw_draft(i) for i in range(11, 16)),
+    ]
+
+
+def _snapshot_data(data_root: Path) -> dict[str, bytes]:
+    """Every file under the data root: raw/, sessions.json and the changelog."""
+    return _snapshot_raw(data_root)
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_empty_search_response_trips_the_guard_and_writes_nothing(tmp_path):
+    """The upstream-redeploy case: 200, content [], totalElements 0. It passes
+    the endpoint's own count check; written as truth it would empty drafts.json
+    and log a permanent draft_removed per LC."""
+    _install_routes(_shrink_fixture())
+    await _scrape(tmp_path, [])
+    raw = tmp_path / "raw" / str(SESSION_ORDINAL)
+    changelog = tmp_path / "changelog" / f"{SESSION_ORDINAL}.jsonl"
+    assert len(json.loads((raw / "drafts.json").read_text())) == 5
+    assert changelog.read_bytes()
+    before = _snapshot_data(tmp_path)
+
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json={"content": [], "totalElements": 0})
+    )
+    roster_route = respx.get(LEGISLATORS_URL)
+    roster_calls = roster_route.call_count
+    with pytest.raises(ShrinkGuardError, match="0 introduced bills"):
+        await _scrape(tmp_path, [])
+
+    after = _snapshot_data(tmp_path)
+    assert after == before  # every file, byte for byte; none added or removed
+    assert after[f"raw/{SESSION_ORDINAL}/drafts.json"] == before[f"raw/{SESSION_ORDINAL}/drafts.json"]
+    assert changelog.read_bytes() == before[f"changelog/{SESSION_ORDINAL}.jsonl"]
+    assert "sessions.json" in after
+    # Raised before the list fetches, not just before the writes.
+    assert roster_route.call_count == roster_calls
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_lost_drafts_alone_trip_the_guard_and_write_nothing(tmp_path):
+    """A filter regression upstream: the introduced bills all come back, the
+    drafts do not. The bill count holds; the record total gives it away."""
+    many = [
+        _raw_bill(101, 1, [_status(1, "2025-01-01T00:00:00", "INTRO", "Introduced")]),
+        *(_raw_draft(i) for i in range(11, 51)),
+    ]
+    _install_routes(many)
+    await _scrape(tmp_path, [])
+    before = _snapshot_data(tmp_path)
+
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json=_search_envelope(many[:1]))
+    )
+    with pytest.raises(ShrinkGuardError, match="1 records, against 41"):
+        await _scrape(tmp_path, [])
+    assert _snapshot_data(tmp_path) == before
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_lost_introduced_bill_trips_the_guard(tmp_path):
+    """One introduced bill missing, drafts intact: inside the record tolerance,
+    but an introduced bill does not go away."""
+    records = _shrink_fixture()
+    _install_routes(records)
+    await _scrape(tmp_path, [])
+    before = _snapshot_data(tmp_path)
+
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json=_search_envelope(records[1:]))
+    )
+    with pytest.raises(ShrinkGuardError, match="1 introduced bills, fewer than the 2"):
+        await _scrape(tmp_path, [])
+    assert _snapshot_data(tmp_path) == before
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_record_loss_within_tolerance_passes(tmp_path):
+    """A draft really withdrawn upstream is a small drop, and is recorded."""
+    records = _shrink_fixture()
+    _install_routes(records)
+    await _scrape(tmp_path, [])
+
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json=_search_envelope(records[:-1]))
+    )
+    summary = await _scrape(tmp_path, [])
+    assert summary["total_drafts"] == 4
+    drafts = json.loads((tmp_path / "raw" / str(SESSION_ORDINAL) / "drafts.json").read_text())
+    assert [d["lc_identifier"] for d in drafts] == ["LC0011", "LC0012", "LC0013", "LC0014"]
+    removed = [e for e in _changelog_entries(tmp_path) if e["change_type"] == "draft_removed"]
+    assert [e["bill_key"] for e in removed] == ["LC0015"]
+    assert json.loads((tmp_path / "sessions.json").read_text())[str(SESSION_ORDINAL)]["draft_count"] == 4
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_allow_shrink_accepts_a_real_removal(tmp_path):
+    """The operator's override, for the day a session leaves the live plane."""
+    _install_routes(_shrink_fixture())
+    await _scrape(tmp_path, [])
+
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json={"content": [], "totalElements": 0})
+    )
+    respx.get(LEGISLATORS_URL).mock(return_value=httpx.Response(200, json=[]))
+    summary = await run_scrape(
+        session_ordinal=SESSION_ORDINAL,
+        session_id=SESSION_ID,
+        legislature_id=LEGISLATURE_ID,
+        session_name="2025 Test Session",
+        data_root=tmp_path,
+        allow_shrink=True,
+    )
+    assert summary["total_elements"] == 0 and summary["total_drafts"] == 0
+    assert json.loads((tmp_path / "raw" / str(SESSION_ORDINAL) / "drafts.json").read_text()) == []
+    entry = json.loads((tmp_path / "sessions.json").read_text())[str(SESSION_ORDINAL)]
+    assert entry["bill_count"] == 0 and entry["draft_count"] == 0
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_first_scrape_of_a_session_is_not_guarded(tmp_path):
+    """No sessions.json at all, and one holding only other sessions: both are
+    a first scrape, which has nothing to shrink from, even when empty."""
+    _install_routes([])
+    respx.get(LEGISLATORS_URL).mock(return_value=httpx.Response(200, json=[]))
+    assert not (tmp_path / "sessions.json").exists()
+    summary = await _scrape(tmp_path, [])
+    assert summary["total_elements"] == 0 and summary["total_drafts"] == 0
+
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "sessions.json").write_text(
+        json.dumps({"20231": {"plane": "archive", "bill_count": 1698}})
+    )
+    await _scrape(other, [])
+    sessions = json.loads((other / "sessions.json").read_text())
+    assert sessions["20231"]["bill_count"] == 1698
+    assert sessions[str(SESSION_ORDINAL)]["bill_count"] == 0
+
+
+@respx.mock
+def test_cli_empty_search_response_exits_3_and_writes_nothing(tmp_path, monkeypatch):
+    """End to end through main(): the guard's exit code is the roster gate's,
+    not 40 and not a crash's 1, and the data directory is untouched."""
+    monkeypatch.setattr(scrape_live, "load_session_config", lambda: _TWO_LIVE)
+    _install_routes(_shrink_fixture())
+    args = ["--session-ordinal", str(SESSION_ORDINAL)]
+    assert scrape_live.main(args, data_root=tmp_path) == 0
+    before = _snapshot_data(tmp_path)
+
+    respx.post(SEARCH_URL).mock(
+        return_value=httpx.Response(200, json={"content": [], "totalElements": 0})
+    )
+    assert scrape_live.main(args, data_root=tmp_path) == 3
+    assert _snapshot_data(tmp_path) == before
+
+    respx.get(LEGISLATORS_URL).mock(return_value=httpx.Response(200, json=[]))
+    assert scrape_live.main([*args, "--allow-shrink"], data_root=tmp_path) == 0
+    assert json.loads((tmp_path / "raw" / str(SESSION_ORDINAL) / "drafts.json").read_text()) == []
