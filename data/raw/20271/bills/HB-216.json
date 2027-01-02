@@ -125,6 +125,20 @@
       "stage": "Drafting",
       "vote_no": null,
       "vote_yes": null
+    },
+    {
+      "action_weight": "HARD",
+      "chamber": "HOUSE",
+      "code": "502",
+      "committee_id": 92,
+      "date": "2027-01-01T17:11:00",
+      "description": "(H) Referred to Committee",
+      "id": 109295,
+      "progress_category": null,
+      "result": null,
+      "stage": "First Chamber Committee Process",
+      "vote_no": null,
+      "vote_yes": null
     }
   ],
   "api_bill_id": 11169,
