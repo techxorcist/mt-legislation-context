@@ -301,6 +301,46 @@ jobs:
             gh issue create --title "$TITLE" --body-file "$BODY_FILE"
           fi
 
+      # The marker keeps a repeat of the same strings quiet, which is only
+      # right while they are still there. Exit 20 does not turn the run red,
+      # so the comment is the whole alert: strings that went away and came
+      # back the same, on an issue left open in between, would be reported by
+      # nothing. The first clean run after a report therefore adds one
+      # comment ending in a marker no report can carry, and whatever is found
+      # next differs from the newest marker and is posted. An issue with no
+      # marker needs no note, since any report differs from none; that is
+      # also what an unreadable issue looks like, and the next clean run
+      # tries again.
+      - name: Note on the unmatched issue when the strings are gone
+        if: steps.monitor.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Unmatched action strings"
+          BODY_FILE=unmatched-clear.md
+          CLEAR="<!-- unmatched:0000000000000000 -->"
+          EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number,title,author \
+            --jq ".[] | select(.title == \"$TITLE\" and .author.login == \"app/github-actions\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            # As in the step above: only the bot's own text is read.
+            LAST=$(gh issue view "$EXISTING" --json body,comments \
+              --jq '.body, (.comments[] | select(.author.login | test("^(app/)?github-actions(\\[bot\\])?$")) | .body)' \
+              | grep -o '<!-- unmatched:[0-9a-f]\{16\} -->' | tail -n1 || true)
+            if [ -n "$LAST" ] && [ "$LAST" != "$CLEAR" ]; then
+              {
+                echo "The unmatched-action monitor no longer finds any new string."
+                echo "If one appears again, the same or another, it is reported here as a"
+                echo "new comment. Close this issue once the strings above are dealt with."
+                echo ""
+                echo "_Run: ${RUN_URL}_"
+                echo ""
+                echo "$CLEAR"
+              } > "$BODY_FILE"
+              gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            fi
+          fi
+
       # The corpus-level tests (derived vocabulary against the record, and no
       # unmatched action on the live plane) read all of data/, so a data
       # commit can break them with no code change, and test.yml does not run

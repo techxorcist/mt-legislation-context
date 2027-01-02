@@ -636,6 +636,7 @@ def test_data_workflows_refresh_the_readme_table_in_the_data_commit(name: str, j
 COMMIT_STEP = "Commit and push data changes"
 GATE_STEP = "Decide whether this run lists documents"
 UNMATCHED_ISSUE_STEP = "Open/append pinned issue on new unmatched strings"
+UNMATCHED_CLEAR_STEP = "Note on the unmatched issue when the strings are gone"
 CORPUS_STEP = "Corpus checks on the committed data (alert only)"
 CORPUS_ISSUE_STEP = "Open/append issue when the corpus checks fail"
 CORPUS_CLOSE_STEP = "Close the corpus issue when the checks pass again"
@@ -661,6 +662,7 @@ def test_scrape_step_order():
         "Unmatched-action monitor",
         "Report the upstream check to the MCP server",
         UNMATCHED_ISSUE_STEP,
+        UNMATCHED_CLEAR_STEP,
         CORPUS_STEP,
         CORPUS_ISSUE_STEP,
         CORPUS_CLOSE_STEP,
@@ -693,8 +695,11 @@ def test_scrape_fail_steps_survive_a_failed_alert_step():
     must not skip the steps that report what else went wrong."""
     steps, names = _scrape_steps()
     fails = [s for s in steps if s.get("name", "").startswith("Fail the run")]
-    assert len(fails) == 3
-    assert steps[-3:] == fails
+    # However many there come to be, they are the end of the job: a fail step
+    # with anything after it that can itself fail would hide that step.
+    assert len(fails) >= 3
+    assert steps[-len(fails) :] == fails
+    assert fails[-1]["name"] == PARTIAL_FAIL_STEP
     for step in fails:
         assert step["if"].startswith("always() && "), step["name"]
         assert "exit 1" in step["run"]
@@ -1022,6 +1027,86 @@ def test_unmatched_issue_gets_one_comment_per_change_not_one_per_run(unmatched, 
     back = {"body": same, "comments": [_comment(same, login), _comment(other, login)]}
     _, gh, _ = unmatched("A", issue=back)
     assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_unmatched_strings_that_come_back_are_reported_again(unmatched, run_alert_step):
+    """Exit 20 leaves the run green, so the comment is the only alert. The
+    strings go away, nobody closes the issue, and the same strings come back:
+    the marker on the issue is the one the new report would carry."""
+    title = "Unmatched action strings"
+    _, _, body = unmatched("Hearing Canceled Again")
+    reported = _marker(body, "unmatched")
+    left_open = {
+        "body": f"first report\n{reported}",
+        "comments": [_comment("fixed upstream", "owner")],
+    }
+    # Without the note in between, the recurrence is quiet.
+    _, gh, _ = unmatched("Hearing Canceled Again", issue=left_open)
+    assert "issue comment" not in gh and "issue create" not in gh
+
+    # The first clean run says so once, under a marker no report can carry.
+    rc, gh, note = run_alert_step(
+        UNMATCHED_CLEAR_STEP, title=title, issue=left_open, RUN_URL="https://example.invalid/run/2"
+    )
+    assert rc == 0 and "issue comment 9 --body-file unmatched-clear.md" in gh
+    assert "issue close" not in gh and "issue create" not in gh
+    clear = _marker(note, "unmatched")
+    assert clear == "<!-- unmatched:0000000000000000 -->" != reported
+    assert note.rstrip().endswith(clear) and "https://example.invalid/run/2" in note
+    noted = {**left_open, "comments": [*left_open["comments"], _comment(note)]}
+    # Later clean runs add nothing.
+    rc, gh, _ = run_alert_step(UNMATCHED_CLEAR_STEP, title=title, issue=noted, RUN_URL="X")
+    assert rc == 0 and "issue view 9" in gh and "issue comment" not in gh
+
+    # The same strings again: reported, because the newest marker is the note's.
+    rc, gh, _ = unmatched("Hearing Canceled Again", issue=noted)
+    assert rc == 0 and "issue comment 9" in gh
+    # And the clean run after that report notes it again.
+    again = {**noted, "comments": [*noted["comments"], _comment(f"text\n{reported}")]}
+    _, gh, _ = run_alert_step(UNMATCHED_CLEAR_STEP, title=title, issue=again, RUN_URL="X")
+    assert "issue comment 9" in gh
+
+
+@needs_alert_tools
+def test_the_note_on_the_unmatched_issue_is_posted_only_when_it_is_needed(run_alert_step):
+    title = "Unmatched action strings"
+    reported = "<!-- unmatched:0123456789abcdef -->"
+    clear = "<!-- unmatched:0000000000000000 -->"
+
+    def note(issue=None, **env):
+        return run_alert_step(UNMATCHED_CLEAR_STEP, title=title, issue=issue, RUN_URL="X", **env)
+
+    # Nothing open, or only a stranger's same-titled issue: one lookup, no more.
+    rc, gh, _ = note()
+    assert rc == 0 and gh.splitlines()[0].startswith("issue list") and len(gh.splitlines()) == 1
+    # An issue that carries no marker (opened before there were any): any
+    # report differs from none, so there is nothing to break.
+    rc, gh, _ = note({"body": "no marker here", "comments": []})
+    assert rc == 0 and "issue comment" not in gh
+    # A stranger cannot post the note's marker to stop the bot's own note...
+    rc, gh, _ = note({"body": reported, "comments": [_comment(clear, "stranger")]})
+    assert rc == 0 and "issue comment 9" in gh
+    # ...nor draw a second note by pasting a report's marker after it.
+    pasted = [_comment(clear), _comment(reported, "stranger")]
+    rc, gh, _ = note({"body": reported, "comments": pasted})
+    assert rc == 0 and "issue comment" not in gh
+    # An issue that cannot be read reads as no marker: quiet, and not a failure.
+    for shell in (("-e",), ("-eo", "pipefail")):
+        rc, gh, _ = note([reported], shell=shell)
+        assert rc == 0 and "issue view 9" in gh and "issue comment" not in gh
+    # A note that could not be posted is a red run, like any other alert call.
+    rc, gh, _ = note({"body": reported, "comments": []}, GH_WRITE_RC="1")
+    assert rc != 0 and "issue comment 9" in gh
+
+    doc = _load("scrape.yml")
+    step = _step(doc, "scrape", UNMATCHED_CLEAR_STEP)
+    # Only a monitor that ran and found nothing: not a crash, not a skipped one.
+    assert step["if"] == "steps.monitor.outputs.exit_code == '0'"
+    # The report step has to be able to read the note's marker as a marker.
+    assert re.fullmatch(r"<!-- unmatched:[0-9a-f]{16} -->", clear)
+    assert f'CLEAR="{clear}"' in step["run"]
+    assert "<!-- unmatched:[0-9a-f]\\{16\\} -->" in _step_run(doc, "scrape", UNMATCHED_ISSUE_STEP)
 
 
 @needs_alert_tools
